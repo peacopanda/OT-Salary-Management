@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <title>OT & လစာ တွက်ချက်စက်</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#059669">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f1;
+      --card: #ffffff;
+      --card-2: #f8faf9;
+      --tx: #0f172a;
+      --mut: #64748b;
+      --pri: #059669;
+      --pri-soft: rgba(5, 150, 105, .12);
+      --bd: #e2e8f0;
+      --bad: #e11d48;
+      --hero: linear-gradient(135deg, #064e3b 0%, #059669 58%, #0d9488 100%);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    :root[data-theme="dark"] {
+      --bg: #090e0d;
+      --card: #121a18;
+      --card-2: #17221f;
+      --tx: #f1f5f9;
+      --mut: #94a3b8;
+      --pri: #10b981;
+      --pri-soft: rgba(16, 185, 129, .15);
+      --bd: #1f2e2a;
+      --bad: #fb7185;
+      --hero: linear-gradient(135deg, #022c22 0%, #065f46 58%, #0f766e 100%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0 auto;
+      max-width: 720px;
+      padding: 12px 12px 86px;
+      background: var(--bg);
+      color: var(--tx);
+      font: 14.5px/1.55 "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    h1 span { color: var(--pri); }
+    h2 { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.pri { color: var(--pri); border-color: transparent; background: var(--pri-soft); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 13px;
+      margin: 10px 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
+    }
+    .hero {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, .22);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      opacity: .92;
+    }
+    .pay-tag {
+      background: rgba(255, 255, 255, .2);
+      backdrop-filter: blur(4px);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .hero b {
+      display: block;
+      font-size: 35px;
+      line-height: 1.2;
+      margin: 8px 0 4px;
+      letter-spacing: -.5px;
+    }
+    .hero-sub { font-size: 12.5px; opacity: .94; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 11px 12px;
+    }
+    .stat small { display: block; font-size: 11.5px; color: var(--mut); }
+    .stat b { display: block; font-size: 16px; margin-top: 2px; font-weight: 700; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--bd);
+      font-size: 13.5px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .row span { color: var(--mut); }
+    .pos { color: var(--pri); }
+    .neg { color: var(--bad); }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--mut);
+      margin: 7px 0 2px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--bd);
+      border-radius: 11px;
+      background: var(--card-2);
+      color: var(--tx);
+      font: inherit;
+      font-size: 13.5px;
+    }
+    input:focus, select:focus { outline: 2px solid var(--pri); outline-offset: -1px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 12px;
+      background: var(--pri);
+      color: #fff;
+      cursor: pointer;
+    }
+    button:active { transform: scale(.98); }
+    button.sec { background: transparent; color: var(--pri); border: 1px solid var(--pri); }
+    button.ghost { background: var(--pri-soft); color: var(--pri); }
+    button.del { background: var(--bad); color: #fff; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--pri-soft); color: var(--pri); }
+    .mon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 8px;
+    }
+    .cal {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .cal .h { font-size: 11px; color: var(--mut); font-weight: 700; padding-bottom: 2px; }
+    .d {
+      min-height: 50px;
+      border: 1.5px solid var(--bd);
+      border-radius: 11px;
+      padding: 4px 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--tx);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform .08s ease, box-shadow .12s ease;
+    }
+    .d i {
+      font-style: normal;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 6px;
+      line-height: 1.25;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .d.sel {
+      box-shadow: 0 0 0 2.5px var(--pri);
+      transform: translateY(-1px);
+    }
+
+    /* High-contrast status styles */
+    .s-w {
+      background: #10b981;
+      border-color: #059669;
+      color: #ffffff;
+    }
+    .s-w i { background: rgba(0, 0, 0, .22); color: #ffffff; }
+
+    .s-wh {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+    .s-wh i { background: rgba(0, 0, 0, .22); color: #ffffff; }
+
+    .s-ph {
+      background: #7c3aed;
+      border-color: #6d28d9;
+      color: #ffffff;
+    }
+    .s-ph i { background: rgba(0, 0, 0, .22); color: #ffffff; }
+
+    .s-a {
+      background: #e11d48;
+      border-color: #be123c;
+      color: #ffffff;
+    }
+    .s-a i { background: rgba(0, 0, 0, .22); color: #ffffff; }
+
+    .s-l {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #111827;
+    }
+    .s-l i { background: rgba(255, 255, 255, .45); color: #111827; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .dot-w { background: #10b981; }
+    .dot-wh { background: #0284c7; }
+    .dot-ph { background: #7c3aed; }
+    .dot-a { background: #e11d48; }
+    .dot-l { background: #f59e0b; }
+
+    .hist-item { cursor: pointer; }
+    .check-lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--tx);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .check-lbl input { width: auto; }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      background: var(--card);
+      border-top: 1px solid var(--bd);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 20;
+    }
+    nav button {
+      flex: 1;
+      background: transparent;
+      color: var(--mut);
+      border-radius: 0;
+      padding: 8px 2px;
+      font-size: 11px;
+      line-height: 1.25;
+    }
+    nav button.on { color: var(--pri); background: var(--pri-soft); }
+    .hid { display: none; }
+    .toast {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--tx);
+      color: var(--bg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast hid"></div>
+
+  <div class="topbar">
+    <h1><span>฿</span> OT & လစာ</h1>
+    <div class="top-actions">
+      <button class="pill" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <button class="pill pri" id="authBadge" onclick="tab='acc';render()"></button>
+    </div>
+  </div>
+
+  <div id="app"></div>
+  <nav id="nav"></nav>
+  <input type="file" id="jsonFile" accept=".json,application/json" class="hid" onchange="importJson(event)">
+
+  <script>
+    const MM = ["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"];
+    const ST = { w: "အလုပ်ရက်", wh: "ပိတ်ရက်", ph: "အများပြည်သူပိတ်", a: "ပျက်ကွက်", l: "ခွင့်" };
+    const TAG = { w: "အလုပ်", wh: "ပိတ်", ph: "အများပိတ်", a: "ပျက်", l: "ခွင့်" };
+    const DR = { w: 1.5, wh: 2, ph: 3 };
+    const DEF_P = {
+      name: "", eid: "", role: "", dept: "", location: "", startDate: "", payDay: 30,
+      salary: 15000, daily: 0, hr: 0, hrs: 8, div: 30, absDed: true, flat: false
+    };
+
+    const now = new Date();
+    let ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    let tab = "home", sel = null, authMode = "login";
+    let session = { signedIn: false, email: "", name: "" };
+    let P = { ...DEF_P }, M = {}, mem = {}, cloud = { use: null, db: null, base: null };
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const fmtB = n => "฿" + (Math.round((+n || 0) * 100) / 100).toLocaleString("en", {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+    const fmtNum = n => (Math.round((+n || 0) * 100) / 100).toString();
+    const valOrEmpty = v => (+v && +v !== 0) ? +v : "";
+    const mo = k => M[k] || (M[k] = { days: {}, al: 0, bo: 0, de: 0 });
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.remove("hid");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hid"), 1800);
+    }
+
+    function ls(op, k, v) {
+      try { return op === "g" ? localStorage.getItem(k) : localStorage.setItem(k, v); }
+      catch (e) { return op === "g" ? mem[k] : (mem[k] = v); }
+    }
+
+    function applyTheme(t) {
+      const theme = t || ls("g", "otcalc_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      $("#themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      ls("s", "otcalc_theme", next);
+      applyTheme(next);
+    }
+
+    function storageKey() {
+      return session.signedIn && session.email
+        ? "otcalc_acc_" + btoa(unescape(encodeURIComponent(session.email.toLowerCase()))).slice(0, 32)
+        : "otcalc_guest";
+    }
+
+    function loadLocal() {
+      const raw = ls("g", storageKey());
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          P = { ...DEF_P, ...(parsed.P || {}) };
+          M = parsed.M || {};
+          return;
+        } catch (e) {}
+      }
+      P = { ...DEF_P };
+      M = {};
+    }
+
+    async function persist(monthKey) {
+      ls("s", storageKey(), JSON.stringify({ P, M }));
+      if (session.signedIn && session.email) {
+        const accounts = JSON.parse(ls("g", "otcalc_accounts") || "{}");
+        const key = session.email.toLowerCase();
+        if (accounts[key]) {
+          accounts[key].P = P;
+          accounts[key].M = M;
+          ls("s", "otcalc_accounts", JSON.stringify(accounts));
+        }
+      }
+      if (cloud.db && cloud.base) {
+        try {
+          if (monthKey && M[monthKey]) await cloud.db.doc(cloud.base + "/m_" + monthKey).set(M[monthKey]);
+          else await cloud.db.doc(cloud.base + "/profile").set(P);
+        } catch (e) {}
+      }
+    }
+
+    async function init() {
+      applyTheme();
+      const savedSession = ls("g", "otcalc_active_session");
+      if (savedSession) {
+        try { session = JSON.parse(savedSession); } catch (e) {}
+      }
+      loadLocal();
+      const timer = setTimeout(() => render(), 2000);
+      try {
+        if (typeof claude !== "undefined" && claude.use) {
+          cloud.use = claude.use;
+          const u = await claude.use("user");
+          const d = await claude.use("db");
+          if (u && d) {
+            const id = await u.id();
+            cloud.db = d;
+            cloud.base = "data/users/" + id;
+            const snap = await d.collection(cloud.base).get();
+            snap.docs.forEach(doc => {
+              const v = doc.data();
+              if (doc.id === "profile") P = { ...DEF_P, ...v };
+              else if (doc.id.startsWith("m_")) M[doc.id.slice(2)] = v;
+            });
+          }
+        }
+      } catch (e) {}
+      clearTimeout(timer);
+      render();
+    }
+
+    function rates() {
+      const div = +P.div > 0 ? +P.div : 30;
+      const hrs = +P.hrs > 0 ? +P.hrs : 8;
+      const dw = +P.daily > 0 ? +P.daily : (+P.salary || 0) / div;
+      const hw = +P.hr > 0 ? +P.hr : dw / hrs;
+      return { dw, hw };
+    }
+
+    function calc(k) {
+      const m = mo(k);
+      const { dw, hw } = rates();
+      let wd = 0, hd = 0, ab = 0, lv = 0, ot = 0, otp = 0;
+      const othr = { 1.5: 0, 2: 0, 3: 0 };
+
+      for (const [, v] of Object.entries(m.days || {})) {
+        if (v.s === "w") wd++;
+        else if (v.s === "wh" || v.s === "ph") hd++;
+        else if (v.s === "a") ab++;
+        else if (v.s === "l") lv++;
+
+        const h = +v.h || 0;
+        if (h > 0 && v.s !== "a" && v.s !== "l") {
+          const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5);
+          ot += h;
+          otp += h * hw * r;
+          if (!P.flat && othr[r] !== undefined) othr[r] += h;
+        }
+      }
+
+      const al = +m.al || 0, bo = +m.bo || 0, de = +m.de || 0;
+      const ad = P.absDed ? ab * dw : 0;
+      const net = (+P.salary || 0) + otp + al + bo - de - ad;
+      return { wd, hd, ab, lv, ot, otp, othr, al, bo, de, ad, net, dw, hw, m };
+    }
+
+    function payCountdown() {
+      const pd = Math.min(31, Math.max(1, +P.payDay || 30));
+      const today = new Date();
+      const y = today.getFullYear(), m = today.getMonth(), d = today.getDate();
+      const maxThis = new Date(y, m + 1, 0).getDate();
+      const targetThis = Math.min(pd, maxThis);
+      if (d === targetThis) return "ဒီနေ့ လစာထုတ်ရက်";
+      let target = new Date(y, m, targetThis);
+      if (d > targetThis) {
+        const maxNext = new Date(y, m + 2, 0).getDate();
+        target = new Date(y, m + 1, Math.min(pd, maxNext));
+      }
+      const diff = Math.ceil((target - new Date(y, m, d)) / 86400000);
+      return `လစာထုတ်ရန် ${diff} ရက်`;
+    }
+
+    function render() {
+      $("#authBadge").textContent = session.signedIn
+        ? "👤 " + (session.name || session.email)
+        : "Free · Account";
+
+      $("#nav").innerHTML = [
+        ["home", "🏠", "ပင်မ"],
+        ["cal", "📅", "ပြက္ခဒိန်"],
+        ["hist", "📊", "မှတ်တမ်း"],
+        ["set", "💼", "ပရိုဖိုင်"]
+      ].map(([k, ic, lbl]) =>
+        `<button class="${tab === k ? "on" : ""}" onclick="tab='${k}';render()">${ic}<div>${lbl}</div></button>`
+      ).join("");
+
+      $("#app").innerHTML = ({ home, cal, hist, set, acc }[tab] || home)();
+    }
+
+    function monbar() {
+      const [y, m] = ym.split("-").map(Number);
+      return `<div class="mon">
+        <button class="sec" onclick="mv(-1)">‹</button>
+        <b>${MM[m - 1]} ${y}</b>
+        <button class="sec" onclick="mv(1)">›</button>
+      </div>`;
+    }
+
+    function mv(n) {
+      let [y, m] = ym.split("-").map(Number);
+      m += n;
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      ym = y + "-" + String(m).padStart(2, "0");
+      sel = null;
+      render();
+    }
+
+    function home() {
+      const c = calc(ym), m = c.m;
+      const ssoEst = Math.min(750, Math.round((+P.salary || 0) * 0.05));
+      return monbar() + `
+        <div class="hero">
+          <div class="hero-top">
+            <span>ခန့်မှန်း လစာအသားတင်</span>
+            <span class="pay-tag">${payCountdown()}</span>
+          </div>
+          <b>${fmtB(c.net)}</b>
+          <div class="hero-sub">နေ့စား ${fmtB(c.dw)} · နာရီစား ${fmtB(c.hw)}</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><small>အခြေခံလစာ</small><b>${fmtB(P.salary)}</b></div>
+          <div class="stat"><small>OT (${fmtNum(c.ot)}h)</small><b class="pos">+${fmtB(c.otp)}</b></div>
+          <div class="stat"><small>ထပ်ဆောင်း (အပို+ဘောနပ်စ်)</small><b class="pos">+${fmtB(c.al + c.bo)}</b></div>
+          <div class="stat"><small>နှုတ်ယူ + ပျက်ကွက်</small><b class="neg">-${fmtB(c.de + c.ad)}</b></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span>ရက် (အလုပ်/ပိတ်/ခွင့်/ပျက်)</span><b>${c.wd}/${c.hd}/${c.lv}/${c.ab}</b></div>
+          <div class="row"><span>OT (1.5x / 2x / 3x)</span><b>${fmtNum(c.othr[1.5])}h / ${fmtNum(c.othr[2])}h / ${fmtNum(c.othr[3])}h</b></div>
+        </div>
+
+        <div class="card">
+          <h2>ထပ်ဆောင်း / နှုတ်ယူမှု</h2>
+          <div class="g2">
+            <div><label>ထောက်ပံ့ကြေး (฿)</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.al)}" onchange="setExtra('al',this.value)"></div>
+            <div><label>ဘောနပ်စ် (฿)</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.bo)}" onchange="setExtra('bo',this.value)"></div>
+          </div>
+          <label>နှုတ်ယူငွေ (฿)</label>
+          <input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.de)}" onchange="setExtra('de',this.value)">
+          <div class="chip-row">
+            <button class="chip" onclick="setExtra('de',${ssoEst})">SSO 5% (฿${ssoEst})</button>
+          </div>
+          <div class="btn-row">
+            <button onclick="copySlip()">စလစ် Copy</button>
+            <button class="ghost" onclick="exportCsv()">CSV</button>
+            <button class="ghost" onclick="exportJson()">Backup</button>
+            <button class="sec" onclick="$('#jsonFile').click()">Restore</button>
+            <button class="sec" onclick="window.print()">PDF</button>
+          </div>
+        </div>`;
+    }
+
+    function setExtra(f, v) { mo(ym)[f] = +v || 0; persist(ym); render(); toast("သိမ်းပြီး"); }
+
+    function copySlip() {
+      const c = calc(ym), [y, m] = ym.split("-");
+      const txt = [
+        `[${MM[(+m || 1) - 1]} ${y} လစာအနှစ်ချုပ်]`,
+        P.name ? `အမည်: ${P.name}${P.role ? " (" + P.role + ")" : ""}` : "",
+        `အခြေခံလစာ: ${fmtB(P.salary)}`,
+        `OT (${fmtNum(c.ot)}h): +${fmtB(c.otp)}`,
+        `ထပ်ဆောင်း+ဘောနပ်စ်: +${fmtB(c.al + c.bo)}`,
+        `နှုတ်ယူ+ပျက်ကွက်: -${fmtB(c.de + c.ad)}`,
+        `အသားတင်ရငွေ: ${fmtB(c.net)}`
+      ].filter(Boolean).join("\n");
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast("Copy ကူးပြီး"));
+      } else {
+        toast("Copy မရနိုင်ပါ");
+      }
+    }
+
+    function cal() {
+      const [y, mn] = ym.split("-").map(Number);
+      const first = new Date(y, mn - 1, 1).getDay();
+      const total = new Date(y, mn, 0).getDate();
+      const m = mo(ym);
+
+      let h = ["အာ", "တ", "အ", "ဗ", "ကြာ", "သော", "စနေ"].map(d => `<div class="h">${d}</div>`).join("");
+      h += "<div></div>".repeat(first);
+      for (let d = 1; d <= total; d++) {
+        const v = m.days[d];
+        const cls = ["d"];
+        if (v && v.s) cls.push("s-" + v.s);
+        if (sel === d) cls.push("sel");
+        let sub = "";
+        if (v) {
+          const t = TAG[v.s] || "";
+          sub = +v.h > 0 ? `${t} ${+v.h}h` : t;
+        }
+        h += `<div class="${cls.join(" ")}" onclick="sel=${d};render()"><span>${d}</span><i>${esc(sub)}</i></div>`;
+      }
+
+      let ed = "";
+      if (sel) {
+        const v = m.days[sel] || { s: "w", h: 0, r: DR.w };
+        const hide = v.s === "a" || v.s === "l";
+        ed = `<div class="card">
+          <h2>${sel} ${MM[mn - 1]}</h2>
+          <label>အခြေအနေ</label>
+          <select id="es" onchange="onStatusChange()">
+            ${Object.entries(ST).map(([k, l]) => `<option value="${k}" ${v.s === k ? "selected" : ""}>${l}</option>`).join("")}
+          </select>
+          <div class="g2 ${hide ? "hid" : ""}" id="eo">
+            <div><label>OT နာရီ</label><input id="eh" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h)}"></div>
+            <div><label>နှုန်း</label><select id="er">${[1.5, 2, 3].map(r => `<option value="${r}" ${(+v.r || 1.5) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
+          </div>
+          <div class="btn-row">
+            <button onclick="saveDay()">သိမ်း</button>
+            <button class="del" onclick="clearDay()">ဖျက်</button>
+            <button class="sec" onclick="sel=null;render()">ပိတ်</button>
+          </div>
+        </div>`;
+      }
+
+      return monbar() + `<div class="card">
+        <div class="cal">${h}</div>
+        <div class="legend">
+          <span><i class="dot dot-w"></i>အလုပ်ရက်</span>
+          <span><i class="dot dot-wh"></i>ပိတ်ရက်</span>
+          <span><i class="dot dot-ph"></i>အများပြည်သူပိတ်</span>
+          <span><i class="dot dot-a"></i>ပျက်ကွက်</span>
+          <span><i class="dot dot-l"></i>ခွင့်</span>
+        </div>
+        <div class="btn-row">
+          <button class="ghost" onclick="fillSundays()">တနင်္ဂနွေ ပိတ်ရက်ထည့်</button>
+          <button class="ghost" onclick="quickFillWorkdays()">အလုပ်ရက် ဖြည့်</button>
+          <button class="sec" onclick="resetMonth()">လစာရင်း ရှင်း</button>
+        </div>
+      </div>` + ed;
+    }
+
+    function onStatusChange() {
+      const s = $("#es").value;
+      $("#eo").classList.toggle("hid", s === "a" || s === "l");
+      if (DR[s]) $("#er").value = DR[s];
+    }
+
+    function saveDay() {
+      const s = $("#es").value, noOt = s === "a" || s === "l";
+      mo(ym).days[sel] = { s, h: noOt ? 0 : (+$("#eh").value || 0), r: +$("#er").value || 1.5 };
+      sel = null; persist(ym); render(); toast("သိမ်းပြီး");
+    }
+
+    function clearDay() { delete mo(ym).days[sel]; sel = null; persist(ym); render(); toast("ဖျက်ပြီး"); }
+
+    function fillSundays() {
+      const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate(), m = mo(ym);
+      for (let d = 1; d <= total; d++) {
+        if (new Date(y, mn - 1, d).getDay() === 0 && !m.days[d]) {
+          m.days[d] = { s: "wh", h: 0, r: 2 };
+        }
+      }
+      persist(ym); render(); toast("တနင်္ဂနွေ ထည့်ပြီး");
+    }
+
+    function quickFillWorkdays() {
+      const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate(), m = mo(ym);
+      for (let d = 1; d <= total; d++) if (!m.days[d]) m.days[d] = { s: "w", h: 0, r: 1.5 };
+      persist(ym); render(); toast("ဖြည့်ပြီး");
+    }
+
+    function resetMonth() {
+      delete M[ym]; sel = null; persist(ym); render(); toast("ရှင်းပြီး");
+    }
+
+    function hist() {
+      const keys = Object.keys(M).sort().reverse();
+      if (!keys.length) return `<div class="card"><h2>မှတ်တမ်း</h2><div class="row"><span>မှတ်တမ်း မရှိသေးပါ</span></div></div>`;
+      return `<div class="card"><h2>မှတ်တမ်း</h2>` + keys.map(k => {
+        const c = calc(k), [y, m] = k.split("-");
+        return `<div class="row hist-item" onclick="ym='${k}';tab='home';render()">
+          <span><b>${MM[(+m || 1) - 1]} ${y}</b> · OT ${fmtNum(c.ot)}h</span>
+          <b>${fmtB(c.net)}</b>
+        </div>`;
+      }).join("") + `</div>`;
+    }
+
+    function set() {
+      const inp = (k, l, t = "text", ph = "") => {
+        const v = t === "number" ? valOrEmpty(P[k]) : esc(P[k]);
+        return `<label>${l}</label><input type="${t}" step="${t === "number" ? "any" : ""}" inputmode="${t === "number" ? "decimal" : "text"}" placeholder="${esc(ph)}" value="${v}" onchange="updateProfile('${k}',this.value,'${t}')">`;
+      };
+      return `<div class="card">
+        <h2>အလုပ် / ကိုယ်ရေး</h2>
+        <div class="g2">
+          <div>${inp("name", "အမည်", "text", "အမည်")}</div>
+          <div>${inp("eid", "ဝန်ထမ်း ID", "text", "ID")}</div>
+        </div>
+        <div class="g2">
+          <div>${inp("role", "ရာထူး / အလုပ်", "text", "ရာထူး")}</div>
+          <div>${inp("dept", "ဌာန / လုပ်ငန်းခွင်", "text", "ဌာန")}</div>
+        </div>
+        <div class="g2">
+          <div>${inp("location", "တည်နေရာ / ခရိုင်", "text", "ခရိုင်")}</div>
+          <div>${inp("startDate", "စတင်ဝင်ရောက်ရက်", "date")}</div>
+        </div>
+        ${inp("payDay", "လစာထုတ်ရက် (၁-၃၁)", "number", "30")}
+      </div>
+
+      <div class="card">
+        <h2>လစာ / OT ဆက်တင်</h2>
+        ${inp("salary", "အခြေခံလစာ (฿)", "number", "15000")}
+        <label>နာရီစား (฿) — Auto ${fmtB(rates().hw)}</label>
+        <input type="number" step="any" inputmode="decimal" placeholder="Auto" value="${valOrEmpty(P.hr)}" onchange="updateProfile('hr',this.value,'number')">
+        <div class="chip-row">
+          <button class="chip" onclick="updateProfile('hr',0,'number')">Auto</button>
+          ${[65, 68, 72, 75].map(v => `<button class="chip" onclick="updateProfile('hr',${v},'number')">${v}</button>`).join("")}
+        </div>
+        <div class="g2">
+          <div>${inp("daily", "နေ့စား (฿)", "number", "0")}</div>
+          <div>${inp("hrs", "နေ့စဉ် အလုပ်နာရီ", "number", "8")}</div>
+        </div>
+        ${inp("div", "ခွဲရက်", "number", "30")}
+        <label class="check-lbl"><input type="checkbox" ${P.absDed ? "checked" : ""} onchange="updateProfile('absDed',this.checked,'bool')"> ပျက်ကွက်ဖြတ်မည်</label>
+        <label class="check-lbl"><input type="checkbox" ${P.flat ? "checked" : ""} onchange="updateProfile('flat',this.checked,'bool')"> OT နှုန်းပုံသေ (1x)</label>
+      </div>`;
+    }
+
+    function updateProfile(k, v, t) {
+      P[k] = t === "bool" ? !!v : (t === "number" ? (+v || 0) : String(v).trim());
+      persist(); render(); toast("သိမ်းပြီး");
+    }
+
+    function acc() {
+      if (session.signedIn) {
+        return `<div class="card">
+          <h2>Account (Free)</h2>
+          <div class="row"><span>အမည်</span><b>${esc(session.name || P.name || "-")}</b></div>
+          <div class="row"><span>Email</span><b>${esc(session.email)}</b></div>
+          <div class="row"><span>ရာထူး</span><b>${esc(P.role || "-")}</b></div>
+          <div class="btn-row"><button class="sec" onclick="signOut()">Sign out</button></div>
+        </div>`;
+      }
+      const up = authMode === "signup";
+      return `<div class="card">
+        <h2>${up ? "Sign Up" : "Sign In"}</h2>
+        ${up ? `<label>အမည်</label><input id="accName" type="text" placeholder="အမည်" value="${esc(P.name)}"><label>ရာထူး</label><input id="accRole" type="text" placeholder="ရာထူး" value="${esc(P.role)}">` : ""}
+        <label>Email</label><input id="accEmail" type="email" placeholder="name@email.com">
+        <label>Password</label><input id="accPass" type="password" placeholder="••••">
+        <div class="btn-row">
+          <button onclick="submitAuth()">${up ? "Sign Up" : "Sign In"}</button>
+          <button class="sec" onclick="authMode='${up ? "login" : "signup"}';render()">${up ? "Sign In သို့" : "Sign Up သို့"}</button>
+        </div>
+      </div>`;
+    }
+
+    function submitAuth() {
+      const email = ($("#accEmail")?.value || "").trim().toLowerCase();
+      const pass = ($("#accPass")?.value || "").trim();
+      if (!email.includes("@") || pass.length < 4) return toast("Email / Password စစ်ပါ");
+      const accounts = JSON.parse(ls("g", "otcalc_accounts") || "{}");
+      if (authMode === "signup") {
+        const name = ($("#accName")?.value || "").trim() || email.split("@")[0];
+        const role = ($("#accRole")?.value || "").trim();
+        const newP = { ...DEF_P, name, role: role || P.role };
+        accounts[email] = { pass, name, P: newP, M: {} };
+        ls("s", "otcalc_accounts", JSON.stringify(accounts));
+        session = { signedIn: true, email, name }; P = newP; M = {};
+      } else {
+        const f = accounts[email];
+        if (!f || f.pass !== pass) return toast("အချက်အလက် မှားနေပါသည်");
+        session = { signedIn: true, email, name: f.name || email.split("@")[0] };
+        P = { ...DEF_P, ...(f.P || {}) }; M = f.M || {};
+      }
+      ls("s", "otcalc_active_session", JSON.stringify(session));
+      persist(); tab = "home"; render(); toast("ဝင်ပြီးပါပြီ");
+    }
+
+    function signOut() {
+      persist();
+      session = { signedIn: false, email: "", name: "" };
+      ls("s", "otcalc_active_session", JSON.stringify(session));
+      loadLocal(); tab = "home"; render(); toast("ထွက်ပြီးပါပြီ");
+    }
+
+    async function downloadFile(filename, content, mime) {
+      if (cloud.use) {
+        try {
+          const dl = await cloud.use("downloads");
+          if (dl && dl.save) { await dl.save({ filename, data: content }); toast("ပြီးပါပြီ"); return; }
+        } catch (e) {}
+      }
+      const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportCsv() {
+      const c = calc(ym);
+      const rows = [["ရက်စွဲ", "အခြေအနေ", "OT", "နှုန်း", "OT ငွေ"]];
+      Object.entries(c.m.days || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([d, v]) => {
+        const h = (v.s === "a" || v.s === "l") ? 0 : (+v.h || 0);
+        const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5);
+        rows.push([ym + "-" + String(d).padStart(2, "0"), ST[v.s] || v.s, h, r, (h * c.hw * r).toFixed(2)]);
+      });
+      rows.push([], ["အခြေခံလစာ", (+P.salary || 0).toFixed(2)], ["OT", c.otp.toFixed(2)], ["ထောက်ပံ့", c.al.toFixed(2)], ["ဘောနပ်စ်", c.bo.toFixed(2)], ["နှုတ်ယူ", c.de.toFixed(2)], ["ပျက်ကွက်ဖြတ်", c.ad.toFixed(2)], ["အသားတင်", c.net.toFixed(2)]);
+      downloadFile(`ot-${ym}.csv`, "\ufeff" + rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function exportJson() {
+      downloadFile(`ot-backup-${ym}.json`, JSON.stringify({ P, M }, null, 2), "application/json;charset=utf-8");
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.P) P = { ...DEF_P, ...parsed.P };
+          if (parsed.M && typeof parsed.M === "object") M = parsed.M;
+          persist(); render(); toast("ပြန်သွင်းပြီး");
+        } catch (e) { toast("ဖိုင်ဖတ်မရပါ"); }
+        ev.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    init();
+  </script>
+</body>
+</html>
