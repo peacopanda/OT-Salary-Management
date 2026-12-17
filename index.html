@@ -357,4 +357,713 @@
           ["တနင်္ဂနွေ ပိတ်ရက်ထည့်", "ထိုလထဲက တနင်္ဂနွေနေ့တွေကို ပိတ်ရက် (လိမ္မော်ရောင်) အဖြစ် သတ်မှတ်ပေးပါတယ်။"],
           ["အလုပ်ရက် ဖြည့်", "မဖြည့်ရသေးတဲ့ ရက်လွတ်တွေကို အလုပ်ရက် (အစိမ်းရောင်) အဖြစ် ဖြည့်ပေးပါတယ်။"]
         ],
-        status: "အခြေအနေ", otHrs: "OT နာရီ", whHrs2x: "ပိတ်ရက် OT (2x)", whHrs3x: "ထပ်
+        status: "အခြေအနေ", otHrs: "OT နာရီ", whHrs2x: "ပိတ်ရက် OT (2x)", whHrs3x: "ထပ်တိုးအချိန်ပို (3x)", rate: "နှုန်း",
+        save: "သိမ်း", del: "ဖျက်", close: "ပိတ်",
+        workInfo: "အလုပ် / ကိုယ်ရေး", salSet: "လစာ / အိုတီ ဆက်တင်",
+        name: "အမည်", eid: "ဝန်ထမ်း ID", role: "ရာထူး / အလုပ်", dept: "ဌာန",
+        loc: "တည်နေရာ / ခရိုင်", start: "စတင်ဝင်ရောက်ရက်", payDay: "လစာထုတ်ရက် (၁-၃၁)",
+        mmkRate: "100,000 MMK =", hrPh: "ကိုယ့်အလုပ်ရဲ့ OT 1 နာရီ ပျမ်းမျှ ပေးနှုန်းထည့်ပါ",
+        hrs: "နေ့စဉ်နာရီ", div: "ခွဲရက်", absDed: "ပျက်ကွက်ဖြတ်မည်", flat: "OT နှုန်းပုံသေ (1x)",
+        menu: "Menu", setting: "Setting", lang: "ဘာသာစကား", country: "နိုင်ငံ / ငွေကြေး",
+        fontSetting: "Font setting", fontPageTitle: "Font Setting",
+        fontSizeLbl: "Font Size (စာလုံးအရွယ်အစား)", fontStyleLbl: "Font Style (စာလုံးပုံစံ)",
+        exch: "ပြင်ပငွေလဲနှုန်း", clearAll: "Clear Data / Reset",
+        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား?",
+        payToday: "ဒီနေ့ လစာထုတ်ရက်", payIn: d => `လစာထုတ်ရန် ${d} ရက်`,
+        months: ["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"],
+        daysH: ["တနင်္ဂနွေ","တနင်္လာ","အင်္ဂါ","ဗုဒ္ဓဟူး","ကြာသပတေး","သောကြာ","စနေ"],
+        st: { w: "အလုပ်ရက်", wh: "ပိတ်ရက်", ph: "အများပြည်သူပိတ်", a: "ပျက်ကွက်", l: "ခွင့်" },
+        tag: { w: "အလုပ်", wh: "ပိတ်", ph: "အများပိတ်", a: "ပျက်", l: "ခွင့်" },
+        saved: "သိမ်းပြီး", deleted: "ဖျက်ပြီး", cleared: "ဒေတာ ရှင်းပြီး", copied: "Copy ကူးပြီး",
+        profGuideTitle: "လစာ / အိုတီ ဆက်တင် အသုံးပြုပုံ",
+        profItems: [
+          ["နာရီစား", "OT 1 နာရီစာ နှုန်းဖြစ်သည်။ မထည့်ထားလျှင် (လစာ ÷ ခွဲရက် ÷ နေ့စဉ်နာရီ) ဖြင့် အလိုအလျောက် တွက်သည်။ OT နှုန်း သီးသန့်ရှိပါက ထည့်သင့်သည်။"],
+          ["နေ့စဉ်နာရီ", "ပုံမှန်အလုပ်ချိန် 1 ရက် နာရီ (များသောအားဖြင့် 8) ဖြစ်သည်။ 1 နာရီစား တွက်ရာတွင် သုံးသဖြင့် ထည့်သင့်သည်။"],
+          ["ခွဲရက်", "တစ်လလစာကို နေ့စား/နာရီစား ပြန်ခွဲသည့် ရက် (ဥပမာ 30 သို့မဟုတ် 26) ဖြစ်သည်။ ထည့်သင့်သည်။"],
+          ["ပျက်ကွက်ဖြတ်မည်", "ပြက္ခဒိန်တွင် 'ပျက်ကွက်' ထည့်ထားပါက 1 ရက်စာ ဖြတ်ယူမည်ဖြစ်သည်။ လစာစားအတွက် ဖွင့်ထားသင့်သည်။"],
+          ["OT နှုန်းပုံသေ (1x)", "1.5x / 2x / 3x မခွဲဘဲ OT နာရီတိုင်းကို 1x နှုန်းတည်း တွက်လိုမှသာ ရွေးသင့်သည်။ ပုံမှန်အားဖြင့် မရွေးသင့်ပါ။"]
+        ],
+        modeAdviceMonthly: "ပင်မတွင် 「လစာစား」 ရွေးထားပါသဖြင့် — အခြေခံလစာ၊ ခွဲရက်၊ နေ့စဉ်နာရီ တို့ကို ဖြည့်သင့်ပြီး ပျက်ကွက်ဖြတ်မည်ကို ဖွင့်ထားသင့်ပါသည်။ OT နှုန်းပုံသေ (1x) ကို မရွေးချယ်သင့်ပါ (1.5x/2x/3x မှန်စေရန်)။",
+        modeAdviceDaily: "ပင်မတွင် 「နေ့စား」 ရွေးထားပါသဖြင့် — နေ့စားနှုန်း၊ ခွဲရက်/နေ့စဉ်နာရီ တို့ကို ဖြည့်သင့်ပြီး ပျက်ကွက်ဖြတ်မည်ကို မရွေးချယ်သင့်ပါ (မဆင်းသည့်ရက်ကို ငွေမပေါင်းသောကြောင့်)။"
+      },
+      en: {
+        title: "OT & Salary", accBtn: "👤 Account",
+        home: "Home", cal: "Calendar", hist: "History", set: "Profile",
+        netEst: "Estimated Net Pay", dailyRate: "Daily", hrRate: "Hourly",
+        payMonthly: "Monthly", payDaily: "Daily",
+        baseSal: "Base Salary", baseDay: "Daily Rate",
+        ot: "Workday OT", allowances: "Allowances", dedTotal: "Deductions",
+        whOtTitle: "Off-day OT Pay", whOt2xLbl: "Off OT (2x)", whOt3xLbl: "Extra OT (3x)",
+        whNoData: "No off-day OT hours entered yet",
+        allowTitle: "Allowances", bus: "Bus", food: "Food", room: "Room", att: "Att. Bonus",
+        perWorkday: "Bus/Food × Workdays",
+        dedTitle: "Advance / Deductions", adv: "Advance", otherDed: "Other Ded.",
+        ssoTitle: "Social Security (SSO 5%)", ssoDescOn: "5% deducted (Max 750)", ssoDescOff: "Tap to enable",
+        copySlip: "Copy Slip", fillSun: "Fill Sundays", fillWork: "Fill Workdays", resetMo: "Reset Month",
+        guideBtn: "📖 How to Use", guideTitle: "Calendar Guide",
+        guides: [
+          ["‹ › Month Arrows", "Switch between previous and next months."],
+          ["Tap a Day", "Opens a popup to set status and OT hours."],
+          ["Off OT (2x) & Extra (3x)", "Enter 2x hours and extra 3x OT hours on off-days."],
+          ["Fill Sundays", "Marks Sundays as Off-day (Orange)."],
+          ["Fill Workdays", "Marks empty days as Workday (Green)."]
+        ],
+        status: "Status", otHrs: "OT Hours", whHrs2x: "Off OT (2x)", whHrs3x: "Extra OT (3x)", rate: "Rate",
+        save: "Save", del: "Delete", close: "Close",
+        workInfo: "Work Profile", salSet: "Salary / OT Settings",
+        name: "Name", eid: "Employee ID", role: "Role", dept: "Department",
+        loc: "Location", start: "Start Date", payDay: "Payday (1-31)",
+        mmkRate: "100,000 MMK =", hrPh: "Enter average OT pay rate per 1 hour",
+        hrs: "Hours/Day", div: "Divisor Days", absDed: "Deduct Absences", flat: "Flat OT (1x)",
+        menu: "Menu", setting: "Setting", lang: "Language", country: "Country / Currency",
+        fontSetting: "Font setting", fontPageTitle: "Font Setting",
+        fontSizeLbl: "Font Size", fontStyleLbl: "Font Style",
+        exch: "ပြင်ပငွေလဲနှုန်း", clearAll: "Clear Data / Reset",
+        clearConfirm: "Clear all saved data?",
+        payToday: "Payday today", payIn: d => `Payday in ${d}d`,
+        months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        daysH: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        st: { w: "Workday", wh: "Off-day", ph: "Public Holiday", a: "Absent", l: "Leave" },
+        tag: { w: "Work", wh: "Off", ph: "Hol", a: "Abs", l: "Lve" },
+        saved: "Saved", deleted: "Deleted", cleared: "Data cleared", copied: "Copied",
+        profGuideTitle: "Salary / OT Settings Guide",
+        profItems: [
+          ["Hourly Rate", "OT pay per hour. Auto-calculated from divisor & hours/day if left blank; fill if you have a fixed OT hourly rate."],
+          ["Hours/Day", "Normal shift hours per day (usually 8). Recommended to fill."],
+          ["Divisor Days", "Days used to divide salary (e.g., 30 or 26). Recommended to fill."],
+          ["Deduct Absences", "Deducts 1 day pay for each Absent day. Recommended ON for Monthly salary."],
+          ["Flat OT (1x)", "Forces 1x on all OT instead of 1.5x/2x/3x. Usually leave OFF."]
+        ],
+        modeAdviceMonthly: "Monthly mode is selected on Home: fill Base Salary, Divisor Days, and Hours/Day; keep Deduct Absences ON and Flat OT (1x) OFF.",
+        modeAdviceDaily: "Daily mode is selected on Home: fill Daily Rate, Divisor Days, and Hours/Day; keep Deduct Absences OFF."
+      },
+      th: {
+        title: "OT & เงินเดือน", accBtn: "👤 บัญชี",
+        home: "หน้าแรก", cal: "ปฏิทิน", hist: "ประวัติ", set: "โปรไฟล์",
+        netEst: "เงินเดือนสุทธิโดยประมาณ", dailyRate: "รายวัน", hrRate: "รายชั่วโมง",
+        payMonthly: "รายเดือน", payDaily: "รายวัน",
+        baseSal: "เงินเดือน", baseDay: "ค่าแรงรายวัน",
+        ot: "OT วันทำงาน", allowances: "เบี้ยเลี้ยง", dedTotal: "หักเงิน",
+        whOtTitle: "ค่า OT วันหยุด", whOt2xLbl: "OT วันหยุด (2x)", whOt3xLbl: "OT ล่วงเวลาเพิ่ม (3x)",
+        whNoData: "ยังไม่ได้กรอกชั่วโมง OT วันหยุด",
+        allowTitle: "เบี้ยเลี้ยง", bus: "ค่ารถ", food: "ค่าข้าว", room: "ค่าห้อง", att: "เบี้ยขยัน",
+        perWorkday: "คิดค่ารถ/ค่าข้าว × วันทำงาน",
+        dedTitle: "เบิกล่วงหน้า / รายการหัก", adv: "เบิกล่วงหน้า", otherDed: "หักอื่นๆ",
+        ssoTitle: "ประกันสังคม (SSO 5%)", ssoDescOn: "หัก 5% (สูงสุด 750)", ssoDescOff: "กดเพื่อเปิดใช้งาน",
+        copySlip: "คัดลอกสลิป", fillSun: "ใส่วันอาทิตย์หยุด", fillWork: "เติมวันทำงาน", resetMo: "ล้างเดือนนี้",
+        guideBtn: "📖 วิธีใช้งาน", guideTitle: "วิธีใช้ปฏิทิน",
+        guides: [
+          ["‹ › เปลี่ยนเดือน", "เลื่อนดูเดือนก่อนหน้าหรือเดือนถัดไป"],
+          ["กดเลือกวันที่", "เปิดหน้าต่างตั้งสถานะและชั่วโมง OT"],
+          ["OT วันหยุด (2x) & เพิ่ม (3x)", "กรอกชั่วโมง 2x และชั่วโมงเพิ่ม 3x ในวันหยุดแยกกันได้"],
+          ["ใส่วันอาทิตย์หยุด", "กำหนดวันอาทิตย์เป็นวันหยุด (สีส้ม)"],
+          ["เติมวันทำงาน", "เติมวันที่ยังว่างให้เป็นวันทำงาน (สีเขียว)"]
+        ],
+        status: "สถานะ", otHrs: "ชั่วโมง OT", whHrs2x: "OT วันหยุด (2x)", whHrs3x: "OT เพิ่ม (3x)", rate: "อัตรา",
+        save: "บันทึก", del: "ลบ", close: "ปิด",
+        workInfo: "ข้อมูลการทำงาน", salSet: "ตั้งค่าเงินเดือน / OT",
+        name: "ชื่อ", eid: "รหัสพนักงาน", role: "ตำแหน่ง", dept: "แผนก",
+        loc: "สถานที่", start: "วันเริ่มงาน", payDay: "วันจ่ายเงิน (1-31)",
+        mmkRate: "100,000 MMK =", hrPh: "ใส่ค่าล่วงเวลาเฉลี่ยต่อ 1 ชั่วโมง",
+        hrs: "ชม./วัน", div: "จำนวนวันหาร", absDed: "หักวันขาดงาน", flat: "OT อัตราเดียว (1x)",
+        menu: "เมนู", setting: "Setting", lang: "ภาษา", country: "ประเทศ / สกุลเงิน",
+        fontSetting: "Font setting", fontPageTitle: "Font Setting",
+        fontSizeLbl: "ขนาดตัวอักษร", fontStyleLbl: "รูปแบบฟอนต์",
+        exch: "ပြင်ပငွေလဲနှုန်း", clearAll: "Clear Data / Reset",
+        clearConfirm: "ต้องการล้างข้อมูลทั้งหมดหรือไม่?",
+        payToday: "วันจ่ายเงินวันนี้", payIn: d => `อีก ${d} วันจ่ายเงิน`,
+        months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
+        daysH: ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"],
+        st: { w: "วันทำงาน", wh: "วันหยุด", ph: "วันหยุดนักขัตฯ", a: "ขาดงาน", l: "ลา" },
+        tag: { w: "ทำ", wh: "หยุด", ph: "นักขัตฯ", a: "ขาด", l: "ลา" },
+        saved: "บันทึกแล้ว", deleted: "ลบแล้ว", cleared: "ล้างข้อมูลแล้ว", copied: "คัดลอกแล้ว",
+        profGuideTitle: "วิธีใช้ตั้งค่าเงินเดือน / OT",
+        profItems: [
+          ["อัตราต่อชั่วโมง", "ค่า OT ต่อชั่วโมง หากเว้นว่างจะคำนวณอัตโนมัติจากตัวหารและชม./วัน"],
+          ["ชม./วัน", "ชั่วโมงทำงานปกติต่อวัน (ปกติ 8) ควรกรอก"],
+          ["จำนวนวันหาร", "ตัวหารคำนวณรายวัน/รายชม. (เช่น 30 หรือ 26) ควรกรอก"],
+          ["หักวันขาดงาน", "หักเงิน 1 วันเมื่อบันทึกขาดงาน เหมาะกับโหมดรายเดือน"],
+          ["OT อัตราเดียว (1x)", "คิด OT ทุกชั่วโมงเป็น 1x ปกติไม่ควรเลือก"]
+        ],
+        modeAdviceMonthly: "เลือกโหมดรายเดือนที่หน้าแรก: ควรกรอกเงินเดือน ตัวหาร และ ชม./วัน และเปิดหักวันขาดงาน",
+        modeAdviceDaily: "เลือกโหมดรายวันที่หน้าแรก: ควรกรอกค่าแรงรายวัน ตัวหาร และ ชม./วัน และไม่จำเป็นต้องเปิดหักวันขาดงาน"
+      }
+    };
+
+    const DR = { w: 1.5, wh: 2, ph: 3 };
+    const DEF_P = {
+      lang: "my", country: "TH", fontStyle: "noto", fontSize: 15.5,
+      payMode: "monthly", salary: 0, daily: 0, hr: 0, hrs: 8, div: 30,
+      name: "", eid: "", role: "", dept: "", location: "", startDate: "", payDay: 30,
+      absDed: true, flat: false, perWorkdayAllow: false, localPer100kMmk: 0
+    };
+    const DEF_M = () => ({ days: {}, bus: 0, room: 0, food: 0, att: 0, adv: 0, de: 0, ssoOn: false });
+
+    const now = new Date();
+    let ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    let tab = "home", sel = null, guideOpen = false, profGuideOpen = false;
+    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, exModalOpen = false, popOpen = null;
+    let authMode = "login", exVal = 100000;
+    let session = { signedIn: false, email: "", name: "" };
+    let P = { ...DEF_P }, M = {}, mem = {};
+
+    const $ = s => document.querySelector(s);
+    const L = () => I18N[P.lang] || I18N.my;
+    const C = () => COUNTRIES[P.country] || COUNTRIES.TH;
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmt = n => C().sym + " " + (Math.round((+n || 0) * 100) / 100).toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtK = n => Math.round(+n || 0).toLocaleString("en") + " MMK";
+    const fmtNum = n => (Math.round((+n || 0) * 100) / 100).toString();
+    const valOrEmpty = v => (+v && +v !== 0) ? +v : "";
+    const mo = k => Object.assign(DEF_M(), M[k] || {});
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $("#toast"); el.textContent = msg; el.classList.remove("hid");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hid"), 1800);
+    }
+
+    function ls(op, k, v) {
+      try { return op === "g" ? localStorage.getItem(k) : localStorage.setItem(k, v); }
+      catch (e) { return op === "g" ? mem[k] : (mem[k] = v); }
+    }
+
+    function applyAppearance() {
+      const theme = ls("g", "otcalc_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      $("#themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.documentElement.style.setProperty("--fs", (+P.fontSize || 15.5) + "px");
+      document.documentElement.style.setProperty("--ff", (FONTS[P.fontStyle] || FONTS.noto).ff);
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      ls("s", "otcalc_theme", next); applyAppearance();
+    }
+
+    function storageKey() {
+      return session.signedIn && session.email
+        ? "otcalc_acc_" + btoa(unescape(encodeURIComponent(session.email.toLowerCase()))).slice(0, 32)
+        : "otcalc_guest";
+    }
+
+    function loadLocal() {
+      const raw = ls("g", storageKey());
+      if (raw) {
+        try { const parsed = JSON.parse(raw); P = { ...DEF_P, ...(parsed.P || {}) }; M = parsed.M || {}; return; } catch (e) {}
+      }
+      P = { ...DEF_P }; M = {};
+    }
+
+    function persist() {
+      ls("s", storageKey(), JSON.stringify({ P, M }));
+      if (session.signedIn && session.email) {
+        const accounts = JSON.parse(ls("g", "otcalc_accounts") || "{}");
+        const key = session.email.toLowerCase();
+        if (accounts[key]) { accounts[key].P = P; accounts[key].M = M; ls("s", "otcalc_accounts", JSON.stringify(accounts)); }
+      }
+    }
+
+    function rates() {
+      const div = +P.div > 0 ? +P.div : 30, hrs = +P.hrs > 0 ? +P.hrs : 8;
+      const dw = P.payMode === "daily" ? (+P.daily || 0) : (+P.salary || 0) / div;
+      const hw = +P.hr > 0 ? +P.hr : (dw / hrs);
+      return { dw, hw };
+    }
+
+    function calc(k) {
+      const m = mo(k), { dw, hw } = rates();
+      let wd = 0, hd = 0, ab = 0, lv = 0, ot = 0, otp = 0;
+      let wh2h = 0, wh3h = 0, wh2p = 0, wh3p = 0;
+
+      for (const [, v] of Object.entries(m.days || {})) {
+        if (v.s === "w") wd++;
+        else if (v.s === "wh" || v.s === "ph") hd++;
+        else if (v.s === "a") ab++;
+        else if (v.s === "l") lv++;
+
+        if (v.s === "wh") {
+          const h2 = +v.h || 0, h3 = +v.h3 || 0;
+          const r2 = P.flat ? 1 : (+v.r || 2), r3 = P.flat ? 1 : 3;
+          if (h2 > 0) { wh2h += h2; wh2p += h2 * hw * r2; }
+          if (h3 > 0) { wh3h += h3; wh3p += h3 * hw * r3; }
+        } else if (v.s !== "a" && v.s !== "l") {
+          const h = +v.h || 0;
+          if (h > 0) { const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5); ot += h; otp += h * hw * r; }
+        }
+      }
+
+      const whOtPay = wh2p + wh3p, whOtHrs = wh2h + wh3h;
+      const basePay = P.payMode === "daily" ? (wd * dw) : (+P.salary || 0);
+      const mult = P.perWorkdayAllow ? wd : 1;
+      const allowTotal = (+m.bus || 0) * mult + (+m.food || 0) * mult + (+m.room || 0) + (+m.att || 0);
+      const ssoBase = P.payMode === "daily" ? basePay : (+P.salary || 0);
+      const ssoAmt = (m.ssoOn && C().sso) ? Math.min(750, Math.round(ssoBase * 0.05)) : 0;
+      const ad = (P.payMode === "monthly" && P.absDed) ? ab * dw : 0;
+      const dedTotal = (+m.adv || 0) + (+m.de || 0) + ssoAmt + ad;
+      const net = basePay + otp + whOtPay + allowTotal - dedTotal;
+      const mmk = (+P.localPer100kMmk > 0 && P.country !== "MM") ? (net / (+P.localPer100kMmk)) * 100000 : 0;
+      return { basePay, wd, hd, ab, lv, ot, otp, wh2h, wh3h, whOtHrs, whOtPay, allowTotal, ssoAmt, ad, dedTotal, net, mmk, dw, hw, m };
+    }
+
+    function payCountdown() {
+      const pd = Math.min(31, Math.max(1, +P.payDay || 30));
+      const today = new Date(), y = today.getFullYear(), m = today.getMonth(), d = today.getDate();
+      const targetThis = Math.min(pd, new Date(y, m + 1, 0).getDate());
+      if (d === targetThis) return L().payToday;
+      let target = new Date(y, m, targetThis);
+      if (d > targetThis) target = new Date(y, m + 1, Math.min(pd, new Date(y, m + 2, 0).getDate()));
+      return L().payIn(Math.ceil((target - new Date(y, m, d)) / 86400000));
+    }
+
+    function render() {
+      applyAppearance();
+      const t = L();
+      $("#curSymTop").textContent = C().code;
+      $("#appTitle").textContent = t.title;
+      $("#authBadge").textContent = session.signedIn ? "👤 " + (session.name || session.email) : t.accBtn;
+      $("#nav").innerHTML = [
+        ["home", "🏠", t.home], ["cal", "📅", t.cal], ["hist", "📊", t.hist], ["set", "💼", t.set]
+      ].map(([k, ic, lbl]) => `<button class="${tab === k ? "on" : ""}" onclick="tab='${k}';sel=null;guideOpen=false;profGuideOpen=false;render()">${ic}<div>${lbl}</div></button>`).join("");
+
+      $("#app").innerHTML = ({ home, cal, hist, set, acc }[tab] || home)();
+      renderModal(); renderDrawer();
+    }
+
+    function monbar() {
+      const [y, m] = ym.split("-").map(Number);
+      return `<div class="mon"><button class="sec" onclick="mv(-1)">‹</button><b>${L().months[m - 1]} ${y}</b><button class="sec" onclick="mv(1)">›</button></div>`;
+    }
+
+    function mv(n) {
+      let [y, m] = ym.split("-").map(Number);
+      m += n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+      ym = y + "-" + String(m).padStart(2, "0"); sel = null; render();
+    }
+
+    function home() {
+      const t = L(), c = calc(ym), m = c.m, isDaily = P.payMode === "daily";
+      return monbar() + `
+        <div class="hero">
+          <div class="hero-top"><span>${t.netEst}</span><span class="pay-tag">${payCountdown()}</span></div>
+          <b>${fmt(c.net)}</b>
+          <div class="hero-sub">${t.dailyRate} ${fmt(c.dw)} · ${t.hrRate} ${fmt(c.hw)}</div>
+          ${c.mmk > 0 ? `<div class="hero-mmk">≈ ${fmtK(c.mmk)}</div>` : ""}
+        </div>
+
+        <div class="card">
+          <div class="seg-row">
+            <div class="seg">
+              <button class="${!isDaily ? "on" : ""}" onclick="updateProfile('payMode','monthly','text')">${t.payMonthly}</button>
+              <button class="${isDaily ? "on" : ""}" onclick="updateProfile('payMode','daily','text')">${t.payDaily}</button>
+            </div>
+            <input type="number" step="any" inputmode="decimal"
+              placeholder="${isDaily ? t.baseDay : t.baseSal} (${C().code})"
+              value="${valOrEmpty(isDaily ? P.daily : P.salary)}"
+              onchange="updateProfile('${isDaily ? "daily" : "salary"}',this.value,'number')">
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><small>${isDaily ? `${t.baseDay} (${c.wd}d)` : t.baseSal}</small><b>${fmt(c.basePay)}</b></div>
+          <div class="stat"><small>${t.ot} (${fmtNum(c.ot)}h)</small><b class="pos">+${fmt(c.otp)}</b></div>
+          <div class="stat"><small>${t.allowances}</small><b class="pos">+${fmt(c.allowTotal)}</b></div>
+          <div class="stat"><small>${t.dedTotal}</small><b class="neg">-${fmt(c.dedTotal)}</b></div>
+        </div>
+
+        <div class="wh-ot-box">
+          <div class="wh-ot-top"><small>🧡 ${t.whOtTitle}</small><b>+${fmt(c.whOtPay)}</b></div>
+          <div class="wh-ot-sub">${c.whOtHrs > 0 ? `${t.whOt2xLbl}: ${fmtNum(c.wh2h)}h · ${t.whOt3xLbl}: ${fmtNum(c.wh3h)}h` : t.whNoData}</div>
+        </div>
+
+        <div class="card">
+          <h2>${t.allowTitle}</h2>
+          <div class="g4">
+            <div><label>${t.bus}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.bus)}" onchange="setExtra('bus',this.value)"></div>
+            <div><label>${t.food}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.food)}" onchange="setExtra('food',this.value)"></div>
+            <div><label>${t.room}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.room)}" onchange="setExtra('room',this.value)"></div>
+            <div><label>${t.att}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.att)}" onchange="setExtra('att',this.value)"></div>
+          </div>
+          <label class="check-lbl"><input type="checkbox" ${P.perWorkdayAllow ? "checked" : ""} onchange="updateProfile('perWorkdayAllow',this.checked,'bool')"> ${t.perWorkday}</label>
+        </div>
+
+        <div class="card">
+          <h2>${t.dedTitle}</h2>
+          <div class="g2">
+            <div><label>${t.adv} (${C().code})</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.adv)}" onchange="setExtra('adv',this.value)"></div>
+            <div><label>${t.otherDed} (${C().code})</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.de)}" onchange="setExtra('de',this.value)"></div>
+          </div>
+          ${C().sso ? `
+          <div class="toggle-card ${m.ssoOn ? "on" : ""}" onclick="toggleSso()">
+            <div class="tc-text"><b>${t.ssoTitle}</b><small>${m.ssoOn ? t.ssoDescOn + " (-" + fmt(c.ssoAmt) + ")" : t.ssoDescOff}</small></div>
+            <div class="switch ${m.ssoOn ? "on" : ""}"></div>
+          </div>` : ""}
+          <div class="btn-row">
+            <button onclick="copySlip()">${t.copySlip}</button>
+            <button class="ghost" onclick="exportCsv()">CSV</button>
+            <button class="ghost" onclick="exportJson()">Backup</button>
+            <button class="sec" onclick="$('#jsonFile').click()">Restore</button>
+          </div>
+        </div>`;
+    }
+
+    function setExtra(f, v) { if (!M[ym]) M[ym] = DEF_M(); M[ym][f] = +v || 0; persist(); render(); toast(L().saved); }
+    function toggleSso() { if (!M[ym]) M[ym] = DEF_M(); M[ym].ssoOn = !M[ym].ssoOn; persist(); render(); }
+
+    function copySlip() {
+      const t = L(), c = calc(ym), [y, m] = ym.split("-");
+      const txt = [
+        `[${t.months[(+m || 1) - 1]} ${y}]`,
+        P.name ? `${t.name}: ${P.name}` : "",
+        `${P.payMode === "daily" ? t.baseDay : t.baseSal}: ${fmt(c.basePay)}`,
+        `${t.ot} (${fmtNum(c.ot)}h): +${fmt(c.otp)}`,
+        `${t.whOtTitle} (${fmtNum(c.whOtHrs)}h): +${fmt(c.whOtPay)}`,
+        `${t.allowances}: +${fmt(c.allowTotal)}`,
+        `${t.dedTotal}: -${fmt(c.dedTotal)}`,
+        `${t.netEst}: ${fmt(c.net)}${c.mmk > 0 ? " (≈ " + fmtK(c.mmk) + ")" : ""}`
+      ].filter(Boolean).join("\n");
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast(t.copied));
+    }
+
+    function cal() {
+      const t = L(), [y, mn] = ym.split("-").map(Number);
+      const first = new Date(y, mn - 1, 1).getDay(), total = new Date(y, mn, 0).getDate(), m = mo(ym);
+      let h = t.daysH.map(d => `<div class="h">${d}</div>`).join("") + "<div></div>".repeat(first);
+      for (let d = 1; d <= total; d++) {
+        const v = m.days[d], cls = ["d"];
+        if (v && v.s) cls.push("s-" + v.s);
+        if (sel === d) cls.push("sel");
+        let sub = "";
+        if (v) { const tg = t.tag[v.s] || "", totH = (+v.h || 0) + (v.s === "wh" ? (+v.h3 || 0) : 0); sub = totH > 0 ? `${tg} ${fmtNum(totH)}h` : tg; }
+        h += `<div class="${cls.join(" ")}" onclick="sel=${d};guideOpen=false;renderModal()"><span>${d}</span><i>${esc(sub)}</i></div>`;
+      }
+      return monbar() + `<div class="card">
+        <div class="cal">${h}</div>
+        <div class="legend">
+          <span><i class="dot dot-w"></i>${t.st.w}</span><span><i class="dot dot-wh"></i>${t.st.wh}</span>
+          <span><i class="dot dot-ph"></i>${t.st.ph}</span><span><i class="dot dot-a"></i>${t.st.a}</span><span><i class="dot dot-l"></i>${t.st.l}</span>
+        </div>
+        <div class="btn-row">
+          <button class="ghost" onclick="fillSundays()">${t.fillSun}</button>
+          <button class="ghost" onclick="quickFillWorkdays()">${t.fillWork}</button>
+          <button class="sec" onclick="resetMonth()">${t.resetMo}</button>
+        </div>
+        <button class="guide-bar" onclick="guideOpen=true;sel=null;renderModal()">${t.guideBtn}</button>
+      </div>`;
+    }
+
+    function renderModal() {
+      const root = $("#modalRoot"), t = L();
+      if (exModalOpen) {
+        const rate = +P.localPer100kMmk || 0, converted = rate > 0 ? ((+exVal || 0) / 100000) * rate : 0;
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){exModalOpen=false;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>💱 ${t.exch}</h2><button class="icon-btn" onclick="exModalOpen=false;renderModal()">✕</button></div>
+            <label>${t.mmkRate} (${C().code})</label>
+            <input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(P.localPer100kMmk)}" onchange="updateProfile('localPer100kMmk',this.value,'number')">
+            <label>MMK</label>
+            <input type="number" step="any" inputmode="decimal" value="${exVal}" oninput="exVal=+this.value||0;renderModal()">
+            <div class="ex-result"><span>${C().code}</span><span>${fmt(converted)}</span></div>
+          </div>
+        </div>`;
+        return;
+      }
+      if (profGuideOpen && tab === "set") {
+        const modeText = P.payMode === "daily" ? t.modeAdviceDaily : t.modeAdviceMonthly;
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){profGuideOpen=false;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${t.profGuideTitle}</h2><button class="icon-btn" onclick="profGuideOpen=false;renderModal()">✕</button></div>
+            <div class="guide-item" style="background:var(--pri-soft);padding:9px;border-radius:12px;margin-bottom:6px"><b>${modeText}</b></div>
+            ${t.profItems.map(([k, v]) => `<div class="guide-item"><b>${k}</b><div style="color:var(--mut)">${v}</div></div>`).join("")}
+            <div class="btn-row"><button style="width:100%" onclick="profGuideOpen=false;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
+      if (guideOpen && tab === "cal") {
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){guideOpen=false;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${t.guideTitle}</h2><button class="icon-btn" onclick="guideOpen=false;renderModal()">✕</button></div>
+            ${t.guides.map(([k, v]) => `<div class="guide-item"><b>${k}</b><div style="color:var(--mut)">${v}</div></div>`).join("")}
+            <div class="btn-row"><button style="width:100%" onclick="guideOpen=false;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
+      if (!sel || tab !== "cal") { root.innerHTML = ""; return; }
+      const [, mn] = ym.split("-").map(Number);
+      const v = mo(ym).days[sel] || { s: "w", h: 0, h3: 0, r: DR.w };
+      const isNoOt = v.s === "a" || v.s === "l", isWh = v.s === "wh";
+      root.innerHTML = `<div class="overlay" onclick="if(event.target===this){sel=null;renderModal()}">
+        <div class="modal">
+          <div class="modal-head"><h2>${sel} ${t.months[mn - 1]}</h2><button class="icon-btn" onclick="sel=null;renderModal()">✕</button></div>
+          <label>${t.status}</label>
+          <select id="es" onchange="onStatusChange()">
+            ${Object.entries(t.st).map(([k, l]) => `<option value="${k}" ${v.s === k ? "selected" : ""}>${l}</option>`).join("")}
+          </select>
+          <div class="${isNoOt ? "hid" : ""}" id="eo">
+            <div class="g2">
+              <div><label id="lblH2">${isWh ? t.whHrs2x : t.otHrs}</label><input id="eh" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h)}"></div>
+              <div id="rateWrap" class="${isWh ? "hid" : ""}"><label>${t.rate}</label><select id="er">${[1.5, 2, 3].map(r => `<option value="${r}" ${(+v.r || 1.5) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
+              <div id="wh3Wrap" class="${isWh ? "" : "hid"}"><label>${t.whHrs3x}</label><input id="eh3" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h3)}"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button onclick="saveDay()">${t.save}</button>
+            <button class="del" onclick="clearDay()">${t.del}</button>
+            <button class="sec" onclick="sel=null;renderModal()">${t.close}</button>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function onStatusChange() {
+      const s = $("#es").value, t = L(), isNoOt = s === "a" || s === "l", isWh = s === "wh";
+      $("#eo").classList.toggle("hid", isNoOt);
+      $("#rateWrap").classList.toggle("hid", isWh);
+      $("#wh3Wrap").classList.toggle("hid", !isWh);
+      $("#lblH2").textContent = isWh ? t.whHrs2x : t.otHrs;
+      if (DR[s] && $("#er")) $("#er").value = DR[s];
+    }
+
+    function saveDay() {
+      if (!M[ym]) M[ym] = DEF_M();
+      const s = $("#es").value, noOt = s === "a" || s === "l";
+      M[ym].days[sel] = {
+        s, h: noOt ? 0 : (+$("#eh")?.value || 0),
+        h3: (!noOt && s === "wh") ? (+$("#eh3")?.value || 0) : 0,
+        r: s === "wh" ? 2 : (+$("#er")?.value || DR[s] || 1.5)
+      };
+      sel = null; persist(); render(); toast(L().saved);
+    }
+
+    function clearDay() { if (M[ym]?.days) delete M[ym].days[sel]; sel = null; persist(); render(); toast(L().deleted); }
+
+    function fillSundays() {
+      if (!M[ym]) M[ym] = DEF_M();
+      const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate();
+      for (let d = 1; d <= total; d++) if (new Date(y, mn - 1, d).getDay() === 0 && !M[ym].days[d]) M[ym].days[d] = { s: "wh", h: 0, h3: 0, r: 2 };
+      persist(); render(); toast(L().saved);
+    }
+
+    function quickFillWorkdays() {
+      if (!M[ym]) M[ym] = DEF_M();
+      const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate();
+      for (let d = 1; d <= total; d++) if (!M[ym].days[d]) M[ym].days[d] = { s: "w", h: 0, h3: 0, r: 1.5 };
+      persist(); render(); toast(L().saved);
+    }
+
+    function resetMonth() { delete M[ym]; sel = null; persist(); render(); toast(L().cleared); }
+
+    function hist() {
+      const t = L(), keys = Object.keys(M).sort().reverse();
+      if (!keys.length) return `<div class="card"><h2>${t.hist}</h2><div class="row"><span>-</span></div></div>`;
+      return `<div class="card"><h2>${t.hist}</h2>` + keys.map(k => {
+        const c = calc(k), [y, m] = k.split("-");
+        return `<div class="row hist-item" onclick="ym='${k}';tab='home';render()"><span><b>${t.months[(+m || 1) - 1]} ${y}</b> · OT ${fmtNum(c.ot + c.whOtHrs)}h</span><b>${fmt(c.net)}</b></div>`;
+      }).join("") + `</div>`;
+    }
+
+    function set() {
+      const t = L();
+      const inp = (k, l, ty = "text", ph = "") => {
+        const v = ty === "number" ? valOrEmpty(P[k]) : esc(P[k]);
+        return `<label>${l}</label><input type="${ty}" step="${ty === "number" ? "any" : ""}" inputmode="${ty === "number" ? "decimal" : "text"}" placeholder="${esc(ph)}" value="${v}" onchange="updateProfile('${k}',this.value,'${ty}')">`;
+      };
+      return `<div class="card">
+        <h2>${t.workInfo}</h2>
+        <div class="g2"><div>${inp("name", t.name)}</div><div>${inp("eid", t.eid)}</div></div>
+        <div class="g2"><div>${inp("role", t.role)}</div><div>${inp("dept", t.dept)}</div></div>
+        <div class="g2"><div>${inp("location", t.loc)}</div><div>${inp("startDate", t.start, "date")}</div></div>
+        ${inp("payDay", t.payDay, "number", "30")}
+      </div>
+
+      <div class="card">
+        <h2>${t.salSet}</h2>
+        <label>${t.hrRate} (${C().code})</label>
+        <input type="number" step="any" inputmode="decimal" placeholder="${esc(t.hrPh)}" value="${valOrEmpty(P.hr)}" onchange="updateProfile('hr',this.value,'number')">
+        <div class="g2">
+          <div>${inp("hrs", t.hrs, "number", "8")}</div>
+          <div>${inp("div", t.div, "number", "30")}</div>
+        </div>
+        <label class="check-lbl"><input type="checkbox" ${P.absDed ? "checked" : ""} onchange="updateProfile('absDed',this.checked,'bool')"> ${t.absDed}</label>
+        <label class="check-lbl"><input type="checkbox" ${P.flat ? "checked" : ""} onchange="updateProfile('flat',this.checked,'bool')"> ${t.flat}</label>
+        <button class="guide-bar" onclick="profGuideOpen=true;renderModal()">${t.guideBtn}</button>
+      </div>`;
+    }
+
+    function updateProfile(k, v, ty) {
+      P[k] = ty === "bool" ? !!v : (ty === "number" ? (+v || 0) : String(v).trim());
+      popOpen = null;
+      persist(); render(); toast(L().saved);
+    }
+
+    function openDrawer(state) {
+      drawerOpen = state;
+      if (!state) { settingPageOpen = false; fontPageOpen = false; popOpen = null; }
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const root = $("#drawerRoot");
+      if (!drawerOpen && !settingPageOpen && !fontPageOpen) { root.innerHTML = ""; return; }
+      const t = L();
+
+      if (fontPageOpen) {
+        root.innerHTML = `<div class="subpage">
+          <div class="subpage-head">
+            <button class="icon-btn" onclick="fontPageOpen=false;settingPageOpen=true;renderDrawer()">‹</button>
+            <b>${t.fontPageTitle}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+          <div class="card">
+            <b>${t.fontSizeLbl}</b>
+            <div class="size-box">
+              ${FONT_SIZES.map(s => `<button class="size-btn ${+P.fontSize === s.v ? "on" : ""}" onclick="updateProfile('fontSize',${s.v},'number')"><span>${s.lbl}</span><small style="opacity:.75">${s.px}</small></button>`).join("")}
+            </div>
+          </div>
+          <div class="card">
+            <b>${t.fontStyleLbl}</b>
+            <div class="style-list">
+              ${Object.entries(FONTS).map(([k, f]) => `<button class="style-opt ${P.fontStyle === k ? "on" : ""}" style="font-family:${f.ff}" onclick="updateProfile('fontStyle','${k}','text')"><div><b>${f.lbl}</b><div style="font-size:.82rem;opacity:.8">${f.sample}</div></div><span>${P.fontStyle === k ? "✓" : ""}</span></button>`).join("")}
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (settingPageOpen) {
+        root.innerHTML = `<div class="subpage">
+          <div class="subpage-head">
+            <button class="icon-btn" onclick="settingPageOpen=false;drawerOpen=true;renderDrawer()">‹</button>
+            <b>⚙️ ${t.setting}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+          <div class="card">
+            <button class="m-link" onclick="settingPageOpen=false;fontPageOpen=true;renderDrawer()"><span>Aa ${t.fontSetting}</span><span>›</span></button>
+            <button class="m-link" style="margin-top:10px" onclick="settingPageOpen=false;drawerOpen=false;exModalOpen=true;renderDrawer();renderModal()"><span>💱 ${t.exch}</span><span>›</span></button>
+          </div>
+        </div>`;
+        return;
+      }
+
+      root.innerHTML = `<div class="drawer-bg" onclick="popOpen=null;openDrawer(false)"></div>
+        <div class="drawer" onclick="if(event.target.closest('.pop-wrap')===null){popOpen=null;renderPopover()}">
+          <div class="m-top">
+            <b>☰ ${t.menu}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+
+          <div class="m-card m-row">
+            <div class="m-left">🌐 ${t.lang}</div>
+            <div class="pop-wrap">
+              <button class="circle-pill" id="langPillBtn" onclick="event.stopPropagation();popOpen=popOpen==='lang'?null:'lang';renderPopover()">${P.lang.toUpperCase()} ▾</button>
+            </div>
+          </div>
+
+          <div class="m-card m-row">
+            <div class="m-left">🌍 ${t.country}</div>
+            <div class="pop-wrap">
+              <button class="circle-pill" id="curPillBtn" onclick="event.stopPropagation();popOpen=popOpen==='cur'?null:'cur';renderPopover()">${C().flag} ${C().code} ▾</button>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <button class="m-link" style="margin-top:0" onclick="drawerOpen=false;settingPageOpen=true;renderDrawer()"><span>⚙️ ${t.setting}</span><span>›</span></button>
+          </div>
+
+          <div class="m-card" style="padding:0;border:0;background:transparent;box-shadow:none">
+            <button class="m-clear" onclick="clearAllData()"><span>🗑 ${t.clearAll}</span><span>↻</span></button>
+          </div>
+          <div id="popSlot"></div>
+        </div>`;
+      renderPopover();
+    }
+
+    function renderPopover() {
+      const slot = $("#popSlot");
+      if (!slot) return;
+      if (!popOpen) { slot.innerHTML = ""; return; }
+      const btn = popOpen === "lang" ? $("#langPillBtn") : $("#curPillBtn");
+      const rect = btn?.getBoundingClientRect();
+      const topPos = rect ? Math.round(rect.bottom + 6) : 120;
+
+      if (popOpen === "lang") {
+        slot.innerHTML = `<div class="pop-menu" style="top:${topPos}px">
+          ${Object.entries(LANGS).map(([k, lbl]) => `<button class="pop-item ${P.lang === k ? "on" : ""}" onclick="updateProfile('lang','${k}','text')"><span>${lbl}</span><span>${P.lang === k ? "✓" : ""}</span></button>`).join("")}
+        </div>`;
+      } else {
+        slot.innerHTML = `<div class="pop-menu" style="top:${topPos}px">
+          ${Object.entries(COUNTRIES).map(([k, v]) => `<button class="pop-item ${P.country === k ? "on" : ""}" onclick="updateProfile('country','${k}','text')"><span>${v.flag} ${v.name}</span><b>${v.code}</b></button>`).join("")}
+        </div>`;
+      }
+    }
+
+    function clearAllData() {
+      if (!confirm(L().clearConfirm)) return;
+      M = {}; P = { ...DEF_P, lang: P.lang, country: P.country, fontStyle: P.fontStyle, fontSize: P.fontSize };
+      sel = null; guideOpen = false; profGuideOpen = false; drawerOpen = false; settingPageOpen = false; fontPageOpen = false;
+      persist(); render(); toast(L().cleared);
+    }
+
+    function acc() {
+      if (session.signedIn) {
+        return `<div class="card"><h2>Account</h2>
+          <div class="row"><span>${L().name}</span><b>${esc(session.name || P.name || "-")}</b></div>
+          <div class="row"><span>Email</span><b>${esc(session.email)}</b></div>
+          <div class="btn-row"><button class="sec" onclick="signOut()">Sign out</button></div></div>`;
+      }
+      const up = authMode === "signup";
+      return `<div class="card"><h2>${up ? "Sign Up" : "Sign In"}</h2>
+        ${up ? `<label>${L().name}</label><input id="accName" type="text" value="${esc(P.name)}">` : ""}
+        <label>Email</label><input id="accEmail" type="email" placeholder="name@email.com">
+        <label>Password</label><input id="accPass" type="password" placeholder="••••">
+        <div class="btn-row">
+          <button onclick="submitAuth()">${up ? "Sign Up" : "Sign In"}</button>
+          <button class="sec" onclick="authMode='${up ? "login" : "signup"}';render()">${up ? "Sign In" : "Sign Up"}</button>
+        </div></div>`;
+    }
+
+    function submitAuth() {
+      const email = ($("#accEmail")?.value || "").trim().toLowerCase(), pass = ($("#accPass")?.value || "").trim();
+      if (!email.includes("@") || pass.length < 4) return toast("Email / Password");
+      const accounts = JSON.parse(ls("g", "otcalc_accounts") || "{}");
+      if (authMode === "signup") {
+        const name = ($("#accName")?.value || "").trim() || email.split("@")[0];
+        const newP = { ...P, name }; accounts[email] = { pass, name, P: newP, M };
+        ls("s", "otcalc_accounts", JSON.stringify(accounts)); session = { signedIn: true, email, name }; P = newP;
+      } else {
+        const f = accounts[email]; if (!f || f.pass !== pass) return toast("Error");
+        session = { signedIn: true, email, name: f.name || email.split("@")[0] }; P = { ...DEF_P, ...(f.P || {}) }; M = f.M || {};
+      }
+      ls("s", "otcalc_active_session", JSON.stringify(session)); persist(); tab = "home"; render(); toast(L().saved);
+    }
+
+    function signOut() { persist(); session = { signedIn: false, email: "", name: "" }; ls("s", "otcalc_active_session", JSON.stringify(session)); loadLocal(); tab = "home"; render(); }
+    function downloadFile(filename, content, mime) { const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function exportCsv() {
+      const c = calc(ym), rows = [["Date", "Status", "OT_2x_or_Base", "Extra_3x", "Rate", "Est_Pay"]];
+      Object.entries(c.m.days || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([d, v]) => {
+        const isNoOt = v.s === "a" || v.s === "l", h = isNoOt ? 0 : (+v.h || 0), h3 = (!isNoOt && v.s === "wh") ? (+v.h3 || 0) : 0;
+        const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5), pay = (h * c.hw * r) + (h3 * c.hw * (P.flat ? 1 : 3));
+        rows.push([ym + "-" + String(d).padStart(2, "0"), L().st[v.s] || v.s, h, h3, r, pay.toFixed(2)]);
+      });
+      rows.push([], ["Net", c.net.toFixed(2)]);
+      downloadFile(`ot-${ym}.csv`, "\ufeff" + rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv;charset=utf-8");
+    }
+    function exportJson() { downloadFile(`ot-backup-${ym}.json`, JSON.stringify({ P, M }, null, 2), "application/json;charset=utf-8"); }
+    function importJson(ev) {
+      const file = ev.target.files?.[0]; if (!file) return;
+      const r = new FileReader(); r.onload = () => {
+        try { const parsed = JSON.parse(r.result); if (parsed.P) P = { ...DEF_P, ...parsed.P }; if (parsed.M && typeof parsed.M === "object") M = parsed.M; persist(); render(); toast(L().saved); } catch (e) { toast("Invalid JSON"); }
+        ev.target.value = "";
+      }; r.readAsText(file);
+    }
+
+    const s = ls("g", "otcalc_active_session");
+    if (s) { try { session = JSON.parse(s); } catch (e) {} }
+    loadLocal();
+    render();
+  </script>
+</body>
+</html>
