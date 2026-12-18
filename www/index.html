@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
   <meta charset="utf-8">
-  <title>OT & လစာ</title>
+  <title>OT & Salary</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#059669">
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Edu+VIC+WA+NT+Hand:wght@400;600;700&family=Lobster+Two:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -43,22 +43,23 @@
       font-size: 1rem; line-height: 1.55;
     }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .top-left, .top-actions { display: flex; align-items: center; gap: 7px; }
+    .top-left, .top-actions { display: flex; align-items: center; gap: 7px; min-width: 40px; }
+    .top-actions { justify-content: flex-end; }
     .icon-btn {
       width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--bd);
       background: var(--card); color: var(--tx); font-size: 1.15rem;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; padding: 0; box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
     }
-    h1 { margin: 0; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    h1 span { color: var(--pri); }
-    h2 { margin: 0 0 9px; font-size: 0.96rem; font-weight: 700; }
-    .pill {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--bd);
-      background: var(--card); color: var(--tx); font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+    .brand-frame { flex: 1; display: flex; justify-content: center; align-items: center; }
+    .brand-badge {
+      padding: 6px 16px; border-radius: 999px;
+      background: var(--card); border: 1.5px solid var(--pri);
+      box-shadow: 0 0 0 3px var(--pri-soft);
+      font-size: 0.98rem; font-weight: 700; letter-spacing: .2px;
+      color: var(--tx); white-space: nowrap;
     }
-    .pill.pri { color: var(--pri); border-color: transparent; background: var(--pri-soft); }
+    h2 { margin: 0 0 9px; font-size: 0.96rem; font-weight: 700; }
     .card {
       background: var(--card); border: 1px solid var(--bd); border-radius: 18px;
       padding: 13px; margin: 10px 0; box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
@@ -67,8 +68,15 @@
       background: var(--hero); color: #fff; border-radius: 22px;
       padding: 17px 16px; box-shadow: 0 10px 24px rgba(5, 150, 105, .22);
     }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; opacity: .94; }
-    .pay-tag { background: rgba(255, 255, 255, .2); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; opacity: .96; }
+    .hero-title-wrap { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .flag-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .32);
+      font-size: 0.78rem; font-weight: 700; backdrop-filter: blur(4px);
+    }
+    .pay-tag { background: rgba(255, 255, 255, .2); padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
     .hero b { display: block; font-size: 2.15rem; line-height: 1.2; margin: 7px 0 4px; letter-spacing: -.4px; }
     .hero-sub { font-size: 0.82rem; opacity: .94; }
     .hero-mmk { margin-top: 7px; display: inline-block; background: rgba(0, 0, 0, .2); padding: 3px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
@@ -78,14 +86,12 @@
     .stat b { display: block; font-size: 1rem; margin-top: 2px; font-weight: 700; }
 
     .wh-ot-box {
-      background: linear-gradient(135deg, rgba(249, 115, 22, .11), rgba(124, 58, 237, .08));
-      border: 1px solid rgba(249, 115, 22, .35); border-radius: 16px;
-      padding: 12px 13px; margin: 10px 0;
+      background: var(--card); border: 1px solid var(--bd); border-left: 4px solid var(--pri);
+      border-radius: 16px; padding: 12px 14px; margin: 10px 0;
     }
     .wh-ot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .wh-ot-top small { font-size: 0.8rem; font-weight: 700; color: #ea580c; }
-    :root[data-theme="dark"] .wh-ot-top small { color: #fb923c; }
-    .wh-ot-top b { font-size: 1.15rem; color: var(--tx); }
+    .wh-ot-top small { font-size: 0.84rem; font-weight: 700; color: var(--tx); }
+    .wh-ot-top b { font-size: 1.12rem; color: var(--pri); }
     .wh-ot-sub { font-size: 0.78rem; color: var(--mut); margin-top: 4px; }
 
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--bd); font-size: 0.88rem; }
@@ -180,12 +186,10 @@
     .check-lbl input { width: auto; }
     .hist-item { cursor: pointer; }
 
-    /* Sub-page / Modal Popup */
     .subpage {
       position: fixed; inset: 0; max-width: 720px; margin: 0 auto;
       background: var(--bg); z-index: 80; overflow-y: auto;
-      padding: 14px 12px 40px;
-      padding-top: calc(14px + env(safe-area-inset-top, 0px));
+      padding: 14px 12px 44px; padding-top: calc(14px + env(safe-area-inset-top, 0px));
     }
     .subpage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .subpage-head b { font-size: 1.05rem; }
@@ -195,16 +199,15 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .guide-item { padding: 8px 0; border-bottom: 1px dashed var(--bd); font-size: 0.85rem; }
     .guide-item:last-child { border-bottom: 0; }
-    .rec-yes { color: var(--pri); font-weight: 700; }
-    .rec-no { color: var(--bad); font-weight: 700; }
 
-    /* Drawer Menu */
     .drawer-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, .5); z-index: 70; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: 320px; max-width: 88vw;
       background: var(--card); padding: 14px 12px 24px; overflow-y: auto; z-index: 71;
-      box-shadow: 12px 0 36px rgba(0, 0, 0, .22);
+      box-shadow: 12px 0 36px rgba(0, 0, 0, .22); display: flex; flex-direction: column;
     }
+    .drawer-body { flex: 1; }
+    .drawer-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bd); display: flex; flex-direction: column; gap: 8px; }
     .m-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .m-top b { font-size: 1.05rem; }
     .m-card {
@@ -239,7 +242,7 @@
       width: 100%; background: var(--card-2); color: var(--tx); border: 1px solid var(--bd);
       border-radius: 12px; padding: 11px 12px;
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.88rem; font-weight: 700;
+      font-size: 0.86rem; font-weight: 700;
     }
     .m-clear {
       width: 100%; background: #fff1f2; color: #be123c; border: 1px solid #fecdd3;
@@ -289,11 +292,12 @@
   <div class="topbar">
     <div class="top-left">
       <button class="icon-btn" onclick="openDrawer(true)" aria-label="Menu">☰</button>
-      <h1><span id="curSymTop">THB</span> <span id="appTitle">OT & လစာ</span></h1>
+    </div>
+    <div class="brand-frame">
+      <div class="brand-badge">OT &amp; Salary</div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme">🌙</button>
-      <button class="pill pri" id="authBadge" onclick="tab='acc';render()"></button>
     </div>
   </div>
 
@@ -307,6 +311,8 @@
     const COUNTRIES = {
       TH: { flag: "🇹🇭", name: "Thailand", code: "THB", sym: "THB", sso: true },
       MM: { flag: "🇲🇲", name: "Myanmar", code: "MMK", sym: "MMK", sso: false },
+      SG: { flag: "🇸🇬", name: "Singapore", code: "SGD", sym: "SGD", sso: false },
+      US: { flag: "🇺🇸", name: "United States", code: "USD", sym: "USD", sso: false },
       MY: { flag: "🇲🇾", name: "Malaysia", code: "MYR", sym: "MYR", sso: false },
       JP: { flag: "🇯🇵", name: "Japan", code: "JPY", sym: "JPY", sso: false },
       KR: { flag: "🇰🇷", name: "South Korea", code: "KRW", sym: "KRW", sso: false }
@@ -336,13 +342,13 @@
 
     const I18N = {
       my: {
-        title: "OT & လစာ", accBtn: "👤 အကောင့်",
+        title: "OT & Salary",
         home: "ပင်မ", cal: "ပြက္ခဒိန်", hist: "မှတ်တမ်း", set: "ပရိုဖိုင်",
         netEst: "ခန့်မှန်း လစာအသားတင်", dailyRate: "နေ့စား", hrRate: "နာရီစား",
         payMonthly: "လစာစား", payDaily: "နေ့စား",
         baseSal: "အခြေခံလစာ", baseDay: "နေ့စားနှုန်း",
         ot: "အလုပ်ရက် OT", allowances: "ထောက်ပံ့ကြေး", dedTotal: "နှုတ်ယူ/ဖြတ်",
-        whOtTitle: "ပိတ်ရက် အိုတီကြေး", whOt2xLbl: "ပိတ်ရက် OT (2x)", whOt3xLbl: "ထပ်တိုးအချိန်ပို OT (3x)",
+        whOtTitle: "ပိတ်ရက် အိုတီကြေး", whOt2xLbl: "ပိတ်ရက် OT", whOt3xLbl: "ထပ်တိုးအချိန်ပို OT",
         whNoData: "ပိတ်ရက် OT နာရီ မထည့်ရသေးပါ",
         allowTitle: "ထောက်ပံ့ကြေး", bus: "ကားခ", food: "ထမင်းဖိုး", room: "အခန်းခ", att: "ရက်မှန်ကြေး",
         perWorkday: "ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက်",
@@ -353,21 +359,26 @@
         guides: [
           ["‹ › လပြောင်းခလုတ်", "ယခင်လ / နောက်လ မှတ်တမ်းများကို ပြောင်းကြည့်နိုင်ပါသည်။"],
           ["ရက်ကွက်နှိပ်ခြင်း", "ရက်တစ်ရက် နှိပ်လိုက်ရင် အခြေအနေ နဲ့ OT နာရီ ထည့်ဖို့ Box ပေါ်လာပါမယ်။"],
-          ["ပိတ်ရက် (2x) & ထပ်တိုး (3x)", "ပိတ်ရက်ရွေးရင် 2x OT နာရီနဲ့ ထပ်တိုးအချိန်ပို 3x OT နာရီကို သီးခြားစီ ထည့်တွက်နိုင်ပါတယ်။"],
+          ["ပိတ်ရက် OT Default 8 နာရီ", "ပိတ်ရက်ရွေးလိုက်ရင် ပိတ်ရက် OT နာရီထဲမှာ 8 နာရီကို Default အနေနဲ့ ထားပေးထားပြီး လိုသလို ပြင်နိုင်ပါသည်။"],
           ["တနင်္ဂနွေ ပိတ်ရက်ထည့်", "ထိုလထဲက တနင်္ဂနွေနေ့တွေကို ပိတ်ရက် (လိမ္မော်ရောင်) အဖြစ် သတ်မှတ်ပေးပါတယ်။"],
           ["အလုပ်ရက် ဖြည့်", "မဖြည့်ရသေးတဲ့ ရက်လွတ်တွေကို အလုပ်ရက် (အစိမ်းရောင်) အဖြစ် ဖြည့်ပေးပါတယ်။"]
         ],
-        status: "အခြေအနေ", otHrs: "OT နာရီ", whHrs2x: "ပိတ်ရက် OT (2x)", whHrs3x: "ထပ်တိုးအချိန်ပို (3x)", rate: "နှုန်း",
+        status: "အခြေအနေ", otHrs: "OT နာရီ", whHrs2x: "ပိတ်ရက် OT နာရီ", whHrs3x: "ထပ်တိုးအချိန်ပို နာရီ", rate: "နှုန်း",
         save: "သိမ်း", del: "ဖျက်", close: "ပိတ်",
-        workInfo: "အလုပ် / ကိုယ်ရေး", salSet: "လစာ / အိုတီ ဆက်တင်",
-        name: "အမည်", eid: "ဝန်ထမ်း ID", role: "ရာထူး / အလုပ်", dept: "ဌာန",
+        workInfo: "အလုပ် / ကိုယ်ရေးအကျဉ်း", salSet: "လစာ / အိုတီ ဆက်တင်",
+        name: "အမည်", nameHint: "ဝန်ထမ်းအမည်", eid: "ဝန်ထမ်း ID", eidHint: "ဥပမာ EMP-01",
+        company: "ကုမ္ပဏီ / စက်ရုံအမည်", companyHint: "အလုပ်လုပ်ရာ ကုမ္ပဏီ/စက်ရုံ",
+        role: "ရာထူး / အလုပ်", dept: "ဌာန",
         loc: "တည်နေရာ / ခရိုင်", start: "စတင်ဝင်ရောက်ရက်", payDay: "လစာထုတ်ရက် (၁-၃၁)",
-        mmkRate: "100,000 MMK =", hrPh: "ကိုယ့်အလုပ်ရဲ့ OT 1 နာရီ ပျမ်းမျှ ပေးနှုန်းထည့်ပါ",
+        mmkRate: "100,000 MMK =", thbToMmk: "THB → MMK ပြန်တွက်ရန် (THB ရိုက်ထည့်ပါ)",
+        hrPh: "ကိုယ့်အလုပ်ရဲ့ OT 1 နာရီ ပျမ်းမျှ ပေးနှုန်းထည့်ပါ",
         hrs: "နေ့စဉ်နာရီ", div: "ခွဲရက်", absDed: "ပျက်ကွက်ဖြတ်မည်", flat: "OT နှုန်းပုံသေ (1x)",
         menu: "Menu", setting: "Setting", lang: "ဘာသာစကား", country: "နိုင်ငံ / ငွေကြေး",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size (စာလုံးအရွယ်အစား)", fontStyleLbl: "Font Style (စာလုံးပုံစံ)",
-        exch: "ပြင်ပငွေလဲနှုန်း", clearAll: "Clear Data / Reset",
+        exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
+        aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
+        clearAll: "Clear Data / Reset",
         clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား?",
         payToday: "ဒီနေ့ လစာထုတ်ရက်", payIn: d => `လစာထုတ်ရန် ${d} ရက်`,
         months: ["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"],
@@ -377,23 +388,22 @@
         saved: "သိမ်းပြီး", deleted: "ဖျက်ပြီး", cleared: "ဒေတာ ရှင်းပြီး", copied: "Copy ကူးပြီး",
         profGuideTitle: "လစာ / အိုတီ ဆက်တင် အသုံးပြုပုံ",
         profItems: [
-          ["နာရီစား", "OT 1 နာရီစာ နှုန်းဖြစ်သည်။ မထည့်ထားလျှင် (လစာ ÷ ခွဲရက် ÷ နေ့စဉ်နာရီ) ဖြင့် အလိုအလျောက် တွက်သည်။ OT နှုန်း သီးသန့်ရှိပါက ထည့်သင့်သည်။"],
-          ["နေ့စဉ်နာရီ", "ပုံမှန်အလုပ်ချိန် 1 ရက် နာရီ (များသောအားဖြင့် 8) ဖြစ်သည်။ 1 နာရီစား တွက်ရာတွင် သုံးသဖြင့် ထည့်သင့်သည်။"],
-          ["ခွဲရက်", "တစ်လလစာကို နေ့စား/နာရီစား ပြန်ခွဲသည့် ရက် (ဥပမာ 30 သို့မဟုတ် 26) ဖြစ်သည်။ ထည့်သင့်သည်။"],
-          ["ပျက်ကွက်ဖြတ်မည်", "ပြက္ခဒိန်တွင် 'ပျက်ကွက်' ထည့်ထားပါက 1 ရက်စာ ဖြတ်ယူမည်ဖြစ်သည်။ လစာစားအတွက် ဖွင့်ထားသင့်သည်။"],
-          ["OT နှုန်းပုံသေ (1x)", "1.5x / 2x / 3x မခွဲဘဲ OT နာရီတိုင်းကို 1x နှုန်းတည်း တွက်လိုမှသာ ရွေးသင့်သည်။ ပုံမှန်အားဖြင့် မရွေးသင့်ပါ။"]
+          ["နာရီစား", "OT 1 နာရီစာ နှုန်းဖြစ်သည်။ မထည့်ထားလျှင် (လစာ ÷ ခွဲရက် ÷ နေ့စဉ်နာရီ) ဖြင့် တွက်သည်။"],
+          ["နေ့စဉ်နာရီ", "ပုံမှန်အလုပ်ချိန် 1 ရက် နာရီ (8) ဖြစ်သည်။ ထည့်သင့်သည်။"],
+          ["ခွဲရက်", "တစ်လလစာကို ခွဲသည့် ရက် (30 သို့မဟုတ် 26) ဖြစ်သည်။ ထည့်သင့်သည်။"],
+          ["ပျက်ကွက်ဖြတ်မည်", "ပျက်ကွက်ရက်အတွက် 1 ရက်စာ ဖြတ်ယူသည်။ လစာစားအတွက် ဖွင့်သင့်သည်။"],
+          ["OT နှုန်းပုံသေ (1x)", "OT နာရီတိုင်းကို 1x တည်း တွက်လိုမှသာ ရွေးသင့်သည်။"]
         ],
-        modeAdviceMonthly: "ပင်မတွင် 「လစာစား」 ရွေးထားပါသဖြင့် — အခြေခံလစာ၊ ခွဲရက်၊ နေ့စဉ်နာရီ တို့ကို ဖြည့်သင့်ပြီး ပျက်ကွက်ဖြတ်မည်ကို ဖွင့်ထားသင့်ပါသည်။ OT နှုန်းပုံသေ (1x) ကို မရွေးချယ်သင့်ပါ (1.5x/2x/3x မှန်စေရန်)။",
-        modeAdviceDaily: "ပင်မတွင် 「နေ့စား」 ရွေးထားပါသဖြင့် — နေ့စားနှုန်း၊ ခွဲရက်/နေ့စဉ်နာရီ တို့ကို ဖြည့်သင့်ပြီး ပျက်ကွက်ဖြတ်မည်ကို မရွေးချယ်သင့်ပါ (မဆင်းသည့်ရက်ကို ငွေမပေါင်းသောကြောင့်)။"
+        modeAdviceMonthly: "ပင်မတွင် 「လစာစား」 ရွေးထားပါသဖြင့် — အခြေခံလစာ၊ ခွဲရက်၊ နေ့စဉ်နာရီ ဖြည့်သင့်ပြီး ပျက်ကွက်ဖြတ်မည်ကို ဖွင့်ထားသင့်ပါသည်။"
       },
       en: {
-        title: "OT & Salary", accBtn: "👤 Account",
+        title: "OT & Salary",
         home: "Home", cal: "Calendar", hist: "History", set: "Profile",
         netEst: "Estimated Net Pay", dailyRate: "Daily", hrRate: "Hourly",
         payMonthly: "Monthly", payDaily: "Daily",
         baseSal: "Base Salary", baseDay: "Daily Rate",
         ot: "Workday OT", allowances: "Allowances", dedTotal: "Deductions",
-        whOtTitle: "Off-day OT Pay", whOt2xLbl: "Off OT (2x)", whOt3xLbl: "Extra OT (3x)",
+        whOtTitle: "Off-day OT Pay", whOt2xLbl: "Off-day OT", whOt3xLbl: "Extra OT",
         whNoData: "No off-day OT hours entered yet",
         allowTitle: "Allowances", bus: "Bus", food: "Food", room: "Room", att: "Att. Bonus",
         perWorkday: "Bus/Food × Workdays",
@@ -404,21 +414,26 @@
         guides: [
           ["‹ › Month Arrows", "Switch between previous and next months."],
           ["Tap a Day", "Opens a popup to set status and OT hours."],
-          ["Off OT (2x) & Extra (3x)", "Enter 2x hours and extra 3x OT hours on off-days."],
+          ["Off-day Default 8h", "Off-day OT defaults to 8 hours and can be edited anytime."],
           ["Fill Sundays", "Marks Sundays as Off-day (Orange)."],
           ["Fill Workdays", "Marks empty days as Workday (Green)."]
         ],
-        status: "Status", otHrs: "OT Hours", whHrs2x: "Off OT (2x)", whHrs3x: "Extra OT (3x)", rate: "Rate",
+        status: "Status", otHrs: "OT Hours", whHrs2x: "Off-day OT Hours", whHrs3x: "Extra OT Hours", rate: "Rate",
         save: "Save", del: "Delete", close: "Close",
-        workInfo: "Work Profile", salSet: "Salary / OT Settings",
-        name: "Name", eid: "Employee ID", role: "Role", dept: "Department",
+        workInfo: "Work / Profile", salSet: "Salary / OT Settings",
+        name: "Name", nameHint: "Employee name", eid: "Employee ID", eidHint: "e.g. EMP-01",
+        company: "Company / Factory", companyHint: "Workplace name",
+        role: "Role", dept: "Department",
         loc: "Location", start: "Start Date", payDay: "Payday (1-31)",
-        mmkRate: "100,000 MMK =", hrPh: "Enter average OT pay rate per 1 hour",
+        mmkRate: "100,000 MMK =", thbToMmk: "THB → MMK Converter (Enter THB)",
+        hrPh: "Enter average OT pay rate per 1 hour",
         hrs: "Hours/Day", div: "Divisor Days", absDed: "Deduct Absences", flat: "Flat OT (1x)",
         menu: "Menu", setting: "Setting", lang: "Language", country: "Country / Currency",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size", fontStyleLbl: "Font Style",
-        exch: "ပြင်ပငွေလဲနှုန်း", clearAll: "Clear Data / Reset",
+        exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
+        aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
+        clearAll: "Clear Data / Reset",
         clearConfirm: "Clear all saved data?",
         payToday: "Payday today", payIn: d => `Payday in ${d}d`,
         months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -428,23 +443,22 @@
         saved: "Saved", deleted: "Deleted", cleared: "Data cleared", copied: "Copied",
         profGuideTitle: "Salary / OT Settings Guide",
         profItems: [
-          ["Hourly Rate", "OT pay per hour. Auto-calculated from divisor & hours/day if left blank; fill if you have a fixed OT hourly rate."],
-          ["Hours/Day", "Normal shift hours per day (usually 8). Recommended to fill."],
-          ["Divisor Days", "Days used to divide salary (e.g., 30 or 26). Recommended to fill."],
-          ["Deduct Absences", "Deducts 1 day pay for each Absent day. Recommended ON for Monthly salary."],
-          ["Flat OT (1x)", "Forces 1x on all OT instead of 1.5x/2x/3x. Usually leave OFF."]
+          ["Hourly Rate", "OT pay per hour. Auto-calculated if left blank."],
+          ["Hours/Day", "Normal shift hours per day (usually 8)."],
+          ["Divisor Days", "Days used to divide salary (e.g., 30 or 26)."],
+          ["Deduct Absences", "Deducts 1 day pay for each Absent day."],
+          ["Flat OT (1x)", "Forces 1x on all OT. Usually leave OFF."]
         ],
-        modeAdviceMonthly: "Monthly mode is selected on Home: fill Base Salary, Divisor Days, and Hours/Day; keep Deduct Absences ON and Flat OT (1x) OFF.",
-        modeAdviceDaily: "Daily mode is selected on Home: fill Daily Rate, Divisor Days, and Hours/Day; keep Deduct Absences OFF."
+        modeAdviceMonthly: "Monthly mode is selected on Home: fill Base Salary, Divisor Days, and Hours/Day; keep Deduct Absences ON."
       },
       th: {
-        title: "OT & เงินเดือน", accBtn: "👤 บัญชี",
+        title: "OT & Salary",
         home: "หน้าแรก", cal: "ปฏิทิน", hist: "ประวัติ", set: "โปรไฟล์",
         netEst: "เงินเดือนสุทธิโดยประมาณ", dailyRate: "รายวัน", hrRate: "รายชั่วโมง",
         payMonthly: "รายเดือน", payDaily: "รายวัน",
         baseSal: "เงินเดือน", baseDay: "ค่าแรงรายวัน",
         ot: "OT วันทำงาน", allowances: "เบี้ยเลี้ยง", dedTotal: "หักเงิน",
-        whOtTitle: "ค่า OT วันหยุด", whOt2xLbl: "OT วันหยุด (2x)", whOt3xLbl: "OT ล่วงเวลาเพิ่ม (3x)",
+        whOtTitle: "ค่า OT วันหยุด", whOt2xLbl: "OT วันหยุด", whOt3xLbl: "OT เพิ่ม",
         whNoData: "ยังไม่ได้กรอกชั่วโมง OT วันหยุด",
         allowTitle: "เบี้ยเลี้ยง", bus: "ค่ารถ", food: "ค่าข้าว", room: "ค่าห้อง", att: "เบี้ยขยัน",
         perWorkday: "คิดค่ารถ/ค่าข้าว × วันทำงาน",
@@ -455,21 +469,26 @@
         guides: [
           ["‹ › เปลี่ยนเดือน", "เลื่อนดูเดือนก่อนหน้าหรือเดือนถัดไป"],
           ["กดเลือกวันที่", "เปิดหน้าต่างตั้งสถานะและชั่วโมง OT"],
-          ["OT วันหยุด (2x) & เพิ่ม (3x)", "กรอกชั่วโมง 2x และชั่วโมงเพิ่ม 3x ในวันหยุดแยกกันได้"],
+          ["ค่าเริ่มต้น OT วันหยุด 8 ชม.", "ตั้งค่าเริ่มต้นเป็น 8 ชม. และแก้ไขได้ตามต้องการ"],
           ["ใส่วันอาทิตย์หยุด", "กำหนดวันอาทิตย์เป็นวันหยุด (สีส้ม)"],
           ["เติมวันทำงาน", "เติมวันที่ยังว่างให้เป็นวันทำงาน (สีเขียว)"]
         ],
-        status: "สถานะ", otHrs: "ชั่วโมง OT", whHrs2x: "OT วันหยุด (2x)", whHrs3x: "OT เพิ่ม (3x)", rate: "อัตรา",
+        status: "สถานะ", otHrs: "ชั่วโมง OT", whHrs2x: "ชม. OT วันหยุด", whHrs3x: "ชม. OT เพิ่ม", rate: "อัตรา",
         save: "บันทึก", del: "ลบ", close: "ปิด",
         workInfo: "ข้อมูลการทำงาน", salSet: "ตั้งค่าเงินเดือน / OT",
-        name: "ชื่อ", eid: "รหัสพนักงาน", role: "ตำแหน่ง", dept: "แผนก",
+        name: "ชื่อ", nameHint: "ชื่อพนักงาน", eid: "รหัสพนักงาน", eidHint: "เช่น EMP-01",
+        company: "บริษัท / โรงงาน", companyHint: "ชื่อสถานที่ทำงาน",
+        role: "ตำแหน่ง", dept: "แผนก",
         loc: "สถานที่", start: "วันเริ่มงาน", payDay: "วันจ่ายเงิน (1-31)",
-        mmkRate: "100,000 MMK =", hrPh: "ใส่ค่าล่วงเวลาเฉลี่ยต่อ 1 ชั่วโมง",
+        mmkRate: "100,000 MMK =", thbToMmk: "แปลง THB → MMK (กรอก THB)",
+        hrPh: "ใส่ค่าล่วงเวลาเฉลี่ยต่อ 1 ชั่วโมง",
         hrs: "ชม./วัน", div: "จำนวนวันหาร", absDed: "หักวันขาดงาน", flat: "OT อัตราเดียว (1x)",
         menu: "เมนู", setting: "Setting", lang: "ภาษา", country: "ประเทศ / สกุลเงิน",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "ขนาดตัวอักษร", fontStyleLbl: "รูปแบบฟอนต์",
-        exch: "ပြင်ပငွေလဲနှုန်း", clearAll: "Clear Data / Reset",
+        exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
+        aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
+        clearAll: "Clear Data / Reset",
         clearConfirm: "ต้องการล้างข้อมูลทั้งหมดหรือไม่?",
         payToday: "วันจ่ายเงินวันนี้", payIn: d => `อีก ${d} วันจ่ายเงิน`,
         months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
@@ -479,14 +498,13 @@
         saved: "บันทึกแล้ว", deleted: "ลบแล้ว", cleared: "ล้างข้อมูลแล้ว", copied: "คัดลอกแล้ว",
         profGuideTitle: "วิธีใช้ตั้งค่าเงินเดือน / OT",
         profItems: [
-          ["อัตราต่อชั่วโมง", "ค่า OT ต่อชั่วโมง หากเว้นว่างจะคำนวณอัตโนมัติจากตัวหารและชม./วัน"],
-          ["ชม./วัน", "ชั่วโมงทำงานปกติต่อวัน (ปกติ 8) ควรกรอก"],
-          ["จำนวนวันหาร", "ตัวหารคำนวณรายวัน/รายชม. (เช่น 30 หรือ 26) ควรกรอก"],
-          ["หักวันขาดงาน", "หักเงิน 1 วันเมื่อบันทึกขาดงาน เหมาะกับโหมดรายเดือน"],
-          ["OT อัตราเดียว (1x)", "คิด OT ทุกชั่วโมงเป็น 1x ปกติไม่ควรเลือก"]
+          ["อัตราต่อชั่วโมง", "ค่า OT ต่อชั่วโมง"],
+          ["ชม./วัน", "ชั่วโมงทำงานปกติต่อวัน (ปกติ 8)"],
+          ["จำนวนวันหาร", "ตัวหารคำนวณรายวัน/รายชม."],
+          ["หักวันขาดงาน", "หักเงิน 1 วันเมื่อบันทึกขาดงาน"],
+          ["OT อัตราเดียว (1x)", "คิด OT ทุกชั่วโมงเป็น 1x"]
         ],
-        modeAdviceMonthly: "เลือกโหมดรายเดือนที่หน้าแรก: ควรกรอกเงินเดือน ตัวหาร และ ชม./วัน และเปิดหักวันขาดงาน",
-        modeAdviceDaily: "เลือกโหมดรายวันที่หน้าแรก: ควรกรอกค่าแรงรายวัน ตัวหาร และ ชม./วัน และไม่จำเป็นต้องเปิดหักวันขาดงาน"
+        modeAdviceMonthly: "เลือกโหมดรายเดือนที่หน้าแรก: ควรกรอกเงินเดือน ตัวหาร และ ชม./วัน และเปิดหักวันขาดงาน"
       }
     };
 
@@ -494,17 +512,16 @@
     const DEF_P = {
       lang: "my", country: "TH", fontStyle: "noto", fontSize: 15.5,
       payMode: "monthly", salary: 0, daily: 0, hr: 0, hrs: 8, div: 30,
-      name: "", eid: "", role: "", dept: "", location: "", startDate: "", payDay: 30,
+      name: "", eid: "", company: "", role: "", dept: "", location: "", startDate: "", payDay: 30,
       absDed: true, flat: false, perWorkdayAllow: false, localPer100kMmk: 0
     };
     const DEF_M = () => ({ days: {}, bus: 0, room: 0, food: 0, att: 0, adv: 0, de: 0, ssoOn: false });
 
     const now = new Date();
     let ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
-    let tab = "home", sel = null, guideOpen = false, profGuideOpen = false;
-    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, exModalOpen = false, popOpen = null;
-    let authMode = "login", exVal = 100000;
-    let session = { signedIn: false, email: "", name: "" };
+    let tab = "home", sel = null, guideOpen = false, profGuideOpen = false, aboutOpen = false;
+    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, guidePageOpen = false, exModalOpen = false, popOpen = null;
+    let exVal = 100000, thbInput = 1000;
     let P = { ...DEF_P }, M = {}, mem = {};
 
     const $ = s => document.querySelector(s);
@@ -541,28 +558,15 @@
       ls("s", "otcalc_theme", next); applyAppearance();
     }
 
-    function storageKey() {
-      return session.signedIn && session.email
-        ? "otcalc_acc_" + btoa(unescape(encodeURIComponent(session.email.toLowerCase()))).slice(0, 32)
-        : "otcalc_guest";
-    }
-
     function loadLocal() {
-      const raw = ls("g", storageKey());
+      const raw = ls("g", "otcalc_guest");
       if (raw) {
         try { const parsed = JSON.parse(raw); P = { ...DEF_P, ...(parsed.P || {}) }; M = parsed.M || {}; return; } catch (e) {}
       }
       P = { ...DEF_P }; M = {};
     }
 
-    function persist() {
-      ls("s", storageKey(), JSON.stringify({ P, M }));
-      if (session.signedIn && session.email) {
-        const accounts = JSON.parse(ls("g", "otcalc_accounts") || "{}");
-        const key = session.email.toLowerCase();
-        if (accounts[key]) { accounts[key].P = P; accounts[key].M = M; ls("s", "otcalc_accounts", JSON.stringify(accounts)); }
-      }
-    }
+    function persist() { ls("s", "otcalc_guest", JSON.stringify({ P, M })); }
 
     function rates() {
       const div = +P.div > 0 ? +P.div : 30, hrs = +P.hrs > 0 ? +P.hrs : 8;
@@ -584,7 +588,8 @@
 
         if (v.s === "wh") {
           const h2 = +v.h || 0, h3 = +v.h3 || 0;
-          const r2 = P.flat ? 1 : (+v.r || 2), r3 = P.flat ? 1 : 3;
+          const r2 = P.flat ? 1 : (+v.r || 2);
+          const r3 = P.flat ? 1 : (+v.r3 || 3);
           if (h2 > 0) { wh2h += h2; wh2p += h2 * hw * r2; }
           if (h3 > 0) { wh3h += h3; wh3p += h3 * hw * r3; }
         } else if (v.s !== "a" && v.s !== "l") {
@@ -619,14 +624,11 @@
     function render() {
       applyAppearance();
       const t = L();
-      $("#curSymTop").textContent = C().code;
-      $("#appTitle").textContent = t.title;
-      $("#authBadge").textContent = session.signedIn ? "👤 " + (session.name || session.email) : t.accBtn;
       $("#nav").innerHTML = [
         ["home", "🏠", t.home], ["cal", "📅", t.cal], ["hist", "📊", t.hist], ["set", "💼", t.set]
       ].map(([k, ic, lbl]) => `<button class="${tab === k ? "on" : ""}" onclick="tab='${k}';sel=null;guideOpen=false;profGuideOpen=false;render()">${ic}<div>${lbl}</div></button>`).join("");
 
-      $("#app").innerHTML = ({ home, cal, hist, set, acc }[tab] || home)();
+      $("#app").innerHTML = ({ home, cal, hist, set }[tab] || home)();
       renderModal(); renderDrawer();
     }
 
@@ -645,7 +647,13 @@
       const t = L(), c = calc(ym), m = c.m, isDaily = P.payMode === "daily";
       return monbar() + `
         <div class="hero">
-          <div class="hero-top"><span>${t.netEst}</span><span class="pay-tag">${payCountdown()}</span></div>
+          <div class="hero-top">
+            <span class="hero-title-wrap">
+              <span>${t.netEst}</span>
+              <span class="flag-chip">${C().flag} ${C().code}</span>
+            </span>
+            <span class="pay-tag">${payCountdown()}</span>
+          </div>
           <b>${fmt(c.net)}</b>
           <div class="hero-sub">${t.dailyRate} ${fmt(c.dw)} · ${t.hrRate} ${fmt(c.hw)}</div>
           ${c.mmk > 0 ? `<div class="hero-mmk">≈ ${fmtK(c.mmk)}</div>` : ""}
@@ -672,7 +680,7 @@
         </div>
 
         <div class="wh-ot-box">
-          <div class="wh-ot-top"><small>🧡 ${t.whOtTitle}</small><b>+${fmt(c.whOtPay)}</b></div>
+          <div class="wh-ot-top"><small>${t.whOtTitle}</small><b>+${fmt(c.whOtPay)}</b></div>
           <div class="wh-ot-sub">${c.whOtHrs > 0 ? `${t.whOt2xLbl}: ${fmtNum(c.wh2h)}h · ${t.whOt3xLbl}: ${fmtNum(c.wh3h)}h` : t.whNoData}</div>
         </div>
 
@@ -714,6 +722,7 @@
       const t = L(), c = calc(ym), [y, m] = ym.split("-");
       const txt = [
         `[${t.months[(+m || 1) - 1]} ${y}]`,
+        P.company ? `${t.company}: ${P.company}` : "",
         P.name ? `${t.name}: ${P.name}` : "",
         `${P.payMode === "daily" ? t.baseDay : t.baseSal}: ${fmt(c.basePay)}`,
         `${t.ot} (${fmtNum(c.ot)}h): +${fmt(c.otp)}`,
@@ -754,26 +763,41 @@
 
     function renderModal() {
       const root = $("#modalRoot"), t = L();
+      if (aboutOpen) {
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){aboutOpen=false;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${t.aboutApp}</h2><button class="icon-btn" onclick="aboutOpen=false;renderModal()">✕</button></div>
+            <div class="guide-item"><b>OT &amp; Salary</b><div style="color:var(--mut)">လစာ၊ အလုပ်ရက် OT၊ ပိတ်ရက် OT (2x/3x)၊ ခွင့်/ပျက်ကွက် နဲ့ ပြင်ပငွေလဲနှုန်း တွက်ချက်သည့် WebView App ဖြစ်သည်။</div></div>
+            <div class="guide-item"><b>ဒေတာသိမ်းဆည်းမှု</b><div style="color:var(--mut)">ဖုန်းထဲက localStorage တွင် သိမ်းဆည်းထားပြီး CSV / JSON Backup ဖြင့် ပြန်ထုတ်/ပြန်ထည့်နိုင်သည်။</div></div>
+            <div class="btn-row"><button style="width:100%" onclick="aboutOpen=false;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
       if (exModalOpen) {
-        const rate = +P.localPer100kMmk || 0, converted = rate > 0 ? ((+exVal || 0) / 100000) * rate : 0;
+        const rate = +P.localPer100kMmk || 0;
+        const converted = rate > 0 ? ((+exVal || 0) / 100000) * rate : 0;
+        const mmkFromThb = rate > 0 ? ((+thbInput || 0) / rate) * 100000 : 0;
         root.innerHTML = `<div class="overlay" onclick="if(event.target===this){exModalOpen=false;renderModal()}">
           <div class="modal">
             <div class="modal-head"><h2>💱 ${t.exch}</h2><button class="icon-btn" onclick="exModalOpen=false;renderModal()">✕</button></div>
             <label>${t.mmkRate} (${C().code})</label>
             <input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(P.localPer100kMmk)}" onchange="updateProfile('localPer100kMmk',this.value,'number')">
-            <label>MMK</label>
+            <label>MMK → ${C().code}</label>
             <input type="number" step="any" inputmode="decimal" value="${exVal}" oninput="exVal=+this.value||0;renderModal()">
-            <div class="ex-result"><span>${C().code}</span><span>${fmt(converted)}</span></div>
+            <div class="ex-result"><span>${fmtK(exVal)}</span><span>${fmt(converted)}</span></div>
+            <label>${t.thbToMmk}</label>
+            <input type="number" step="any" inputmode="decimal" value="${thbInput}" oninput="thbInput=+this.value||0;renderModal()">
+            <div class="ex-result"><span>${(+thbInput || 0).toLocaleString("en")} THB</span><span>${fmtK(mmkFromThb)}</span></div>
           </div>
         </div>`;
         return;
       }
       if (profGuideOpen && tab === "set") {
-        const modeText = P.payMode === "daily" ? t.modeAdviceDaily : t.modeAdviceMonthly;
         root.innerHTML = `<div class="overlay" onclick="if(event.target===this){profGuideOpen=false;renderModal()}">
           <div class="modal">
             <div class="modal-head"><h2>${t.profGuideTitle}</h2><button class="icon-btn" onclick="profGuideOpen=false;renderModal()">✕</button></div>
-            <div class="guide-item" style="background:var(--pri-soft);padding:9px;border-radius:12px;margin-bottom:6px"><b>${modeText}</b></div>
+            <div class="guide-item" style="background:var(--pri-soft);padding:9px;border-radius:12px;margin-bottom:6px"><b>${t.modeAdviceMonthly}</b></div>
             ${t.profItems.map(([k, v]) => `<div class="guide-item"><b>${k}</b><div style="color:var(--mut)">${v}</div></div>`).join("")}
             <div class="btn-row"><button style="width:100%" onclick="profGuideOpen=false;renderModal()">${t.close}</button></div>
           </div>
@@ -792,8 +816,11 @@
       }
       if (!sel || tab !== "cal") { root.innerHTML = ""; return; }
       const [, mn] = ym.split("-").map(Number);
-      const v = mo(ym).days[sel] || { s: "w", h: 0, h3: 0, r: DR.w };
+      const savedDay = mo(ym).days[sel];
+      const v = savedDay || { s: "w", h: 0, h3: 0, r: DR.w, r3: 3 };
       const isNoOt = v.s === "a" || v.s === "l", isWh = v.s === "wh";
+      const defaultWhHours = (isWh && !savedDay) ? 8 : (+v.h || 0);
+      const rateOpts = [2, 1.5, 1, 3];
       root.innerHTML = `<div class="overlay" onclick="if(event.target===this){sel=null;renderModal()}">
         <div class="modal">
           <div class="modal-head"><h2>${sel} ${t.months[mn - 1]}</h2><button class="icon-btn" onclick="sel=null;renderModal()">✕</button></div>
@@ -803,9 +830,14 @@
           </select>
           <div class="${isNoOt ? "hid" : ""}" id="eo">
             <div class="g2">
-              <div><label id="lblH2">${isWh ? t.whHrs2x : t.otHrs}</label><input id="eh" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h)}"></div>
-              <div id="rateWrap" class="${isWh ? "hid" : ""}"><label>${t.rate}</label><select id="er">${[1.5, 2, 3].map(r => `<option value="${r}" ${(+v.r || 1.5) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
-              <div id="wh3Wrap" class="${isWh ? "" : "hid"}"><label>${t.whHrs3x}</label><input id="eh3" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h3)}"></div>
+              <div><label id="lblH2">${isWh ? t.whHrs2x : t.otHrs}</label><input id="eh" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(defaultWhHours)}"></div>
+              <div id="rateWrap"><label>${t.rate}</label><select id="er">${(isWh ? rateOpts : [1.5, 2, 3, 1]).map(r => `<option value="${r}" ${(+v.r || (isWh ? 2 : 1.5)) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
+            </div>
+            <div id="wh3Wrap" class="${isWh ? "" : "hid"}">
+              <div class="g2">
+                <div><label>${t.whHrs3x}</label><input id="eh3" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h3)}"></div>
+                <div><label>${t.whOt3xLbl} ${t.rate}</label><select id="er3">${[3, 2, 1.5, 1].map(r => `<option value="${r}" ${(+v.r3 || 3) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
+              </div>
             </div>
           </div>
           <div class="btn-row">
@@ -820,10 +852,12 @@
     function onStatusChange() {
       const s = $("#es").value, t = L(), isNoOt = s === "a" || s === "l", isWh = s === "wh";
       $("#eo").classList.toggle("hid", isNoOt);
-      $("#rateWrap").classList.toggle("hid", isWh);
       $("#wh3Wrap").classList.toggle("hid", !isWh);
       $("#lblH2").textContent = isWh ? t.whHrs2x : t.otHrs;
-      if (DR[s] && $("#er")) $("#er").value = DR[s];
+      if (isWh && $("#eh") && !$("#eh").value) $("#eh").value = "8";
+      const opts = isWh ? [2, 1.5, 1, 3] : [1.5, 2, 3, 1];
+      const defR = DR[s] || 1.5;
+      if ($("#er")) $("#er").innerHTML = opts.map(r => `<option value="${r}" ${defR === r ? "selected" : ""}>${r}x</option>`).join("");
     }
 
     function saveDay() {
@@ -832,7 +866,8 @@
       M[ym].days[sel] = {
         s, h: noOt ? 0 : (+$("#eh")?.value || 0),
         h3: (!noOt && s === "wh") ? (+$("#eh3")?.value || 0) : 0,
-        r: s === "wh" ? 2 : (+$("#er")?.value || DR[s] || 1.5)
+        r: +$("#er")?.value || DR[s] || 1.5,
+        r3: +$("#er3")?.value || 3
       };
       sel = null; persist(); render(); toast(L().saved);
     }
@@ -842,14 +877,14 @@
     function fillSundays() {
       if (!M[ym]) M[ym] = DEF_M();
       const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate();
-      for (let d = 1; d <= total; d++) if (new Date(y, mn - 1, d).getDay() === 0 && !M[ym].days[d]) M[ym].days[d] = { s: "wh", h: 0, h3: 0, r: 2 };
+      for (let d = 1; d <= total; d++) if (new Date(y, mn - 1, d).getDay() === 0 && !M[ym].days[d]) M[ym].days[d] = { s: "wh", h: 8, h3: 0, r: 2, r3: 3 };
       persist(); render(); toast(L().saved);
     }
 
     function quickFillWorkdays() {
       if (!M[ym]) M[ym] = DEF_M();
       const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate();
-      for (let d = 1; d <= total; d++) if (!M[ym].days[d]) M[ym].days[d] = { s: "w", h: 0, h3: 0, r: 1.5 };
+      for (let d = 1; d <= total; d++) if (!M[ym].days[d]) M[ym].days[d] = { s: "w", h: 0, h3: 0, r: 1.5, r3: 3 };
       persist(); render(); toast(L().saved);
     }
 
@@ -872,7 +907,8 @@
       };
       return `<div class="card">
         <h2>${t.workInfo}</h2>
-        <div class="g2"><div>${inp("name", t.name)}</div><div>${inp("eid", t.eid)}</div></div>
+        <div class="g2"><div>${inp("name", t.name, "text", t.nameHint)}</div><div>${inp("eid", t.eid, "text", t.eidHint)}</div></div>
+        ${inp("company", t.company, "text", t.companyHint)}
         <div class="g2"><div>${inp("role", t.role)}</div><div>${inp("dept", t.dept)}</div></div>
         <div class="g2"><div>${inp("location", t.loc)}</div><div>${inp("startDate", t.start, "date")}</div></div>
         ${inp("payDay", t.payDay, "number", "30")}
@@ -900,14 +936,41 @@
 
     function openDrawer(state) {
       drawerOpen = state;
-      if (!state) { settingPageOpen = false; fontPageOpen = false; popOpen = null; }
+      if (!state) { settingPageOpen = false; fontPageOpen = false; guidePageOpen = false; popOpen = null; }
       renderDrawer();
     }
 
     function renderDrawer() {
       const root = $("#drawerRoot");
-      if (!drawerOpen && !settingPageOpen && !fontPageOpen) { root.innerHTML = ""; return; }
+      if (!drawerOpen && !settingPageOpen && !fontPageOpen && !guidePageOpen) { root.innerHTML = ""; return; }
       const t = L();
+
+      if (guidePageOpen) {
+        root.innerHTML = `<div class="subpage">
+          <div class="subpage-head">
+            <button class="icon-btn" onclick="guidePageOpen=false;drawerOpen=true;renderDrawer()">‹</button>
+            <b>${t.howToUsePage}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+          <div class="card">
+            <h2>💼 လစာစား ဝန်ထမ်းအတွက် Recommended</h2>
+            <div class="row"><span>ပင်မ Tab</span><b>လစာစား + အခြေခံလစာ ဖြည့်ပါ</b></div>
+            <div class="row"><span>ထောက်ပံ့ကြေး</span><b>ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ</b></div>
+            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>OT 2x/3x (ပိတ်ရက် 8h default)၊ ခွင့် နဲ့ ပျက်ကွက် ဖြည့်ပါ</b></div>
+            <div class="row"><span>မှတ်တမ်း Tab</span><b>လချုပ် စစ်ဆေးပြီး Copy/CSV ထုတ်ပါ</b></div>
+            <div class="row"><span>ပရိုဖိုင် Tab</span><b>ခွဲရက် (30)၊ နေ့စဉ်နာရီ (8)၊ ပျက်ကွက်ဖြတ်မည် ဖွင့်ပါ</b></div>
+          </div>
+          <div class="card">
+            <h2>⏱️ နေ့စား ဝန်ထမ်းအတွက် Recommended</h2>
+            <div class="row"><span>ပင်မ Tab</span><b>နေ့စား + နေ့စားနှုန်း ဖြည့်ပါ</b></div>
+            <div class="row"><span>ထောက်ပံ့ကြေး</span><b>ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ</b></div>
+            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>အလုပ်ဆင်းရက် (အစိမ်း) + OT နှုန်း ဖြည့်ပါ</b></div>
+            <div class="row"><span>မှတ်တမ်း Tab</span><b>ဆင်းရက်အလိုက် ဝင်ငွေမှတ်တမ်း ကြည့်ပါ</b></div>
+            <div class="row"><span>ပရိုဖိုင် Tab</span><b>နာရီစား (ရှိလျှင်) ဖြည့်ပြီး ပျက်ကွက်ဖြတ်မည် ပိတ်ပါ</b></div>
+          </div>
+        </div>`;
+        return;
+      }
 
       if (fontPageOpen) {
         root.innerHTML = `<div class="subpage">
@@ -941,7 +1004,7 @@
           </div>
           <div class="card">
             <button class="m-link" onclick="settingPageOpen=false;fontPageOpen=true;renderDrawer()"><span>Aa ${t.fontSetting}</span><span>›</span></button>
-            <button class="m-link" style="margin-top:10px" onclick="settingPageOpen=false;drawerOpen=false;exModalOpen=true;renderDrawer();renderModal()"><span>💱 ${t.exch}</span><span>›</span></button>
+            <button class="m-link" style="margin-top:8px" onclick="settingPageOpen=false;drawerOpen=false;exModalOpen=true;renderDrawer();renderModal()"><span>💱 ${t.exch}</span><span>›</span></button>
           </div>
         </div>`;
         return;
@@ -949,31 +1012,38 @@
 
       root.innerHTML = `<div class="drawer-bg" onclick="popOpen=null;openDrawer(false)"></div>
         <div class="drawer" onclick="if(event.target.closest('.pop-wrap')===null){popOpen=null;renderPopover()}">
-          <div class="m-top">
-            <b>☰ ${t.menu}</b>
-            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
-          </div>
+          <div class="drawer-body">
+            <div class="m-top">
+              <b>☰ ${t.menu}</b>
+              <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+            </div>
 
-          <div class="m-card m-row">
-            <div class="m-left">🌐 ${t.lang}</div>
-            <div class="pop-wrap">
-              <button class="circle-pill" id="langPillBtn" onclick="event.stopPropagation();popOpen=popOpen==='lang'?null:'lang';renderPopover()">${P.lang.toUpperCase()} ▾</button>
+            <div class="m-card m-row">
+              <div class="m-left">🌐 ${t.lang}</div>
+              <div class="pop-wrap">
+                <button class="circle-pill" id="langPillBtn" onclick="event.stopPropagation();popOpen=popOpen==='lang'?null:'lang';renderPopover()">${P.lang.toUpperCase()} ▾</button>
+              </div>
+            </div>
+
+            <div class="m-card m-row">
+              <div class="m-left">🌍 ${t.country}</div>
+              <div class="pop-wrap">
+                <button class="circle-pill" id="curPillBtn" onclick="event.stopPropagation();popOpen=popOpen==='cur'?null:'cur';renderPopover()">${C().flag} ${C().code} ▾</button>
+              </div>
+            </div>
+
+            <div class="m-card">
+              <button class="m-link" onclick="drawerOpen=false;settingPageOpen=true;renderDrawer()"><span>⚙️ ${t.setting}</span><span>›</span></button>
+            </div>
+
+            <div class="m-card" style="padding:0;border:0;background:transparent;box-shadow:none">
+              <button class="m-clear" onclick="clearAllData()"><span>🗑 ${t.clearAll}</span><span>↻</span></button>
             </div>
           </div>
 
-          <div class="m-card m-row">
-            <div class="m-left">🌍 ${t.country}</div>
-            <div class="pop-wrap">
-              <button class="circle-pill" id="curPillBtn" onclick="event.stopPropagation();popOpen=popOpen==='cur'?null:'cur';renderPopover()">${C().flag} ${C().code} ▾</button>
-            </div>
-          </div>
-
-          <div class="m-card">
-            <button class="m-link" style="margin-top:0" onclick="drawerOpen=false;settingPageOpen=true;renderDrawer()"><span>⚙️ ${t.setting}</span><span>›</span></button>
-          </div>
-
-          <div class="m-card" style="padding:0;border:0;background:transparent;box-shadow:none">
-            <button class="m-clear" onclick="clearAllData()"><span>🗑 ${t.clearAll}</span><span>↻</span></button>
+          <div class="drawer-footer">
+            <button class="m-link" onclick="drawerOpen=false;guidePageOpen=true;renderDrawer()"><span>📘 ${t.howToUsePage}</span><span>›</span></button>
+            <button class="m-link" onclick="drawerOpen=false;aboutOpen=true;renderDrawer();renderModal()"><span>ℹ️ ${t.aboutApp}</span><span>›</span></button>
           </div>
           <div id="popSlot"></div>
         </div>`;
@@ -1002,51 +1072,19 @@
     function clearAllData() {
       if (!confirm(L().clearConfirm)) return;
       M = {}; P = { ...DEF_P, lang: P.lang, country: P.country, fontStyle: P.fontStyle, fontSize: P.fontSize };
-      sel = null; guideOpen = false; profGuideOpen = false; drawerOpen = false; settingPageOpen = false; fontPageOpen = false;
+      sel = null; guideOpen = false; profGuideOpen = false; aboutOpen = false;
+      drawerOpen = false; settingPageOpen = false; fontPageOpen = false; guidePageOpen = false;
       persist(); render(); toast(L().cleared);
     }
 
-    function acc() {
-      if (session.signedIn) {
-        return `<div class="card"><h2>Account</h2>
-          <div class="row"><span>${L().name}</span><b>${esc(session.name || P.name || "-")}</b></div>
-          <div class="row"><span>Email</span><b>${esc(session.email)}</b></div>
-          <div class="btn-row"><button class="sec" onclick="signOut()">Sign out</button></div></div>`;
-      }
-      const up = authMode === "signup";
-      return `<div class="card"><h2>${up ? "Sign Up" : "Sign In"}</h2>
-        ${up ? `<label>${L().name}</label><input id="accName" type="text" value="${esc(P.name)}">` : ""}
-        <label>Email</label><input id="accEmail" type="email" placeholder="name@email.com">
-        <label>Password</label><input id="accPass" type="password" placeholder="••••">
-        <div class="btn-row">
-          <button onclick="submitAuth()">${up ? "Sign Up" : "Sign In"}</button>
-          <button class="sec" onclick="authMode='${up ? "login" : "signup"}';render()">${up ? "Sign In" : "Sign Up"}</button>
-        </div></div>`;
-    }
-
-    function submitAuth() {
-      const email = ($("#accEmail")?.value || "").trim().toLowerCase(), pass = ($("#accPass")?.value || "").trim();
-      if (!email.includes("@") || pass.length < 4) return toast("Email / Password");
-      const accounts = JSON.parse(ls("g", "otcalc_accounts") || "{}");
-      if (authMode === "signup") {
-        const name = ($("#accName")?.value || "").trim() || email.split("@")[0];
-        const newP = { ...P, name }; accounts[email] = { pass, name, P: newP, M };
-        ls("s", "otcalc_accounts", JSON.stringify(accounts)); session = { signedIn: true, email, name }; P = newP;
-      } else {
-        const f = accounts[email]; if (!f || f.pass !== pass) return toast("Error");
-        session = { signedIn: true, email, name: f.name || email.split("@")[0] }; P = { ...DEF_P, ...(f.P || {}) }; M = f.M || {};
-      }
-      ls("s", "otcalc_active_session", JSON.stringify(session)); persist(); tab = "home"; render(); toast(L().saved);
-    }
-
-    function signOut() { persist(); session = { signedIn: false, email: "", name: "" }; ls("s", "otcalc_active_session", JSON.stringify(session)); loadLocal(); tab = "home"; render(); }
     function downloadFile(filename, content, mime) { const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     function exportCsv() {
-      const c = calc(ym), rows = [["Date", "Status", "OT_2x_or_Base", "Extra_3x", "Rate", "Est_Pay"]];
+      const c = calc(ym), rows = [["Date", "Status", "OT_Hours", "Extra_3x_Hours", "Rate_1", "Rate_2", "Est_Pay"]];
       Object.entries(c.m.days || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([d, v]) => {
         const isNoOt = v.s === "a" || v.s === "l", h = isNoOt ? 0 : (+v.h || 0), h3 = (!isNoOt && v.s === "wh") ? (+v.h3 || 0) : 0;
-        const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5), pay = (h * c.hw * r) + (h3 * c.hw * (P.flat ? 1 : 3));
-        rows.push([ym + "-" + String(d).padStart(2, "0"), L().st[v.s] || v.s, h, h3, r, pay.toFixed(2)]);
+        const r1 = P.flat ? 1 : (+v.r || DR[v.s] || 1.5), r2 = P.flat ? 1 : (+v.r3 || 3);
+        const pay = (h * c.hw * r1) + (h3 * c.hw * r2);
+        rows.push([ym + "-" + String(d).padStart(2, "0"), L().st[v.s] || v.s, h, h3, r1, r2, pay.toFixed(2)]);
       });
       rows.push([], ["Net", c.net.toFixed(2)]);
       downloadFile(`ot-${ym}.csv`, "\ufeff" + rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv;charset=utf-8");
@@ -1060,8 +1098,6 @@
       }; r.readAsText(file);
     }
 
-    const s = ls("g", "otcalc_active_session");
-    if (s) { try { session = JSON.parse(s); } catch (e) {} }
     loadLocal();
     render();
   </script>
