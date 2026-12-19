@@ -36,12 +36,46 @@ jobs:
           fi
           npx --no-install cap sync android
 
-      - name: Add AdMob App ID to AndroidManifest.xml
+      - name: Inject AdMob Config from GitHub Secrets
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+          ADMOB_IS_TESTING: ${{ secrets.ADMOB_IS_TESTING }}
         run: |
+          set -euo pipefail
+          : "${ADMOB_APP_ID:?Missing ADMOB_APP_ID secret}"
+          : "${ADMOB_BANNER_ID:?Missing ADMOB_BANNER_ID secret}"
+          : "${ADMOB_INTERSTITIAL_ID:?Missing ADMOB_INTERSTITIAL_ID secret}"
+
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          ADMOB_APP_ID="ca-app-pub-3940256099942544~3347511713"
-          if ! grep -q "com.google.android.gms.ads.APPLICATION_ID" "$MANIFEST"; then
-            sed -i "s|</application>|    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"${ADMOB_APP_ID}\"/>\n    </application>|g" "$MANIFEST"
+          python3 - "$MANIFEST" "$ADMOB_APP_ID" <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path(sys.argv[1])
+          app_id = sys.argv[2]
+          xml = p.read_text(encoding="utf-8")
+          tag = f'<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{app_id}"/>'
+          pat = r'<meta-data\s+android:name="com\.google\.android\.gms\.ads\.APPLICATION_ID"\s+android:value="[^"]*"\s*/?>'
+          if re.search(pat, xml):
+              xml = re.sub(pat, tag, xml)
+          else:
+              xml = xml.replace("</application>", f"    {tag}\n    </application>", 1)
+          p.write_text(xml, encoding="utf-8")
+          PY
+
+          HTML="www/index.html"
+          if [ -f "$HTML" ]; then
+            python3 - "$HTML" "$ADMOB_BANNER_ID" "$ADMOB_INTERSTITIAL_ID" "${ADMOB_IS_TESTING:-false}" <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path(sys.argv[1])
+          banner_id, inter_id, is_testing = sys.argv[2], sys.argv[3], sys.argv[4].lower()
+          is_testing_js = "true" if is_testing == "true" else "false"
+          src = p.read_text(encoding="utf-8")
+          src = re.sub(r'(isTesting\s*:\s*)(true|false)', rf'\g<1>{is_testing_js}', src)
+          src = re.sub(r'(bannerId\s*:\s*["\'])[^"\']*(["\'])', rf'\g<1>{banner_id}\g<2>', src)
+          src = re.sub(r'(interstitialId\s*:\s*["\'])[^"\']*(["\'])', rf'\g<1>{inter_id}\g<2>', src)
+          p.write_text(src, encoding="utf-8")
+          PY
           fi
 
       - name: Decode Keystore
