@@ -3,7 +3,7 @@ name: Build Android AAB
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
     paths:
       - "www/**"
       - "capacitor.config.json"
@@ -36,14 +36,22 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Add AdMob App ID to AndroidManifest.xml
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          ADMOB_APP_ID="ca-app-pub-3940256099942544~3347511713"
+          if ! grep -q "com.google.android.gms.ads.APPLICATION_ID" "$MANIFEST"; then
+            sed -i "s|</application>|    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"${ADMOB_APP_ID}\"/>\n    </application>|g" "$MANIFEST"
+          fi
+
       - name: Decode Keystore
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release-key.jks
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > android/app/release-key.jks
+          ls -lh android/app/release-key.jks
 
       - name: Build Release AAB
         working-directory: android
         env:
-          KEYSTORE_FILE: release-key.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -59,3 +67,4 @@ jobs:
         with:
           name: ot-salary-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
+          
