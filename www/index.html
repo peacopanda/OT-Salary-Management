@@ -4,44 +4,79 @@
   <meta charset="utf-8">
   <title>OT & Salary</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#059669">
-  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Edu+VIC+WA+NT+Hand:wght@400;600;700&family=Lobster+Two:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0284c7" id="metaThemeColor">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Edu+VIC+WA+NT+Hand:wght@400;600;700&family=Lobster+Two:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&family=Poppins:wght@400;600;700&family=Mitr:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef2f1;
+      --bg: #eef4f8;
       --card: #ffffff;
-      --card-2: #f8faf9;
+      --card-2: #f6f9fc;
       --tx: #0f172a;
       --mut: #64748b;
-      --pri: #059669;
-      --pri-soft: rgba(5, 150, 105, .12);
+      --pri: #0284c7;
+      --pri-soft: rgba(2, 132, 199, .12);
       --bd: #e2e8f0;
       --bad: #e11d48;
-      --hero: linear-gradient(135deg, #064e3b 0%, #059669 58%, #0d9488 100%);
+      --hero: linear-gradient(135deg, #0c4a6e 0%, #0284c7 58%, #0ea5e9 100%);
       --fs: 15.5px;
       --ff: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     :root[data-theme="dark"] {
-      --bg: #090e0d;
-      --card: #121a18;
-      --card-2: #17221f;
+      --bg: #080d12;
+      --card: #101820;
+      --card-2: #16212c;
       --tx: #f1f5f9;
       --mut: #94a3b8;
-      --pri: #10b981;
-      --pri-soft: rgba(16, 185, 129, .15);
-      --bd: #1f2e2a;
+      --pri: #38bdf8;
+      --pri-soft: rgba(56, 189, 248, .15);
+      --bd: #1e2d3b;
       --bad: #fb7185;
-      --hero: linear-gradient(135deg, #022c22 0%, #065f46 58%, #0f766e 100%);
+      --hero: linear-gradient(135deg, #082f49 0%, #0369a1 58%, #0284c7 100%);
     }
+    /* 5 Accent Color Themes */
+    :root[data-accent="sky"] { --pri: #0284c7; --pri-soft: rgba(2, 132, 199, .12); --hero: linear-gradient(135deg, #0c4a6e 0%, #0284c7 58%, #0ea5e9 100%); }
+    :root[data-theme="dark"][data-accent="sky"] { --pri: #38bdf8; --pri-soft: rgba(56, 189, 248, .16); --hero: linear-gradient(135deg, #082f49 0%, #0369a1 58%, #0284c7 100%); }
+
+    :root[data-accent="violet"] { --pri: #7c3aed; --pri-soft: rgba(124, 58, 237, .12); --hero: linear-gradient(135deg, #4c1d95 0%, #7c3aed 58%, #a855f7 100%); }
+    :root[data-theme="dark"][data-accent="violet"] { --pri: #a78bfa; --pri-soft: rgba(167, 139, 250, .16); --hero: linear-gradient(135deg, #2e1065 0%, #6d28d9 58%, #7c3aed 100%); }
+
+    :root[data-accent="rose"] { --pri: #e11d48; --pri-soft: rgba(225, 29, 72, .12); --hero: linear-gradient(135deg, #881337 0%, #e11d48 58%, #f43f5e 100%); }
+    :root[data-theme="dark"][data-accent="rose"] { --pri: #fb7185; --pri-soft: rgba(251, 113, 133, .16); --hero: linear-gradient(135deg, #4c0519 0%, #be123c 58%, #e11d48 100%); }
+
+    :root[data-accent="amber"] { --pri: #d97706; --pri-soft: rgba(217, 119, 6, .13); --hero: linear-gradient(135deg, #78350f 0%, #d97706 58%, #f59e0b 100%); }
+    :root[data-theme="dark"][data-accent="amber"] { --pri: #fbbf24; --pri-soft: rgba(251, 191, 36, .16); --hero: linear-gradient(135deg, #451a03 0%, #b45309 58%, #d97706 100%); }
+
+    :root[data-accent="teal"] { --pri: #0d9488; --pri-soft: rgba(13, 148, 136, .12); --hero: linear-gradient(135deg, #134e4a 0%, #0d9488 58%, #14b8a6 100%); }
+    :root[data-theme="dark"][data-accent="teal"] { --pri: #2dd4bf; --pri-soft: rgba(45, 212, 191, .16); --hero: linear-gradient(135deg, #042f2e 0%, #0f766e 58%, #0d9488 100%); }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { font-size: var(--fs); scroll-padding-top: env(safe-area-inset-top, 0px); }
+    html { font-size: var(--fs); scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
     body {
       margin: 0 auto; max-width: 720px; padding: 12px 12px 96px;
       background: var(--bg); color: var(--tx); font-family: var(--ff);
-      font-size: 1rem; line-height: 1.55;
+      font-size: 1rem; line-height: 1.55; overscroll-behavior-y: contain;
     }
+
+    /* Pull to refresh indicator */
+    .ptr-indicator {
+      position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translate(-50%, -80px);
+      background: var(--card); color: var(--pri); border: 1.5px solid var(--pri);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, .16);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 7px; z-index: 120;
+      transition: transform .2s ease, opacity .2s ease; opacity: 0; pointer-events: none;
+    }
+    .ptr-indicator.show { opacity: 1; }
+    .ptr-spin {
+      width: 14px; height: 14px; border: 2px solid var(--pri-soft); border-top-color: var(--pri);
+      border-radius: 50%; display: inline-block;
+    }
+    .ptr-indicator.loading .ptr-spin { animation: ptrSpin .7s linear infinite; }
+    @keyframes ptrSpin { to { transform: rotate(360deg); } }
+
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .top-left, .top-actions { display: flex; align-items: center; gap: 7px; min-width: 40px; }
     .top-actions { justify-content: flex-end; }
@@ -65,31 +100,68 @@
       padding: 13px; margin: 10px 0; box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
     }
     .hero {
-      background: var(--hero); color: #fff; border-radius: 22px;
-      padding: 17px 16px; box-shadow: 0 10px 24px rgba(5, 150, 105, .22);
+      background: var(--card); color: var(--tx); border-radius: 22px;
+      padding: 17px 16px; border: 1.5px solid var(--pri);
+      box-shadow: 0 0 0 3px var(--pri-soft), 0 8px 22px rgba(15, 23, 42, .08);
+      position: relative; overflow: hidden;
     }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; opacity: .96; }
-    .hero-title-wrap { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: var(--hero); opacity: 0.08; pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .hero-title-wrap { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tx); }
+
+    /* Animated Flag Chip (flag only, no currency code) */
     .flag-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .32);
-      font-size: 0.78rem; font-weight: 700; backdrop-filter: blur(4px);
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 26px; border-radius: 999px;
+      background: var(--pri-soft); border: 1.5px solid var(--pri);
+      font-size: 1.05rem; line-height: 1;
+      animation: flagPulse 2.4s ease-in-out infinite;
+      box-shadow: 0 0 0 0 var(--pri-soft);
     }
-    .pay-tag { background: rgba(255, 255, 255, .2); padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
-    .hero b { display: block; font-size: 2.15rem; line-height: 1.2; margin: 7px 0 4px; letter-spacing: -.4px; }
-    .hero-sub { font-size: 0.82rem; opacity: .94; }
-    .hero-mmk { margin-top: 7px; display: inline-block; background: rgba(0, 0, 0, .2); padding: 3px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .flag-emoji {
+      display: inline-block;
+      animation: flagWave 2.8s ease-in-out infinite;
+      transform-origin: 70% 70%;
+    }
+    @keyframes flagPulse {
+      0%, 100% { box-shadow: 0 0 0 0 var(--pri-soft); transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px rgba(2, 132, 199, 0); transform: scale(1.06); }
+    }
+    @keyframes flagWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(9deg); }
+      50% { transform: rotate(-6deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    .pay-tag { background: var(--card-2); border: 1px solid var(--bd); color: var(--tx); padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .hero b { display: block; font-size: 2.15rem; line-height: 1.2; margin: 8px 0 4px; letter-spacing: -.4px; color: var(--pri); }
+    .hero-sub { font-size: 0.82rem; color: var(--mut); font-weight: 600; }
+    .hero-mmk { margin-top: 7px; display: inline-block; background: var(--pri-soft); color: var(--pri); padding: 3px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-    .stat { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 11px 12px; }
+    .stat { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 11px 12px; position: relative; }
+    .stat.clickable { cursor: pointer; transition: transform .12s ease, border-color .15s ease; }
+    .stat.clickable:active { transform: scale(.98); border-color: var(--pri); }
     .stat small { display: block; font-size: 0.76rem; color: var(--mut); }
     .stat b { display: block; font-size: 1rem; margin-top: 2px; font-weight: 700; }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .mini-view-btn {
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+      background: var(--pri-soft); color: var(--pri); border: 1px solid var(--pri);
+      cursor: pointer; white-space: nowrap; line-height: 1.3;
+    }
 
     .wh-ot-box {
       background: var(--card); border: 1px solid var(--bd); border-left: 4px solid var(--pri);
       border-radius: 16px; padding: 12px 14px; margin: 10px 0;
     }
     .wh-ot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wh-ot-top-left { display: inline-flex; align-items: center; gap: 8px; }
     .wh-ot-top small { font-size: 0.84rem; font-weight: 700; color: var(--tx); }
     .wh-ot-top b { font-size: 1.12rem; color: var(--pri); }
     .wh-ot-sub { font-size: 0.78rem; color: var(--mut); margin-top: 4px; }
@@ -104,13 +176,15 @@
       width: 100%; padding: 9px 11px; border: 1px solid var(--bd); border-radius: 11px;
       background: var(--card-2); color: var(--tx); font-family: var(--ff); font-size: 0.92rem;
     }
-    input::placeholder { color: var(--mut); opacity: .75; font-size: 0.8rem; }
+    input::placeholder { color: var(--mut); opacity: .75; font-size: 0.78rem; }
     input:focus, select:focus { outline: 2px solid var(--pri); outline-offset: -1px; }
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 520px) { .g3 { grid-template-columns: repeat(3, 1fr); } }
     .g4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 520px) { .g4 { grid-template-columns: repeat(4, 1fr); } }
-    .g4 label { font-size: 0.76rem; margin: 2px 0; }
-    .g4 input { padding: 8px; font-size: 0.9rem; text-align: center; }
+    .g4 label, .g3 label { font-size: 0.76rem; margin: 2px 0; }
+    .g4 input, .g3 input { padding: 8px; font-size: 0.9rem; text-align: center; }
 
     .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
     .seg { display: flex; background: var(--card-2); border: 1px solid var(--bd); border-radius: 11px; padding: 3px; gap: 2px; }
@@ -136,7 +210,7 @@
     .switch.on { background: var(--bad); }
     .switch.on::after { transform: translateX(19px); }
 
-    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
     button {
       font-family: var(--ff); font-size: 0.82rem; font-weight: 600; border: 0;
       border-radius: 11px; padding: 9px 12px; background: var(--pri); color: #fff; cursor: pointer;
@@ -146,35 +220,36 @@
     button.ghost { background: var(--pri-soft); color: var(--pri); }
     button.del { background: var(--bad); color: #fff; }
     .mon { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
-    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-    .cal .h { font-size: 0.68rem; color: var(--mut); font-weight: 700; padding-bottom: 4px; word-break: keep-all; overflow: hidden; text-overflow: ellipsis; }
+    .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; width: 100%; }
+    .cal .h { font-size: 0.64rem; color: var(--mut); font-weight: 700; padding-bottom: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .d {
-      min-height: 54px; border: 1.5px solid var(--bd); border-radius: 11px; padding: 4px 2px;
-      font-size: 0.86rem; font-weight: 700; cursor: pointer; background: var(--card); color: var(--tx);
+      min-height: 54px; min-width: 0; overflow: hidden; border: 1.5px solid var(--bd); border-radius: 11px; padding: 4px 1px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; background: var(--card); color: var(--tx);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     }
-    .d i { font-style: normal; font-size: 0.62rem; font-weight: 700; padding: 1px 4px; border-radius: 6px; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .d i { font-style: normal; font-size: 0.56rem; font-weight: 700; padding: 1px 3px; border-radius: 5px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
     .d.sel { box-shadow: 0 0 0 2.5px var(--pri); }
 
-    .s-w  { background: #10b981; border-color: #059669; color: #fff; }
+    /* Modern Status Palette */
+    .s-w  { background: linear-gradient(135deg, #4f46e5, #6366f1); border-color: #4338ca; color: #fff; }
     .s-w i { background: rgba(0, 0, 0, .2); color: #fff; }
-    .s-wh { background: #f97316; border-color: #ea580c; color: #fff; }
-    .s-wh i { background: rgba(0, 0, 0, .2); color: #fff; }
-    .s-ph { background: #7c3aed; border-color: #6d28d9; color: #fff; }
-    .s-ph i { background: rgba(0, 0, 0, .2); color: #fff; }
-    .s-a  { background: #e11d48; border-color: #be123c; color: #fff; }
-    .s-a i { background: rgba(0, 0, 0, .2); color: #fff; }
-    .s-l  { background: #eab308; border-color: #ca8a04; color: #111827; }
-    .s-l i { background: rgba(255, 255, 255, .45); color: #111827; }
+    .s-wh { background: linear-gradient(135deg, #ea580c, #f59e0b); border-color: #c2410c; color: #fff; }
+    .s-wh i { background: rgba(0, 0, 0, .22); color: #fff; }
+    .s-ph { background: linear-gradient(135deg, #7c3aed, #c026d3); border-color: #6d28d9; color: #fff; }
+    .s-ph i { background: rgba(0, 0, 0, .22); color: #fff; }
+    .s-a  { background: linear-gradient(135deg, #be123c, #f43f5e); border-color: #9f1239; color: #fff; }
+    .s-a i { background: rgba(0, 0, 0, .22); color: #fff; }
+    .s-l  { background: linear-gradient(135deg, #0891b2, #14b8a6); border-color: #0e7490; color: #fff; }
+    .s-l i { background: rgba(0, 0, 0, .2); color: #fff; }
 
     .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; font-size: 0.76rem; color: var(--mut); font-weight: 600; }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-    .dot-w { background: #10b981; }
-    .dot-wh { background: #f97316; }
-    .dot-ph { background: #7c3aed; }
-    .dot-a { background: #e11d48; }
-    .dot-l { background: #eab308; }
+    .dot { width: 11px; height: 11px; border-radius: 4px; display: inline-block; }
+    .dot-w { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .dot-wh { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+    .dot-ph { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+    .dot-a { background: linear-gradient(135deg, #be123c, #f43f5e); }
+    .dot-l { background: linear-gradient(135deg, #0891b2, #14b8a6); }
 
     .guide-bar {
       width: 100%; margin-top: 10px; background: var(--card-2); border: 1px dashed var(--pri);
@@ -182,9 +257,18 @@
       padding: 9px; border-radius: 12px; font-weight: 600; font-size: 0.82rem;
     }
 
-    .check-lbl { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--tx); margin-top: 9px; cursor: pointer; }
+    .check-lbl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--tx); margin-top: 9px; cursor: pointer; }
     .check-lbl input { width: auto; }
+    .hint-dim { font-size: 0.75rem; color: var(--mut); opacity: 0.82; font-weight: 400; }
     .hist-item { cursor: pointer; }
+
+    /* Donut chart card in History */
+    .donut-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .donut-svg { width: 148px; height: 148px; flex-shrink: 0; }
+    .donut-legend { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 7px; font-size: 0.82rem; }
+    .dl-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dl-left { display: inline-flex; align-items: center; gap: 7px; color: var(--mut); font-weight: 600; }
+    .dl-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
 
     .subpage {
       position: fixed; inset: 0; max-width: 720px; margin: 0 auto;
@@ -199,6 +283,7 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .guide-item { padding: 8px 0; border-bottom: 1px dashed var(--bd); font-size: 0.85rem; }
     .guide-item:last-child { border-bottom: 0; }
+    .detail-sec-title { font-size: 0.78rem; font-weight: 700; color: var(--pri); background: var(--pri-soft); padding: 4px 10px; border-radius: 8px; margin: 8px 0 4px; display: inline-block; }
 
     .drawer-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, .5); z-index: 70; }
     .drawer {
@@ -268,6 +353,15 @@
     }
     .style-opt.on { border-color: var(--pri); background: var(--pri-soft); color: var(--pri); }
 
+    .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .swatch-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding: 9px 4px; border-radius: 13px; border: 1.5px solid var(--bd);
+      background: var(--card-2); color: var(--tx); font-size: 0.72rem; font-weight: 700;
+    }
+    .swatch-btn.on { border-color: var(--pri); background: var(--pri-soft); color: var(--pri); }
+    .swatch-dot { width: 26px; height: 26px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+
     .ex-result {
       margin-top: 10px; padding: 11px 12px; border-radius: 12px;
       background: var(--pri-soft); color: var(--pri);
@@ -276,17 +370,66 @@
     }
 
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; max-width: 720px; margin: 0 auto;
-      display: flex; background: var(--card); border-top: 1px solid var(--bd);
-      padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 20;
+      position: fixed; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px;
+      max-width: 696px; margin: 0 auto;
+      display: flex; gap: 6px; padding: 6px;
+      background: var(--card); border: 1px solid var(--bd); border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .12); z-index: 20;
     }
-    nav button { flex: 1; background: transparent; color: var(--mut); border-radius: 0; padding: 8px 2px; font-size: 0.74rem; line-height: 1.25; }
-    nav button.on { color: var(--pri); background: var(--pri-soft); }
+    nav button {
+      flex: 1; background: transparent; color: var(--mut); border-radius: 16px;
+      padding: 8px 4px; font-size: 0.72rem; font-weight: 700; line-height: 1.25;
+      transition: all .18s ease; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    nav button.on {
+      color: #fff; background: var(--pri);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, .3);
+    }
     .hid { display: none !important; }
+
+    .divided-input-box {
+      display: flex; align-items: center;
+      background: var(--card-2); border: 1px solid var(--bd);
+      border-radius: 11px; overflow: hidden;
+    }
+    .divided-input-box input {
+      width: 50%; border: none; background: transparent;
+      padding: 8px 6px; text-align: center; font-size: 0.9rem; outline: none;
+      color: var(--tx);
+    }
+    .divided-input-box input:focus { outline: none; box-shadow: inset 0 -2px 0 var(--pri); }
+    .divided-input-box .input-divider {
+      width: 1px; height: 22px; background: var(--bd); flex-shrink: 0;
+    }
+    .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 7px 0 3px; }
+    .label-row label { margin: 0; }
+    .note-link-btn {
+      background: none; border: none; color: var(--pri);
+      font-size: 0.76rem; font-weight: 700; text-decoration: underline;
+      cursor: pointer; padding: 0; font-family: var(--ff);
+    }
+    .donut-month-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .month-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      border: 1px solid var(--bd); background: var(--card-2); color: var(--mut); cursor: pointer;
+    }
+    .month-pill.on { background: var(--pri); color: #fff; border-color: var(--pri); }
+
+    .note-stack { display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+    .note-card { padding: 11px 12px; border-radius: 14px; border: 1px solid var(--bd); background: var(--card-2); font-size: 0.87rem; line-height: 1.65; }
+    .note-card.auto { border-left: 4px solid var(--pri); background: var(--pri-soft); }
+    .note-card.warn { border-left: 4px solid var(--bad); background: rgba(225,29,72,.08); }
+    .note-card.policy { border-left: 4px solid #10b981; background: rgba(16,185,129,.08); }
+    .note-card-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 4px; color: var(--pri); }
+    .note-card.warn .note-card-tag { color: var(--bad); }
+    .note-card.policy .note-card-tag { color: #059669; }
+    .ot-rate-row { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; align-items: center; }
+    .ot-rate-row select { font-size: 0.86rem; padding: 9px 6px; text-align: center; }
     .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--tx); color: var(--bg); padding: 7px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; z-index: 95; }
   </style>
 </head>
 <body>
+  <div id="ptrInd" class="ptr-indicator"><span class="ptr-spin"></span><span id="ptrTxt">ဆွဲချပြီး Save / Reload လုပ်ပါ</span></div>
   <div id="toast" class="toast hid"></div>
 
   <div class="topbar">
@@ -308,6 +451,14 @@
   <input type="file" id="jsonFile" accept=".json,application/json" class="hid" onchange="importJson(event)">
 
   <script>
+    const ACCENTS = {
+      sky:    { lbl: "မိုးပြာ", grad: "linear-gradient(135deg,#0284c7,#0ea5e9)", meta: "#0284c7" },
+      violet: { lbl: "ခရမ်း", grad: "linear-gradient(135deg,#7c3aed,#a855f7)", meta: "#7c3aed" },
+      rose:   { lbl: "ပန်းနီ", grad: "linear-gradient(135deg,#e11d48,#f43f5e)", meta: "#e11d48" },
+      amber:  { lbl: "ရွှေဝါ", grad: "linear-gradient(135deg,#d97706,#f59e0b)", meta: "#d97706" },
+      teal:   { lbl: "စိမ်းပြာ", grad: "linear-gradient(135deg,#0d9488,#14b8a6)", meta: "#0d9488" }
+    };
+
     const COUNTRIES = {
       TH: { flag: "🇹🇭", name: "Thailand", code: "THB", sym: "THB", sso: true },
       MM: { flag: "🇲🇲", name: "Myanmar", code: "MMK", sym: "MMK", sso: false },
@@ -324,13 +475,16 @@
       en: "🇬🇧 English (EN)"
     };
 
+    /* Working Online Google Fonts (Myanmar & Latin) */
     const FONTS = {
-      noto: { lbl: "Noto Sans Myanmar", sample: "မြန်မာစာ · 12,345", ff: '"Noto Sans Myanmar", system-ui, sans-serif' },
-      notoSerif: { lbl: "Noto Serif Myanmar", sample: "မြန်မာစာ · 12,345", ff: '"Noto Serif Myanmar", Georgia, serif' },
-      padauk: { lbl: "Padauk", sample: "ပဒေါက်ဖောင့် · 12,345", ff: '"Padauk", system-ui, sans-serif' },
-      blackOps: { lbl: "Black Ops One", sample: "BLACK OPS ONE · 123", ff: '"Black Ops One", "Noto Sans Myanmar", sans-serif' },
-      lobsterTwo: { lbl: "Lobster Two", sample: "Lobster Two · 123", ff: '"Lobster Two", "Noto Sans Myanmar", cursive' },
-      eduHand: { lbl: "Edu VIC WA NT Hand", sample: "Edu Hand · 123", ff: '"Edu VIC WA NT Hand", "Noto Sans Myanmar", cursive' }
+      blackOps:    { lbl: "Black Ops One", sample: "BLACK OPS · 12,345", ff: '"Black Ops One", "Noto Sans Myanmar", sans-serif' },
+      eduHand:     { lbl: "Edu VIC WA NT Hand", sample: "Edu Hand · 12,345", ff: '"Edu VIC WA NT Hand", "Noto Sans Myanmar", cursive' },
+      lobsterTwo:  { lbl: "Lobster Two", sample: "Lobster Two · 12,345", ff: '"Lobster Two", "Noto Sans Myanmar", cursive' },
+      mitr:        { lbl: "Mitr", sample: "Mitr Modern · 12,345", ff: '"Mitr", "Noto Sans Myanmar", sans-serif' },
+      noto:        { lbl: "Noto Sans Myanmar", sample: "မြန်မာစာ · 12,345", ff: '"Noto Sans Myanmar", system-ui, sans-serif' },
+      notoSerif:   { lbl: "Noto Serif Myanmar", sample: "မြန်မာစာ · 12,345", ff: '"Noto Serif Myanmar", Georgia, serif' },
+      padauk:      { lbl: "Padauk", sample: "ပဒေါက်ဖောင့် · 12,345", ff: '"Padauk", system-ui, sans-serif' },
+      poppins:     { lbl: "Poppins", sample: "Poppins Clean · 12,345", ff: '"Poppins", "Noto Sans Myanmar", sans-serif' }
     };
 
     const FONT_SIZES = [
@@ -344,26 +498,41 @@
       my: {
         title: "OT & Salary",
         home: "ပင်မ", cal: "ပြက္ခဒိန်", hist: "မှတ်တမ်း", set: "ပရိုဖိုင်",
-        netEst: "ခန့်မှန်း လစာအသားတင်", dailyRate: "နေ့စား", hrRate: "နာရီစား",
+        netEst: "ခန့်မှန်း လစာအသားတင်", dailyRate: "နေ့စား", hrRate: "OT နာရီစား (1h)",
         payMonthly: "လစာစား", payDaily: "နေ့စား",
         baseSal: "အခြေခံလစာ", baseDay: "နေ့စားနှုန်း",
         ot: "အလုပ်ရက် OT", allowances: "ထောက်ပံ့ကြေး", dedTotal: "နှုတ်ယူ/ဖြတ်",
-        whOtTitle: "ပိတ်ရက် အိုတီကြေး", whOt2xLbl: "ပိတ်ရက် OT", whOt3xLbl: "ထပ်တိုးအချိန်ပို OT",
+        viewBtn: "ကြည့်ရန်",
+        whOtTitle: "ပိတ်ရက် အိုတီကြေး", whOffOnly: "ပိတ်ရက် OT", whPhOnly: "အများပြည်သူပိတ်ရက် OT", whOt2xLbl: "ပိတ်ရက် OT", whOt3xLbl: "ထပ်တိုးအချိန်ပို OT",
         whNoData: "ပိတ်ရက် OT နာရီ မထည့်ရသေးပါ",
-        allowTitle: "ထောက်ပံ့ကြေး", bus: "ကားခ", food: "ထမင်းဖိုး", room: "အခန်းခ", att: "ရက်မှန်ကြေး",
+        allowTitle: "ထောက်ပံ့ကြေး", bus: "ကားခ", food: "ထမင်းဖိုး", room: "အခန်းခ", att: "ရက်မှန်ကြေး", bonus: "ဘောနပ်", shiftAllow: "နေ့/ည ဆိုင်းကြေး", shiftDay: "နေ့ဆိုင်း", shiftNight: "ညဆိုင်း",
         perWorkday: "ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက်",
         dedTitle: "ကြိုတင်ထုတ် / နှုတ်ယူမှု", adv: "ကြိုတင်ထုတ်", otherDed: "အခြားနှုတ်ယူ",
         ssoTitle: "လူမှုဖူလုံရေး (SSO 5%)", ssoDescOn: "လစာမှ 5% နှုတ်ယူထားသည် (အများဆုံး 750)", ssoDescOff: "ဖွင့်ရန် နှိပ်ပါ",
-        copySlip: "စလစ် Copy", fillSun: "တနင်္ဂနွေ ပိတ်ရက်ထည့်", fillWork: "အလုပ်ရက် ဖြည့်", resetMo: "ဒီလရှင်း",
+        copySlip: "စလစ် Copy", fillOff: "ပိတ်ရက်ထည့်ရန် ▾", fillWork: "အလုပ်ရက် ဖြည့်", resetMo: "ဒီလရှင်း",
         guideBtn: "📖 အသုံးပြုပုံ ကြည့်ရန်", guideTitle: "ပြက္ခဒိန် အသုံးပြုပုံ",
+        otRateLabel: "အိုတီနှုန်း",
+        customOpt: "စိတ်ကြိုက်",
+        noteBtn: "မှတ်ချက် : နှိပ်ပါ",
+        noteTitle: "အိုတီနှုန်း မှတ်ချက်",
+        noteP1: "ပင်မစာမျက်နှာမှ 「လစာစား」ရဲ့ 「အခြေခံလစာ」 သို့မဟုတ် 「နေ့စား」ရဲ့ 「နေ့စားနှုန်း」 ဖြည့်သွင်းခဲ့ပါက 1.5× OT ကြေး ကို အလိုအလျှောက် တွက်ပေးပါတယ်",
+        noteP2: "ပရိုဖိုင်မှ 「OT နာရီစား」ထည့်မည်ဆိုလျှင် ဒေတာ တိကျဖို့ လိုအပ်ပါတယ်။",
+        noteWarn: "တခြား မလိုအပ်တဲ့ setting တွေ ဖွင့်ထားခြင်း အမှန်ခြစ်ထားခြင်းဟာ တွက်ချက်မှု မှားယွင်းစေနိုင်တယ်ဆိုတာ သတိပြုပါ။",
+        notePolicy: "တချို့ အလုပ်တွေမှာ သက်ဆိုင်ရာ အစိုးရပေါ်လစီအတိုင်းမဟုတ်ဘဲ အိုတီကြေးကို လျှော့ပေးခြင်း အစိုးရရုံးပိတ်ရက် သို့မဟုတ် အများပြည်သူပိတ်ရက်များကို 2 ဆ သို့မဟုတ် ၃ ဆ မပေးသည့်အတွက် တွက်ချက်ရာတွင် အိုတီနာရီ နှင့် နှုန်း ကို ကိုယ်တိုင် ရွေးချယ်တွက်နိုင်အောင်လည်း ထည့်သွင်းပေးထားပါတယ်",
+        tipsTitle: "အကြံပြုချက် (Tabs အလိုက် အသုံးပြုရလွယ်ကူစေရန်)",
+        tipHome: "ပင်မ (Home): လစာစား/နေ့စား ရွေးပြီး ထောက်ပံ့ကြေး၊ ကြိုတင်ထုတ်များ ထည့်ပါ။ Stats ကတ်ပေါ်က ကြည့်ရန် ခလုတ်များဖြင့် အသေးစိတ် ခွဲခြမ်းစိတ်ဖြာကြည့်နိုင်ပါသည်။",
+        tipCal: "ပြက္ခဒိန် (Calendar): ရက်တစ်ရက်ကို နှိပ်၍ အခြေအနေ (အလုပ်/ပိတ်/PH/ပျက်/ခွင့်) နှင့် OT နာရီ ထည့်ပါ။ ပိတ်ရက်ထည့်ရန် ဖြင့် လလုံးစာ ပိတ်ရက်များကို တစ်ပြိုင်တည်း သတ်မှတ်နိုင်သည်။",
+        tipHist: "မှတ်တမ်း (History): လအလိုက် ဝင်ငွေ/အိုတီ/နှုတ်ယူမှု Donut Chart ဖြင့် နှိုင်းယှဉ်ကြည့်ရှုနိုင်ပြီး လတစ်ခုကို နှိပ်၍ အသေးစိတ် ပြောင်းကြည့်နိုင်သည်။",
+        tipSet: "ပရိုဖိုင် (Profile): အလုပ်အချက်အလက်၊ OT နာရီစား (1h)၊ နေ့စဉ်နာရီ (8)၊ ခွဲရက် (30) တို့ကို တိကျစွာ ထည့်ပါ။ မလိုအပ်သော Flat (1x) ကို အမှန်မခြစ်ထားပါနှင့်။",
         guides: [
           ["‹ › လပြောင်းခလုတ်", "ယခင်လ / နောက်လ မှတ်တမ်းများကို ပြောင်းကြည့်နိုင်ပါသည်။"],
           ["ရက်ကွက်နှိပ်ခြင်း", "ရက်တစ်ရက် နှိပ်လိုက်ရင် အခြေအနေ နဲ့ OT နာရီ ထည့်ဖို့ Box ပေါ်လာပါမယ်။"],
-          ["ပိတ်ရက် OT Default 8 နာရီ", "ပိတ်ရက်ရွေးလိုက်ရင် ပိတ်ရက် OT နာရီထဲမှာ 8 နာရီကို Default အနေနဲ့ ထားပေးထားပြီး လိုသလို ပြင်နိုင်ပါသည်။"],
-          ["တနင်္ဂနွေ ပိတ်ရက်ထည့်", "ထိုလထဲက တနင်္ဂနွေနေ့တွေကို ပိတ်ရက် (လိမ္မော်ရောင်) အဖြစ် သတ်မှတ်ပေးပါတယ်။"],
-          ["အလုပ်ရက် ဖြည့်", "မဖြည့်ရသေးတဲ့ ရက်လွတ်တွေကို အလုပ်ရက် (အစိမ်းရောင်) အဖြစ် ဖြည့်ပေးပါတယ်။"]
+          ["ပိတ်ရက် / အများပြည်သူပိတ်ရက် OT", "ပိတ်ရက်ဆင်းရင် 8 ထည့်ပြီး လိုအပ်ပါက ထပ်တိုးအချိန်ပို နာရီကို သီးသန့်ထည့်နိုင်ပါသည်။"],
+          ["ပိတ်ရက်ထည့်ရန်", "၇ ရက်ထဲမှ မိမိပိတ်ရက်ကို ရွေးလိုက်ပါက ထိုလထဲက သက်ဆိုင်ရာရက်တိုင်း ပိတ်ရက်အဖြစ် ပြောင်းသွားပါမည်။"],
+          ["အလုပ်ရက် ဖြည့်", "မဖြည့်ရသေးတဲ့ ရက်လွတ်တွေကို အလုပ်ရက် အဖြစ် ဖြည့်ပေးပါတယ်။"]
         ],
         status: "အခြေအနေ", otHrs: "OT နာရီ", whHrs2x: "ပိတ်ရက် OT နာရီ", whHrs3x: "ထပ်တိုးအချိန်ပို နာရီ", rate: "နှုန်း",
+        whPh8: "ပိတ်ရက်ဆင်းရင် 8 ထည့်ပါ",
         save: "သိမ်း", del: "ဖျက်", close: "ပိတ်",
         workInfo: "အလုပ် / ကိုယ်ရေးအကျဉ်း", salSet: "လစာ / အိုတီ ဆက်တင်",
         name: "အမည်", nameHint: "ဝန်ထမ်းအမည်", eid: "ဝန်ထမ်း ID", eidHint: "ဥပမာ EMP-01",
@@ -372,53 +541,70 @@
         loc: "တည်နေရာ / ခရိုင်", start: "စတင်ဝင်ရောက်ရက်", payDay: "လစာထုတ်ရက် (၁-၃၁)",
         mmkRate: "100,000 MMK =", thbToMmk: "THB → MMK ပြန်တွက်ရန် (THB ရိုက်ထည့်ပါ)",
         hrPh: "ကိုယ့်အလုပ်ရဲ့ OT 1 နာရီ ပျမ်းမျှ ပေးနှုန်းထည့်ပါ",
-        hrs: "နေ့စဉ်နာရီ", div: "ခွဲရက်", absDed: "ပျက်ကွက်ဖြတ်မည်", flat: "OT နှုန်းပုံသေ (1x)",
+        hrs: "နေ့စဉ်နာရီ", div: "ခွဲရက်", absDed: "ပျက်ကွက်ဖြတ်မည်",
+        flat: "OT နှုန်းပုံသေ (1x)", flatHint: "(မလိုအပ်လျှင် အမှန်မခြစ်ပါရန်)",
         menu: "Menu", setting: "Setting", lang: "ဘာသာစကား", country: "နိုင်ငံ / ငွေကြေး",
+        themeColorLbl: "Theme Color (အရောင်ရွေးရန်)",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size (စာလုံးအရွယ်အစား)", fontStyleLbl: "Font Style (စာလုံးပုံစံ)",
         exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
         aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
         clearAll: "Clear Data / Reset",
-        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား?",
+        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား",
         payToday: "ဒီနေ့ လစာထုတ်ရက်", payIn: d => `လစာထုတ်ရန် ${d} ရက်`,
         months: ["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"],
         daysH: ["တနင်္ဂနွေ","တနင်္လာ","အင်္ဂါ","ဗုဒ္ဓဟူး","ကြာသပတေး","သောကြာ","စနေ"],
-        st: { w: "အလုပ်ရက်", wh: "ပိတ်ရက်", ph: "အများပြည်သူပိတ်", a: "ပျက်ကွက်", l: "ခွင့်" },
-        tag: { w: "အလုပ်", wh: "ပိတ်", ph: "အများပိတ်", a: "ပျက်", l: "ခွင့်" },
+        st: { w: "အလုပ်ရက်", wh: "ပိတ်ရက်", ph: "အများပြည်သူပိတ်ရက်", a: "ပျက်ကွက်", l: "ခွင့်" },
+        tag: { w: "အလုပ်", wh: "ပိတ်", ph: "PH", a: "ပျက်", l: "ခွင့်" },
         saved: "သိမ်းပြီး", deleted: "ဖျက်ပြီး", cleared: "ဒေတာ ရှင်းပြီး", copied: "Copy ကူးပြီး",
         profGuideTitle: "လစာ / အိုတီ ဆက်တင် အသုံးပြုပုံ",
         profItems: [
-          ["နာရီစား", "OT 1 နာရီစာ နှုန်းဖြစ်သည်။ မထည့်ထားလျှင် (လစာ ÷ ခွဲရက် ÷ နေ့စဉ်နာရီ) ဖြင့် တွက်သည်။"],
+          ["နာရီစား", "အလုပ်ရက် OT နှင့် ပိတ်ရက်/အများပြည်သူပိတ်ရက် ထပ်တိုးအချိန်ပို OT 1 နာရီစာ နှုန်းဖြစ်သည်။ ပိတ်ရက် ပုံမှန် 8 နာရီအတွက် (နေ့စား × 2 / × 3) ဖြင့် သီးသန့်တွက်ပါမည်။"],
           ["နေ့စဉ်နာရီ", "ပုံမှန်အလုပ်ချိန် 1 ရက် နာရီ (8) ဖြစ်သည်။ ထည့်သင့်သည်။"],
           ["ခွဲရက်", "တစ်လလစာကို ခွဲသည့် ရက် (30 သို့မဟုတ် 26) ဖြစ်သည်။ ထည့်သင့်သည်။"],
-          ["ပျက်ကွက်ဖြတ်မည်", "ပျက်ကွက်ရက်အတွက် 1 ရက်စာ ဖြတ်ယူသည်။ လစာစားအတွက် ဖွင့်သင့်သည်။"],
-          ["OT နှုန်းပုံသေ (1x)", "OT နာရီတိုင်းကို 1x တည်း တွက်လိုမှသာ ရွေးသင့်သည်။"]
+          ["ပျက်ကွက်ဖြတ်မည်", "ပျက်ကွက်ရက်အတွက် 1 ရက်စာ ဖြတ်ယူသည်။"],
+          ["OT နှုန်းပုံသေ (1x)", "OT နာရီတိုင်းကို 1x တည်း တွက်လိုမှသာ ရွေးသင့်သည်။ မလိုအပ်လျှင် အမှန်မခြစ်ပါရန်။"]
         ],
         modeAdviceMonthly: "ပင်မတွင် 「လစာစား」 ရွေးထားပါသဖြင့် — အခြေခံလစာ၊ ခွဲရက်၊ နေ့စဉ်နာရီ ဖြည့်သင့်ပြီး ပျက်ကွက်ဖြတ်မည်ကို ဖွင့်ထားသင့်ပါသည်။"
       },
       en: {
         title: "OT & Salary",
         home: "Home", cal: "Calendar", hist: "History", set: "Profile",
-        netEst: "Estimated Net Pay", dailyRate: "Daily", hrRate: "Hourly",
+        netEst: "Estimated Net Pay", dailyRate: "Daily", hrRate: "OT Hourly (1h)",
         payMonthly: "Monthly", payDaily: "Daily",
         baseSal: "Base Salary", baseDay: "Daily Rate",
         ot: "Workday OT", allowances: "Allowances", dedTotal: "Deductions",
-        whOtTitle: "Off-day OT Pay", whOt2xLbl: "Off-day OT", whOt3xLbl: "Extra OT",
+        viewBtn: "View",
+        whOtTitle: "Off-day OT Pay", whOffOnly: "Off-day OT", whPhOnly: "Public Holiday OT", whOt2xLbl: "Off-day OT", whOt3xLbl: "Extra OT",
         whNoData: "No off-day OT hours entered yet",
-        allowTitle: "Allowances", bus: "Bus", food: "Food", room: "Room", att: "Att. Bonus",
+        allowTitle: "Allowances", bus: "Bus", food: "Food", room: "Room", att: "Att. Bonus", bonus: "Bonus", shiftAllow: "Day/Night Shift", shiftDay: "Day Shift", shiftNight: "Night Shift",
         perWorkday: "Bus/Food × Workdays",
         dedTitle: "Advance / Deductions", adv: "Advance", otherDed: "Other Ded.",
         ssoTitle: "Social Security (SSO 5%)", ssoDescOn: "5% deducted (Max 750)", ssoDescOff: "Tap to enable",
-        copySlip: "Copy Slip", fillSun: "Fill Sundays", fillWork: "Fill Workdays", resetMo: "Reset Month",
+        copySlip: "Copy Slip", fillOff: "Add Off-day ▾", fillWork: "Fill Workdays", resetMo: "Reset Month",
         guideBtn: "📖 How to Use", guideTitle: "Calendar Guide",
+        otRateLabel: "OT Rate",
+        customOpt: "Custom",
+        noteBtn: "Note: Tap here",
+        noteTitle: "OT Rate Note",
+        noteP1: "If you enter Base Salary (Monthly) or Daily Rate (Daily) on Home, 1.5× OT is calculated automatically.",
+        noteP2: "If you enter OT Hourly (1h) in Profile, make sure the value is accurate.",
+        noteWarn: "Enabling or checking unnecessary settings can cause calculation errors.",
+        notePolicy: "Because some workplaces pay reduced OT or do not pay 2×/3× on holidays or public holidays, manual selection of OT hours and rate multipliers is also supported.",
+        tipsTitle: "Tips (Easy-to-Use Guide by Tab)",
+        tipHome: "Home: Pick Monthly/Daily, enter allowances & deductions, and tap View on stat cards for breakdowns.",
+        tipCal: "Calendar: Tap any date to set status and OT hours; use Add Off-day to mark recurring off-days for the month.",
+        tipHist: "History: Compare monthly breakdown in the Donut Chart and tap any month row to inspect.",
+        tipSet: "Profile: Keep work details, OT Hourly (1h), Hours/Day (8), and Divisor (30) accurate; leave Flat (1x) unchecked unless needed.",
         guides: [
           ["‹ › Month Arrows", "Switch between previous and next months."],
           ["Tap a Day", "Opens a popup to set status and OT hours."],
-          ["Off-day Default 8h", "Off-day OT defaults to 8 hours and can be edited anytime."],
-          ["Fill Sundays", "Marks Sundays as Off-day (Orange)."],
-          ["Fill Workdays", "Marks empty days as Workday (Green)."]
+          ["Off-day / Public Holiday OT", "Enter 8 if working on an off-day or public holiday, plus optional extra OT hours."],
+          ["Add Off-day", "Pick any weekday to mark all matching days in the month as off-days."],
+          ["Fill Workdays", "Marks empty days as Workday."]
         ],
         status: "Status", otHrs: "OT Hours", whHrs2x: "Off-day OT Hours", whHrs3x: "Extra OT Hours", rate: "Rate",
+        whPh8: "Enter 8 if working on off-day",
         save: "Save", del: "Delete", close: "Close",
         workInfo: "Work / Profile", salSet: "Salary / OT Settings",
         name: "Name", nameHint: "Employee name", eid: "Employee ID", eidHint: "e.g. EMP-01",
@@ -427,14 +613,16 @@
         loc: "Location", start: "Start Date", payDay: "Payday (1-31)",
         mmkRate: "100,000 MMK =", thbToMmk: "THB → MMK Converter (Enter THB)",
         hrPh: "Enter average OT pay rate per 1 hour",
-        hrs: "Hours/Day", div: "Divisor Days", absDed: "Deduct Absences", flat: "Flat OT (1x)",
+        hrs: "Hours/Day", div: "Divisor Days", absDed: "Deduct Absences",
+        flat: "Flat OT (1x)", flatHint: "(Leave unchecked if not needed)",
         menu: "Menu", setting: "Setting", lang: "Language", country: "Country / Currency",
+        themeColorLbl: "Theme Color",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size", fontStyleLbl: "Font Style",
         exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
         aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
         clearAll: "Clear Data / Reset",
-        clearConfirm: "Clear all saved data?",
+        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား",
         payToday: "Payday today", payIn: d => `Payday in ${d}d`,
         months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
         daysH: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -443,37 +631,52 @@
         saved: "Saved", deleted: "Deleted", cleared: "Data cleared", copied: "Copied",
         profGuideTitle: "Salary / OT Settings Guide",
         profItems: [
-          ["Hourly Rate", "OT pay per hour. Auto-calculated if left blank."],
+          ["Hourly Rate", "Applies strictly to workday OT and extra OT hours on off-days/public holidays."],
           ["Hours/Day", "Normal shift hours per day (usually 8)."],
           ["Divisor Days", "Days used to divide salary (e.g., 30 or 26)."],
           ["Deduct Absences", "Deducts 1 day pay for each Absent day."],
-          ["Flat OT (1x)", "Forces 1x on all OT. Usually leave OFF."]
+          ["Flat OT (1x)", "Forces 1x on all OT. Leave unchecked if not needed."]
         ],
         modeAdviceMonthly: "Monthly mode is selected on Home: fill Base Salary, Divisor Days, and Hours/Day; keep Deduct Absences ON."
       },
       th: {
         title: "OT & Salary",
         home: "หน้าแรก", cal: "ปฏิทิน", hist: "ประวัติ", set: "โปรไฟล์",
-        netEst: "เงินเดือนสุทธิโดยประมาณ", dailyRate: "รายวัน", hrRate: "รายชั่วโมง",
+        netEst: "เงินเดือนสุทธิโดยประมาณ", dailyRate: "รายวัน", hrRate: "OT รายชั่วโมง (1h)",
         payMonthly: "รายเดือน", payDaily: "รายวัน",
         baseSal: "เงินเดือน", baseDay: "ค่าแรงรายวัน",
         ot: "OT วันทำงาน", allowances: "เบี้ยเลี้ยง", dedTotal: "หักเงิน",
-        whOtTitle: "ค่า OT วันหยุด", whOt2xLbl: "OT วันหยุด", whOt3xLbl: "OT เพิ่ม",
+        viewBtn: "ดูรายการ",
+        whOtTitle: "ค่า OT วันหยุด", whOffOnly: "OT วันหยุด", whPhOnly: "OT นักขัตฯ", whOt2xLbl: "OT วันหยุด", whOt3xLbl: "OT เพิ่ม",
         whNoData: "ยังไม่ได้กรอกชั่วโมง OT วันหยุด",
-        allowTitle: "เบี้ยเลี้ยง", bus: "ค่ารถ", food: "ค่าข้าว", room: "ค่าห้อง", att: "เบี้ยขยัน",
+        allowTitle: "เบี้ยเลี้ยง", bus: "ค่ารถ", food: "ค่าข้าว", room: "ค่าห้อง", att: "เบี้ยขยัน", bonus: "โบนัส", shiftAllow: "ค่ากะ เช้า/ดึก", shiftDay: "กะเช้า", shiftNight: "กะดึก",
         perWorkday: "คิดค่ารถ/ค่าข้าว × วันทำงาน",
         dedTitle: "เบิกล่วงหน้า / รายการหัก", adv: "เบิกล่วงหน้า", otherDed: "หักอื่นๆ",
         ssoTitle: "ประกันสังคม (SSO 5%)", ssoDescOn: "หัก 5% (สูงสุด 750)", ssoDescOff: "กดเพื่อเปิดใช้งาน",
-        copySlip: "คัดลอกสลิป", fillSun: "ใส่วันอาทิตย์หยุด", fillWork: "เติมวันทำงาน", resetMo: "ล้างเดือนนี้",
+        copySlip: "คัดลอกสลิป", fillOff: "เพิ่มวันหยุด ▾", fillWork: "เติมวันทำงาน", resetMo: "ล้างเดือนนี้",
         guideBtn: "📖 วิธีใช้งาน", guideTitle: "วิธีใช้ปฏิทิน",
+        otRateLabel: "อัตรา OT",
+        customOpt: "กำหนดเอง",
+        noteBtn: "หมายเหตุ : แตะที่นี่",
+        noteTitle: "หมายเหตุอัตรา OT",
+        noteP1: "หากกรอกเงินเดือน (รายเดือน) หรือค่าแรงรายวัน ที่หน้าแรก ระบบจะคำนวณ OT 1.5× ให้อัตโนมัติ",
+        noteP2: "หากกรอก OT รายชั่วโมง (1h) ในโปรไฟล์ ควรตรวจสอบให้ถูกต้อง",
+        noteWarn: "การเปิดหรือติ๊กตัวเลือกที่ไม่จำเป็นอาจทำให้การคำนวณคลาดเคลื่อนได้",
+        notePolicy: "เนื่องจากบางแห่งจ่าย OT ลดลงหรือไม่จ่าย 2×/3× ในวันหยุด/นักขัตฤกษ์ จึงรองรับการเลือกชั่วโมงและตัวคูณ OT ด้วยตนเอง",
+        tipsTitle: "คำแนะนำ (ใช้งานง่ายแยกตามแท็บ)",
+        tipHome: "หน้าแรก: เลือกโหมด กรอกเบี้ยเลี้ยง/รายการหัก และกดดูรายการเพื่อดูรายละเอียด",
+        tipCal: "ปฏิทิน: แตะวันที่เพื่อตั้งสถานะและชั่วโมง OT และใช้เพิ่มวันหยุดเพื่อกำหนดวันหยุดทั้งเดือน",
+        tipHist: "ประวัติ: ดูสัดส่วนด้วยกราฟวงแหวน และแตะเดือนเพื่อดูรายละเอียด",
+        tipSet: "โปรไฟล์: กรอกข้อมูลงาน OT รายชั่วโมง (1h) ชม./วัน (8) และตัวหาร (30) ให้ตรง อย่าติ๊กอัตราเดียว (1x) หากไม่จำเป็น",
         guides: [
           ["‹ › เปลี่ยนเดือน", "เลื่อนดูเดือนก่อนหน้าหรือเดือนถัดไป"],
           ["กดเลือกวันที่", "เปิดหน้าต่างตั้งสถานะและชั่วโมง OT"],
-          ["ค่าเริ่มต้น OT วันหยุด 8 ชม.", "ตั้งค่าเริ่มต้นเป็น 8 ชม. และแก้ไขได้ตามต้องการ"],
-          ["ใส่วันอาทิตย์หยุด", "กำหนดวันอาทิตย์เป็นวันหยุด (สีส้ม)"],
-          ["เติมวันทำงาน", "เติมวันที่ยังว่างให้เป็นวันทำงาน (สีเขียว)"]
+          ["OT วันหยุด / นักขัตฯ", "กรอก 8 หากทำงานวันหยุด และกรอก OT เพิ่มได้ตามต้องการ"],
+          ["เพิ่มวันหยุด", "เลือกวันในสัปดาห์เพื่อกำหนดให้ทั้งเดือนเป็นวันหยุด"],
+          ["เติมวันทำงาน", "เติมวันที่ยังว่างให้เป็นวันทำงาน"]
         ],
         status: "สถานะ", otHrs: "ชั่วโมง OT", whHrs2x: "ชม. OT วันหยุด", whHrs3x: "ชม. OT เพิ่ม", rate: "อัตรา",
+        whPh8: "กรอก 8 หากมาทำงานวันหยุด",
         save: "บันทึก", del: "ลบ", close: "ปิด",
         workInfo: "ข้อมูลการทำงาน", salSet: "ตั้งค่าเงินเดือน / OT",
         name: "ชื่อ", nameHint: "ชื่อพนักงาน", eid: "รหัสพนักงาน", eidHint: "เช่น EMP-01",
@@ -482,14 +685,16 @@
         loc: "สถานที่", start: "วันเริ่มงาน", payDay: "วันจ่ายเงิน (1-31)",
         mmkRate: "100,000 MMK =", thbToMmk: "แปลง THB → MMK (กรอก THB)",
         hrPh: "ใส่ค่าล่วงเวลาเฉลี่ยต่อ 1 ชั่วโมง",
-        hrs: "ชม./วัน", div: "จำนวนวันหาร", absDed: "หักวันขาดงาน", flat: "OT อัตราเดียว (1x)",
+        hrs: "ชม./วัน", div: "จำนวนวันหาร", absDed: "หักวันขาดงาน",
+        flat: "OT อัตราเดียว (1x)", flatHint: "(ไม่ต้องติ๊กหากไม่จำเป็น)",
         menu: "เมนู", setting: "Setting", lang: "ภาษา", country: "ประเทศ / สกุลเงิน",
+        themeColorLbl: "Theme Color",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "ขนาดตัวอักษร", fontStyleLbl: "รูปแบบฟอนต์",
         exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
         aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
         clearAll: "Clear Data / Reset",
-        clearConfirm: "ต้องการล้างข้อมูลทั้งหมดหรือไม่?",
+        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား",
         payToday: "วันจ่ายเงินวันนี้", payIn: d => `อีก ${d} วันจ่ายเงิน`,
         months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
         daysH: ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"],
@@ -498,11 +703,11 @@
         saved: "บันทึกแล้ว", deleted: "ลบแล้ว", cleared: "ล้างข้อมูลแล้ว", copied: "คัดลอกแล้ว",
         profGuideTitle: "วิธีใช้ตั้งค่าเงินเดือน / OT",
         profItems: [
-          ["อัตราต่อชั่วโมง", "ค่า OT ต่อชั่วโมง"],
+          ["อัตราต่อชั่วโมง", "ใช้คิดกับ OT วันทำงาน และ OT เพิ่มในวันหยุด/นักขัตฯ เท่านั้น"],
           ["ชม./วัน", "ชั่วโมงทำงานปกติต่อวัน (ปกติ 8)"],
           ["จำนวนวันหาร", "ตัวหารคำนวณรายวัน/รายชม."],
           ["หักวันขาดงาน", "หักเงิน 1 วันเมื่อบันทึกขาดงาน"],
-          ["OT อัตราเดียว (1x)", "คิด OT ทุกชั่วโมงเป็น 1x"]
+          ["OT อัตราเดียว (1x)", "คิด OT ทุกชั่วโมงเป็น 1x (ไม่ต้องติ๊กหากไม่จำเป็น)"]
         ],
         modeAdviceMonthly: "เลือกโหมดรายเดือนที่หน้าแรก: ควรกรอกเงินเดือน ตัวหาร และ ชม./วัน และเปิดหักวันขาดงาน"
       }
@@ -510,17 +715,19 @@
 
     const DR = { w: 1.5, wh: 2, ph: 3 };
     const DEF_P = {
-      lang: "my", country: "TH", fontStyle: "noto", fontSize: 15.5,
-      payMode: "monthly", salary: 0, daily: 0, hr: 0, hrs: 8, div: 30,
+      lang: "my", country: "TH", fontStyle: "noto", fontSize: 15.5, accent: "sky",
+      payMode: "monthly", salary: 0, daily: 0, hr: 0, otRateMode: "custom", hrs: 8, div: 30,
       name: "", eid: "", company: "", role: "", dept: "", location: "", startDate: "", payDay: 30,
-      absDed: true, flat: false, perWorkdayAllow: false, localPer100kMmk: 0
+      absDed: true, flat: false, perWorkdayAllow: true, localPer100kMmk: 0
     };
-    const DEF_M = () => ({ days: {}, bus: 0, room: 0, food: 0, att: 0, adv: 0, de: 0, ssoOn: false });
+    const DEF_M = () => ({ days: {}, bus: 0, room: 0, food: 0, att: 0, bonus: 0, dayShift: 0, nightShift: 0, adv: 0, de: 0, ssoOn: false });
 
     const now = new Date();
     let ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
-    let tab = "home", sel = null, guideOpen = false, profGuideOpen = false, aboutOpen = false;
-    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, guidePageOpen = false, exModalOpen = false, popOpen = null;
+    let tab = "home", sel = null, guideOpen = false, profGuideOpen = false, offdayMenuOpen = false;
+    let detailModal = null; // 'allow' | 'ded' | 'ot' | 'whot' | 'clearConfirm' | 'hourlyNote' | null
+    let histSelectedMonth = null;
+    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, guidePageOpen = false, aboutPageOpen = false, exPageOpen = false, popOpen = null;
     let exVal = 100000, thbInput = 1000;
     let P = { ...DEF_P }, M = {}, mem = {};
 
@@ -548,6 +755,10 @@
     function applyAppearance() {
       const theme = ls("g", "otcalc_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);
+      const acc = ACCENTS[P.accent] ? P.accent : "sky";
+      document.documentElement.setAttribute("data-accent", acc);
+      const meta = $("#metaThemeColor");
+      if (meta) meta.setAttribute("content", ACCENTS[acc].meta);
       $("#themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
       document.documentElement.style.setProperty("--fs", (+P.fontSize || 15.5) + "px");
       document.documentElement.style.setProperty("--ff", (FONTS[P.fontStyle] || FONTS.noto).ff);
@@ -561,7 +772,13 @@
     function loadLocal() {
       const raw = ls("g", "otcalc_guest");
       if (raw) {
-        try { const parsed = JSON.parse(raw); P = { ...DEF_P, ...(parsed.P || {}) }; M = parsed.M || {}; return; } catch (e) {}
+        try {
+          const parsed = JSON.parse(raw);
+          P = { ...DEF_P, ...(parsed.P || {}) };
+          if (!ACCENTS[P.accent]) P.accent = "sky";
+          M = parsed.M || {};
+          return;
+        } catch (e) {}
       }
       P = { ...DEF_P }; M = {};
     }
@@ -571,14 +788,18 @@
     function rates() {
       const div = +P.div > 0 ? +P.div : 30, hrs = +P.hrs > 0 ? +P.hrs : 8;
       const dw = P.payMode === "daily" ? (+P.daily || 0) : (+P.salary || 0) / div;
-      const hw = +P.hr > 0 ? +P.hr : (dw / hrs);
-      return { dw, hw };
+      const baseHw = dw / hrs;
+      const otHw = +P.hr > 0 ? +P.hr : baseHw;
+      return { dw, hw: otHw, baseHw, otHw };
     }
 
     function calc(k) {
-      const m = mo(k), { dw, hw } = rates();
+      const m = mo(k), { dw, baseHw, otHw } = rates();
       let wd = 0, hd = 0, ab = 0, lv = 0, ot = 0, otp = 0;
       let wh2h = 0, wh3h = 0, wh2p = 0, wh3p = 0;
+      const otGroups = {};    // workday OT grouped by hour & rate
+      const whGroups = {};    // off-day / public holiday base shift grouped
+      const whExtGroups = {}; // off-day / public holiday extra OT grouped
 
       for (const [, v] of Object.entries(m.days || {})) {
         if (v.s === "w") wd++;
@@ -586,29 +807,67 @@
         else if (v.s === "a") ab++;
         else if (v.s === "l") lv++;
 
-        if (v.s === "wh") {
+        if (v.s === "wh" || v.s === "ph") {
           const h2 = +v.h || 0, h3 = +v.h3 || 0;
-          const r2 = P.flat ? 1 : (+v.r || 2);
+          const r2 = P.flat ? 1 : (+v.r || DR[v.s]);
           const r3 = P.flat ? 1 : (+v.r3 || 3);
-          if (h2 > 0) { wh2h += h2; wh2p += h2 * hw * r2; }
-          if (h3 > 0) { wh3h += h3; wh3p += h3 * hw * r3; }
+          if (h2 > 0) {
+            const pay2 = h2 * baseHw * r2;
+            wh2h += h2; wh2p += pay2;
+            const gKey = `${v.s}|${h2}|${r2}`;
+            if (!whGroups[gKey]) whGroups[gKey] = { s: v.s, h: h2, r: r2, count: 0, pay: 0 };
+            whGroups[gKey].count++; whGroups[gKey].pay += pay2;
+          }
+          if (h3 > 0) {
+            const unitRate3 = +P.hr > 0 ? +P.hr : baseHw;
+            const pay3 = h3 * unitRate3 * r3;
+            wh3h += h3; wh3p += pay3;
+            const eKey = `${v.s}|${h3}|${r3}`;
+            if (!whExtGroups[eKey]) whExtGroups[eKey] = { s: v.s, h: h3, r: r3, count: 0, pay: 0 };
+            whExtGroups[eKey].count++; whExtGroups[eKey].pay += pay3;
+          }
         } else if (v.s !== "a" && v.s !== "l") {
           const h = +v.h || 0;
-          if (h > 0) { const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5); ot += h; otp += h * hw * r; }
+          if (h > 0) {
+            const r = P.flat ? 1 : (+v.r || DR[v.s] || 1.5);
+            const hasCustomHr = +P.hr > 0;
+            const unitRate = P.flat ? baseHw : (hasCustomHr ? otHw * r : baseHw * r);
+            const pay = h * unitRate;
+            ot += h; otp += pay;
+            const kOt = `${h}|${r}`;
+            if (!otGroups[kOt]) otGroups[kOt] = { h, r, count: 0, pay: 0 };
+            otGroups[kOt].count++; otGroups[kOt].pay += pay;
+          }
         }
       }
 
+      let whOnlyPay = 0, phOnlyPay = 0, whOnlyHrs = 0, phOnlyHrs = 0;
+      for (const g of Object.values(whGroups)) {
+        if (g.s === "ph") { phOnlyPay += g.pay; phOnlyHrs += g.h; }
+        else { whOnlyPay += g.pay; whOnlyHrs += g.h; }
+      }
+      for (const g of Object.values(whExtGroups)) {
+        if (g.s === "ph") { phOnlyPay += g.pay; phOnlyHrs += g.h; }
+        else { whOnlyPay += g.pay; phOnlyHrs += g.h; }
+      }
       const whOtPay = wh2p + wh3p, whOtHrs = wh2h + wh3h;
       const basePay = P.payMode === "daily" ? (wd * dw) : (+P.salary || 0);
       const mult = P.perWorkdayAllow ? wd : 1;
-      const allowTotal = (+m.bus || 0) * mult + (+m.food || 0) * mult + (+m.room || 0) + (+m.att || 0);
+      const shiftAllowTotal = (+m.dayShift || 0) + (+m.nightShift || 0);
+      const allowTotal = (+m.bus || 0) * mult + (+m.food || 0) * mult + (+m.room || 0) + (+m.att || 0) + (+m.bonus || 0) + shiftAllowTotal;
       const ssoBase = P.payMode === "daily" ? basePay : (+P.salary || 0);
       const ssoAmt = (m.ssoOn && C().sso) ? Math.min(750, Math.round(ssoBase * 0.05)) : 0;
-      const ad = (P.payMode === "monthly" && P.absDed) ? ab * dw : 0;
+      // Fix: Absent deduction now works for both monthly (if absDed enabled) and daily mode
+      const ad = (P.absDed || P.payMode === "daily") ? ab * dw : 0;
       const dedTotal = (+m.adv || 0) + (+m.de || 0) + ssoAmt + ad;
       const net = basePay + otp + whOtPay + allowTotal - dedTotal;
       const mmk = (+P.localPer100kMmk > 0 && P.country !== "MM") ? (net / (+P.localPer100kMmk)) * 100000 : 0;
-      return { basePay, wd, hd, ab, lv, ot, otp, wh2h, wh3h, whOtHrs, whOtPay, allowTotal, ssoAmt, ad, dedTotal, net, mmk, dw, hw, m };
+      return {
+        basePay, wd, hd, ab, lv, ot, otp, wh2h, wh3h, wh2p, wh3p, whOtHrs, whOtPay,
+        otGroups, whGroups, whExtGroups,
+        whOnlyPay, phOnlyPay, whOnlyHrs, phOnlyHrs, shiftAllowTotal,
+        allowTotal, mult, ssoAmt, ad, dedTotal, net, mmk, dw, hw: otHw, baseHw, otHw, m
+      };
     }
 
     function payCountdown() {
@@ -626,10 +885,21 @@
       const t = L();
       $("#nav").innerHTML = [
         ["home", "🏠", t.home], ["cal", "📅", t.cal], ["hist", "📊", t.hist], ["set", "💼", t.set]
-      ].map(([k, ic, lbl]) => `<button class="${tab === k ? "on" : ""}" onclick="tab='${k}';sel=null;guideOpen=false;profGuideOpen=false;render()">${ic}<div>${lbl}</div></button>`).join("");
+      ].map(([k, ic, lbl]) => `<button class="${tab === k ? "on" : ""}" onclick="tab='${k}';sel=null;guideOpen=false;profGuideOpen=false;offdayMenuOpen=false;detailModal=null;render()">${ic}<div>${lbl}</div></button>`).join("");
 
       $("#app").innerHTML = ({ home, cal, hist, set }[tab] || home)();
       renderModal(); renderDrawer();
+    }
+
+    function goCal() {
+      tab = "cal"; sel = null; guideOpen = false; profGuideOpen = false; offdayMenuOpen = false; detailModal = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function monbar() {
@@ -650,12 +920,12 @@
           <div class="hero-top">
             <span class="hero-title-wrap">
               <span>${t.netEst}</span>
-              <span class="flag-chip">${C().flag} ${C().code}</span>
+              <span class="flag-chip" title="${C().name}"><span class="flag-emoji">${C().flag}</span></span>
             </span>
             <span class="pay-tag">${payCountdown()}</span>
           </div>
           <b>${fmt(c.net)}</b>
-          <div class="hero-sub">${t.dailyRate} ${fmt(c.dw)} · ${t.hrRate} ${fmt(c.hw)}</div>
+          <div class="hero-sub">${t.dailyRate} ${fmt(c.dw)} · ${t.hrRate} ${fmt(c.otHw)}</div>
           ${c.mmk > 0 ? `<div class="hero-mmk">≈ ${fmtK(c.mmk)}</div>` : ""}
         </div>
 
@@ -674,28 +944,61 @@
 
         <div class="stats">
           <div class="stat"><small>${isDaily ? `${t.baseDay} (${c.wd}d)` : t.baseSal}</small><b>${fmt(c.basePay)}</b></div>
-          <div class="stat"><small>${t.ot} (${fmtNum(c.ot)}h)</small><b class="pos">+${fmt(c.otp)}</b></div>
-          <div class="stat"><small>${t.allowances}</small><b class="pos">+${fmt(c.allowTotal)}</b></div>
-          <div class="stat"><small>${t.dedTotal}</small><b class="neg">-${fmt(c.dedTotal)}</b></div>
+          <div class="stat clickable" onclick="goCal()">
+            <div class="stat-top">
+              <small>${t.ot} (${fmtNum(c.ot)}h)</small>
+              <button class="mini-view-btn" onclick="event.stopPropagation();detailModal='ot';renderModal()">${t.viewBtn}</button>
+            </div>
+            <b class="pos">+${fmt(c.otp)}</b>
+          </div>
+          <div class="stat clickable" onclick="scrollToSection('allowCard')">
+            <div class="stat-top">
+              <small>${t.allowances}</small>
+              <button class="mini-view-btn" onclick="event.stopPropagation();detailModal='allow';renderModal()">${t.viewBtn}</button>
+            </div>
+            <b class="pos">+${fmt(c.allowTotal)}</b>
+          </div>
+          <div class="stat clickable" onclick="scrollToSection('dedCard')">
+            <div class="stat-top">
+              <small>${t.dedTotal}</small>
+              <button class="mini-view-btn" onclick="event.stopPropagation();detailModal='ded';renderModal()">${t.viewBtn}</button>
+            </div>
+            <b class="neg">-${fmt(c.dedTotal)}</b>
+          </div>
         </div>
 
         <div class="wh-ot-box">
-          <div class="wh-ot-top"><small>${t.whOtTitle}</small><b>+${fmt(c.whOtPay)}</b></div>
+          <div class="wh-ot-top">
+            <div class="wh-ot-top-left">
+              <small>${t.whOtTitle}</small>
+              <button class="mini-view-btn" onclick="detailModal='whot';renderModal()">${t.viewBtn}</button>
+            </div>
+            <b>+${fmt(c.whOtPay)}</b>
+          </div>
           <div class="wh-ot-sub">${c.whOtHrs > 0 ? `${t.whOt2xLbl}: ${fmtNum(c.wh2h)}h · ${t.whOt3xLbl}: ${fmtNum(c.wh3h)}h` : t.whNoData}</div>
         </div>
 
-        <div class="card">
+        <div class="card" id="allowCard">
           <h2>${t.allowTitle}</h2>
-          <div class="g4">
+          <div class="g3">
             <div><label>${t.bus}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.bus)}" onchange="setExtra('bus',this.value)"></div>
             <div><label>${t.food}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.food)}" onchange="setExtra('food',this.value)"></div>
             <div><label>${t.room}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.room)}" onchange="setExtra('room',this.value)"></div>
             <div><label>${t.att}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.att)}" onchange="setExtra('att',this.value)"></div>
+            <div><label>${t.bonus}</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.bonus)}" onchange="setExtra('bonus',this.value)"></div>
+          </div>
+          <div style="margin-top:8px">
+            <label>${t.shiftAllow}</label>
+            <div class="divided-input-box">
+              <input type="number" step="any" inputmode="decimal" placeholder="${t.shiftDay}" value="${valOrEmpty(m.dayShift)}" onchange="setExtra('dayShift',this.value)">
+              <span class="input-divider"></span>
+              <input type="number" step="any" inputmode="decimal" placeholder="${t.shiftNight}" value="${valOrEmpty(m.nightShift)}" onchange="setExtra('nightShift',this.value)">
+            </div>
           </div>
           <label class="check-lbl"><input type="checkbox" ${P.perWorkdayAllow ? "checked" : ""} onchange="updateProfile('perWorkdayAllow',this.checked,'bool')"> ${t.perWorkday}</label>
         </div>
 
-        <div class="card">
+        <div class="card" id="dedCard">
           <h2>${t.dedTitle}</h2>
           <div class="g2">
             <div><label>${t.adv} (${C().code})</label><input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(m.adv)}" onchange="setExtra('adv',this.value)"></div>
@@ -710,6 +1013,7 @@
             <button onclick="copySlip()">${t.copySlip}</button>
             <button class="ghost" onclick="exportCsv()">CSV</button>
             <button class="ghost" onclick="exportJson()">Backup</button>
+            <button class="ghost" onclick="exportPdf()">PDF</button>
             <button class="sec" onclick="$('#jsonFile').click()">Restore</button>
           </div>
         </div>`;
@@ -718,20 +1022,36 @@
     function setExtra(f, v) { if (!M[ym]) M[ym] = DEF_M(); M[ym][f] = +v || 0; persist(); render(); toast(L().saved); }
     function toggleSso() { if (!M[ym]) M[ym] = DEF_M(); M[ym].ssoOn = !M[ym].ssoOn; persist(); render(); }
 
+    function profileLines() {
+      const t = L();
+      return [
+        P.name ? `${t.name}: ${P.name}` : "",
+        P.eid ? `${t.eid}: ${P.eid}` : "",
+        P.company ? `${t.company}: ${P.company}` : "",
+        P.role ? `${t.role}: ${P.role}` : "",
+        P.dept ? `${t.dept}: ${P.dept}` : "",
+        P.location ? `${t.loc}: ${P.location}` : "",
+        P.startDate ? `${t.start}: ${P.startDate}` : "",
+        P.payDay ? `${t.payDay}: ${P.payDay}` : ""
+      ].filter(Boolean);
+    }
+
     function copySlip() {
       const t = L(), c = calc(ym), [y, m] = ym.split("-");
+      const prof = profileLines();
       const txt = [
-        `[${t.months[(+m || 1) - 1]} ${y}]`,
-        P.company ? `${t.company}: ${P.company}` : "",
-        P.name ? `${t.name}: ${P.name}` : "",
+        `[${t.months[(+m || 1) - 1]} ${y}] OT & Salary`,
+        ...(prof.length ? ["--- " + t.workInfo + " ---", ...prof, "---"] : []),
         `${P.payMode === "daily" ? t.baseDay : t.baseSal}: ${fmt(c.basePay)}`,
         `${t.ot} (${fmtNum(c.ot)}h): +${fmt(c.otp)}`,
-        `${t.whOtTitle} (${fmtNum(c.whOtHrs)}h): +${fmt(c.whOtPay)}`,
+        `${t.whOffOnly} (${fmtNum(c.whOnlyHrs)}h): +${fmt(c.whOnlyPay)}`,
+        `${t.whPhOnly} (${fmtNum(c.phOnlyHrs)}h): +${fmt(c.phOnlyPay)}`,
         `${t.allowances}: +${fmt(c.allowTotal)}`,
         `${t.dedTotal}: -${fmt(c.dedTotal)}`,
         `${t.netEst}: ${fmt(c.net)}${c.mmk > 0 ? " (≈ " + fmtK(c.mmk) + ")" : ""}`
       ].filter(Boolean).join("\n");
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast(t.copied));
+      else toast(t.copied);
     }
 
     function cal() {
@@ -743,8 +1063,16 @@
         if (v && v.s) cls.push("s-" + v.s);
         if (sel === d) cls.push("sel");
         let sub = "";
-        if (v) { const tg = t.tag[v.s] || "", totH = (+v.h || 0) + (v.s === "wh" ? (+v.h3 || 0) : 0); sub = totH > 0 ? `${tg} ${fmtNum(totH)}h` : tg; }
-        h += `<div class="${cls.join(" ")}" onclick="sel=${d};guideOpen=false;renderModal()"><span>${d}</span><i>${esc(sub)}</i></div>`;
+        if (v) {
+          const tg = t.tag[v.s] || "";
+          const totH = (+v.h || 0) + ((v.s === "wh" || v.s === "ph") ? (+v.h3 || 0) : 0);
+          if (v.s === "w" && totH > 0) {
+            sub = `${fmtNum(totH)}h`;
+          } else {
+            sub = totH > 0 ? `${tg} ${fmtNum(totH)}h` : tg;
+          }
+        }
+        h += `<div class="${cls.join(" ")}" onclick="sel=${d};guideOpen=false;offdayMenuOpen=false;renderModal()"><span>${d}</span><i>${esc(sub)}</i></div>`;
       }
       return monbar() + `<div class="card">
         <div class="cal">${h}</div>
@@ -753,28 +1081,143 @@
           <span><i class="dot dot-ph"></i>${t.st.ph}</span><span><i class="dot dot-a"></i>${t.st.a}</span><span><i class="dot dot-l"></i>${t.st.l}</span>
         </div>
         <div class="btn-row">
-          <button class="ghost" onclick="fillSundays()">${t.fillSun}</button>
+          <button class="ghost" onclick="offdayMenuOpen=true;sel=null;guideOpen=false;renderModal()">${t.fillOff}</button>
           <button class="ghost" onclick="quickFillWorkdays()">${t.fillWork}</button>
           <button class="sec" onclick="resetMonth()">${t.resetMo}</button>
         </div>
-        <button class="guide-bar" onclick="guideOpen=true;sel=null;renderModal()">${t.guideBtn}</button>
+        <button class="guide-bar" onclick="guideOpen=true;sel=null;offdayMenuOpen=false;renderModal()">${t.guideBtn}</button>
       </div>`;
     }
 
     function renderModal() {
       const root = $("#modalRoot"), t = L();
-      if (aboutOpen) {
-        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){aboutOpen=false;renderModal()}">
+
+      /* Custom confirm modal for Clear Data (no localhost says prefix) */
+      if (detailModal === "clearConfirm") {
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){detailModal=null;renderModal()}">
           <div class="modal">
-            <div class="modal-head"><h2>${t.aboutApp}</h2><button class="icon-btn" onclick="aboutOpen=false;renderModal()">✕</button></div>
-            <div class="guide-item"><b>OT &amp; Salary</b><div style="color:var(--mut)">လစာ၊ အလုပ်ရက် OT၊ ပိတ်ရက် OT (2x/3x)၊ ခွင့်/ပျက်ကွက် နဲ့ ပြင်ပငွေလဲနှုန်း တွက်ချက်သည့် WebView App ဖြစ်သည်။</div></div>
-            <div class="guide-item"><b>ဒေတာသိမ်းဆည်းမှု</b><div style="color:var(--mut)">ဖုန်းထဲက localStorage တွင် သိမ်းဆည်းထားပြီး CSV / JSON Backup ဖြင့် ပြန်ထုတ်/ပြန်ထည့်နိုင်သည်။</div></div>
-            <div class="btn-row"><button style="width:100%" onclick="aboutOpen=false;renderModal()">${t.close}</button></div>
+            <div class="modal-head"><h2>🗑 ${t.clearAll}</h2><button class="icon-btn" onclick="detailModal=null;renderModal()">✕</button></div>
+            <div class="guide-item" style="font-size:0.95rem;padding:12px 0">${t.clearConfirm}</div>
+            <div class="btn-row">
+              <button class="del" style="flex:1" onclick="executeClearAll()">${esc(t.del)}</button>
+              <button class="sec" style="flex:1" onclick="detailModal=null;renderModal()">${esc(t.close)}</button>
+            </div>
           </div>
         </div>`;
         return;
       }
-      if (exModalOpen) {
+
+
+      if (detailModal === "hourlyNote") {
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){detailModal=null;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>✨ ${esc(t.noteTitle)}</h2><button class="icon-btn" onclick="detailModal=null;renderModal()">✕</button></div>
+            <div class="note-stack">
+              <div class="note-card auto">
+                <div class="note-card-tag">⚡ AUTO 1.5×</div>
+                <div>${esc(t.noteP1)}</div>
+              </div>
+              <div class="note-card">
+                <div class="note-card-tag">🎯 ACCURACY</div>
+                <div>${esc(t.noteP2)}</div>
+              </div>
+              <div class="note-card warn">
+                <div class="note-card-tag">⚠️ WARNING</div>
+                <div>${esc(t.noteWarn)}</div>
+              </div>
+              <div class="note-card policy">
+                <div class="note-card-tag">🛠️ MANUAL &amp; POLICY</div>
+                <div>${esc(t.notePolicy)}</div>
+              </div>
+            </div>
+            <div class="btn-row"><button style="width:100%" onclick="detailModal=null;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (detailModal === "ot") {
+        const c = calc(ym);
+        const rows = Object.values(c.otGroups).sort((a, b) => a.h - b.h || a.r - b.r);
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){detailModal=null;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${t.ot}</h2><button class="icon-btn" onclick="detailModal=null;renderModal()">✕</button></div>
+            ${rows.length
+              ? rows.map(g => `<div class="row"><span>${fmtNum(g.h)} နာရီ OT (${g.r}x) · ${g.count} ရက်</span><b class="pos">+${fmt(g.pay)}</b></div>`).join("") +
+                `<div class="row" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:8px"><b>${esc(t.ot)} (${fmtNum(c.ot)}h)</b><b class="pos">+${fmt(c.otp)}</b></div>`
+              : `<div class="guide-item" style="color:var(--mut);text-align:center">${esc(t.whNoData)}</div>`
+            }
+            <div class="btn-row"><button style="width:100%" onclick="detailModal=null;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (detailModal === "whot") {
+        const c = calc(ym);
+        const baseRows = Object.values(c.whGroups).sort((a, b) => a.s.localeCompare(b.s) || a.h - b.h);
+        const extRows = Object.values(c.whExtGroups).sort((a, b) => a.s.localeCompare(b.s) || a.h - b.h);
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){detailModal=null;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${t.whOtTitle}</h2><button class="icon-btn" onclick="detailModal=null;renderModal()">✕</button></div>
+            ${(baseRows.length || extRows.length) ? `
+              ${baseRows.length ? `<div class="detail-sec-title">${t.whOt2xLbl} (${t.baseDay})</div>` +
+                baseRows.map(g => `<div class="row"><span>${t.st[g.s]} · ${fmtNum(g.h)}h (${g.r}x) · ${g.count} ရက်</span><b class="pos">+${fmt(g.pay)}</b></div>`).join("") : ""}
+              ${extRows.length ? `<div class="detail-sec-title">${t.whOt3xLbl} (${t.hrRate})</div>` +
+                extRows.map(g => `<div class="row"><span>${t.st[g.s]} · ${fmtNum(g.h)}h (${g.r}x) · ${g.count} ရက်</span><b class="pos">+${fmt(g.pay)}</b></div>`).join("") : ""}
+              <div class="row" style="border-top:1px solid var(--bd);margin-top:8px;padding-top:8px"><b>စုစုပေါင်း (${fmtNum(c.whOtHrs)}h)</b><b class="pos">+${fmt(c.whOtPay)}</b></div>
+            ` : `<div class="guide-item" style="color:var(--mut);text-align:center">${t.whNoData}</div>`}
+            <div class="btn-row"><button style="width:100%" onclick="detailModal=null;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (detailModal === "allow" || detailModal === "ded") {
+        const c = calc(ym), m = c.m, items = [];
+        if (detailModal === "allow") {
+          const mult = c.mult;
+          if (+m.bus > 0) items.push([`${t.bus}${P.perWorkdayAllow ? ` (${c.wd} ရက် × ${fmtNum(m.bus)})` : ""}`, fmt((+m.bus) * mult)]);
+          if (+m.food > 0) items.push([`${t.food}${P.perWorkdayAllow ? ` (${c.wd} ရက် × ${fmtNum(m.food)})` : ""}`, fmt((+m.food) * mult)]);
+          if (+m.room > 0) items.push([t.room, fmt(+m.room)]);
+          if (+m.att > 0) items.push([t.att, fmt(+m.att)]);
+          if (+m.bonus > 0) items.push([t.bonus, fmt(+m.bonus)]);
+          if (+m.dayShift > 0) items.push([`${t.shiftAllow} (${t.shiftDay})`, fmt(+m.dayShift)]);
+          if (+m.nightShift > 0) items.push([`${t.shiftAllow} (${t.shiftNight})`, fmt(+m.nightShift)]);
+        } else {
+          if (+m.adv > 0) items.push([t.adv, "-" + fmt(+m.adv)]);
+          if (+m.de > 0) items.push([t.otherDed, "-" + fmt(+m.de)]);
+          if (c.ssoAmt > 0) items.push([t.ssoTitle, "-" + fmt(c.ssoAmt)]);
+          if (c.ad > 0) items.push([`${t.absDed} (${c.ab} ရက်)`, "-" + fmt(c.ad)]);
+        }
+        const totalTxt = detailModal === "allow" ? `+${fmt(c.allowTotal)}` : `-${fmt(c.dedTotal)}`;
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){detailModal=null;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${detailModal === "allow" ? t.allowTitle : t.dedTotal}</h2><button class="icon-btn" onclick="detailModal=null;renderModal()">✕</button></div>
+            ${items.length
+              ? items.map(([k, v]) => `<div class="row"><span>${k}</span><b class="${detailModal === "allow" ? "pos" : "neg"}">${v}</b></div>`).join("") +
+                `<div class="row" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:8px"><b>စုစုပေါင်း</b><b class="${detailModal === "allow" ? "pos" : "neg"}">${totalTxt}</b></div>`
+              : `<div class="guide-item" style="color:var(--mut);text-align:center">အချက်အလက် မထည့်ရသေးပါ</div>`
+            }
+            <div class="btn-row"><button style="width:100%" onclick="detailModal=null;renderModal()">${t.close}</button></div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (offdayMenuOpen && tab === "cal") {
+        root.innerHTML = `<div class="overlay" onclick="if(event.target===this){offdayMenuOpen=false;renderModal()}">
+          <div class="modal">
+            <div class="modal-head"><h2>${t.fillOff.replace(" ▾", "")}</h2><button class="icon-btn" onclick="offdayMenuOpen=false;renderModal()">✕</button></div>
+            <div class="style-list">
+              ${t.daysH.map((dayName, idx) => `<button class="style-opt" onclick="fillOffDay(${idx})"><b>${dayName}</b><span>+</span></button>`).join("")}
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (false && exModalOpen) {
         const rate = +P.localPer100kMmk || 0;
         const converted = rate > 0 ? ((+exVal || 0) / 100000) * rate : 0;
         const mmkFromThb = rate > 0 ? ((+thbInput || 0) / rate) * 100000 : 0;
@@ -818,9 +1261,10 @@
       const [, mn] = ym.split("-").map(Number);
       const savedDay = mo(ym).days[sel];
       const v = savedDay || { s: "w", h: 0, h3: 0, r: DR.w, r3: 3 };
-      const isNoOt = v.s === "a" || v.s === "l", isWh = v.s === "wh";
-      const defaultWhHours = (isWh && !savedDay) ? 8 : (+v.h || 0);
-      const rateOpts = [2, 1.5, 1, 3];
+      const isNoOt = v.s === "a" || v.s === "l";
+      const isOffOrPh = v.s === "wh" || v.s === "ph";
+      const defR = v.s === "ph" ? 3 : (v.s === "wh" ? 2 : 1.5);
+      const rateOpts = v.s === "ph" ? [3, 2, 1.5, 1] : (v.s === "wh" ? [2, 1.5, 1, 3] : [1.5, 2, 3, 1]);
       root.innerHTML = `<div class="overlay" onclick="if(event.target===this){sel=null;renderModal()}">
         <div class="modal">
           <div class="modal-head"><h2>${sel} ${t.months[mn - 1]}</h2><button class="icon-btn" onclick="sel=null;renderModal()">✕</button></div>
@@ -830,10 +1274,13 @@
           </select>
           <div class="${isNoOt ? "hid" : ""}" id="eo">
             <div class="g2">
-              <div><label id="lblH2">${isWh ? t.whHrs2x : t.otHrs}</label><input id="eh" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(defaultWhHours)}"></div>
-              <div id="rateWrap"><label>${t.rate}</label><select id="er">${(isWh ? rateOpts : [1.5, 2, 3, 1]).map(r => `<option value="${r}" ${(+v.r || (isWh ? 2 : 1.5)) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
+              <div>
+                <label id="lblH2">${isOffOrPh ? t.whHrs2x : t.otHrs}</label>
+                <input id="eh" type="number" step="0.5" min="0" inputmode="decimal" placeholder="${isOffOrPh ? t.whPh8 : "0"}" value="${valOrEmpty(v.h)}">
+              </div>
+              <div id="rateWrap"><label>${t.rate}</label><select id="er">${rateOpts.map(r => `<option value="${r}" ${(+v.r || defR) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
             </div>
-            <div id="wh3Wrap" class="${isWh ? "" : "hid"}">
+            <div id="wh3Wrap" class="${isOffOrPh ? "" : "hid"}">
               <div class="g2">
                 <div><label>${t.whHrs3x}</label><input id="eh3" type="number" step="0.5" min="0" inputmode="decimal" placeholder="0" value="${valOrEmpty(v.h3)}"></div>
                 <div><label>${t.whOt3xLbl} ${t.rate}</label><select id="er3">${[3, 2, 1.5, 1].map(r => `<option value="${r}" ${(+v.r3 || 3) === r ? "selected" : ""}>${r}x</option>`).join("")}</select></div>
@@ -850,22 +1297,24 @@
     }
 
     function onStatusChange() {
-      const s = $("#es").value, t = L(), isNoOt = s === "a" || s === "l", isWh = s === "wh";
+      const s = $("#es").value, t = L();
+      const isNoOt = s === "a" || s === "l";
+      const isOffOrPh = s === "wh" || s === "ph";
       $("#eo").classList.toggle("hid", isNoOt);
-      $("#wh3Wrap").classList.toggle("hid", !isWh);
-      $("#lblH2").textContent = isWh ? t.whHrs2x : t.otHrs;
-      if (isWh && $("#eh") && !$("#eh").value) $("#eh").value = "8";
-      const opts = isWh ? [2, 1.5, 1, 3] : [1.5, 2, 3, 1];
+      $("#wh3Wrap").classList.toggle("hid", !isOffOrPh);
+      $("#lblH2").textContent = isOffOrPh ? t.whHrs2x : t.otHrs;
+      if ($("#eh")) $("#eh").placeholder = isOffOrPh ? t.whPh8 : "0";
+      const opts = s === "ph" ? [3, 2, 1.5, 1] : (s === "wh" ? [2, 1.5, 1, 3] : [1.5, 2, 3, 1]);
       const defR = DR[s] || 1.5;
       if ($("#er")) $("#er").innerHTML = opts.map(r => `<option value="${r}" ${defR === r ? "selected" : ""}>${r}x</option>`).join("");
     }
 
     function saveDay() {
       if (!M[ym]) M[ym] = DEF_M();
-      const s = $("#es").value, noOt = s === "a" || s === "l";
+      const s = $("#es").value, noOt = s === "a" || s === "l", isOffOrPh = s === "wh" || s === "ph";
       M[ym].days[sel] = {
         s, h: noOt ? 0 : (+$("#eh")?.value || 0),
-        h3: (!noOt && s === "wh") ? (+$("#eh3")?.value || 0) : 0,
+        h3: (!noOt && isOffOrPh) ? (+$("#eh3")?.value || 0) : 0,
         r: +$("#er")?.value || DR[s] || 1.5,
         r3: +$("#er3")?.value || 3
       };
@@ -874,10 +1323,15 @@
 
     function clearDay() { if (M[ym]?.days) delete M[ym].days[sel]; sel = null; persist(); render(); toast(L().deleted); }
 
-    function fillSundays() {
+    function fillOffDay(dayOfWeek) {
       if (!M[ym]) M[ym] = DEF_M();
       const [y, mn] = ym.split("-").map(Number), total = new Date(y, mn, 0).getDate();
-      for (let d = 1; d <= total; d++) if (new Date(y, mn - 1, d).getDay() === 0 && !M[ym].days[d]) M[ym].days[d] = { s: "wh", h: 8, h3: 0, r: 2, r3: 3 };
+      for (let d = 1; d <= total; d++) {
+        if (new Date(y, mn - 1, d).getDay() === dayOfWeek) {
+          M[ym].days[d] = { s: "wh", h: 0, h3: 0, r: 2, r3: 3 };
+        }
+      }
+      offdayMenuOpen = false;
       persist(); render(); toast(L().saved);
     }
 
@@ -890,13 +1344,68 @@
 
     function resetMonth() { delete M[ym]; sel = null; persist(); render(); toast(L().cleared); }
 
+    /* Donut Data Analysis Chart in History */
+    function donutSvg(segments, centerLabel, centerValue) {
+      const total = segments.reduce((s, x) => s + Math.max(0, x.val), 0);
+      const r = 54, cx = 74, cy = 74, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const arcs = total > 0
+        ? segments.filter(x => x.val > 0).map(x => {
+            const len = (x.val / total) * circ;
+            const dash = `${len} ${circ - len}`;
+            const cur = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${x.color}" stroke-width="20" stroke-dasharray="${dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+            offset += len;
+            return cur;
+          }).join("")
+        : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--bd)" stroke-width="20" />`;
+      return `<svg class="donut-svg" viewBox="0 0 148 148">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--card-2)" stroke-width="20" />
+        ${arcs}
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--mut)" font-size="10" font-weight="600">${esc(centerLabel)}</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--tx)" font-size="13" font-weight="700">${esc(centerValue)}</text>
+      </svg>`;
+    }
+
     function hist() {
       const t = L(), keys = Object.keys(M).sort().reverse();
       if (!keys.length) return `<div class="card"><h2>${t.hist}</h2><div class="row"><span>-</span></div></div>`;
-      return `<div class="card"><h2>${t.hist}</h2>` + keys.map(k => {
-        const c = calc(k), [y, m] = k.split("-");
-        return `<div class="row hist-item" onclick="ym='${k}';tab='home';render()"><span><b>${t.months[(+m || 1) - 1]} ${y}</b> · OT ${fmtNum(c.ot + c.whOtHrs)}h</span><b>${fmt(c.net)}</b></div>`;
-      }).join("") + `</div>`;
+      const activeKey = (histSelectedMonth && keys.includes(histSelectedMonth)) ? histSelectedMonth : keys[0];
+      const cActive = calc(activeKey);
+      const [ay, am] = activeKey.split("-");
+      const activeLabel = `${t.months[(+am || 1) - 1]} ${ay}`;
+      const segs = [
+        { lbl: P.payMode === "daily" ? t.baseDay : t.baseSal, val: Math.max(0, cActive.basePay), color: "#0ea5e9" },
+        { lbl: t.ot, val: Math.max(0, cActive.otp), color: "#6366f1" },
+        { lbl: t.whOffOnly, val: Math.max(0, cActive.whOnlyPay), color: "#f97316" },
+        { lbl: t.whPhOnly, val: Math.max(0, cActive.phOnlyPay), color: "#a855f7" },
+        { lbl: t.allowances, val: Math.max(0, cActive.allowTotal), color: "#10b981" },
+        { lbl: t.dedTotal, val: Math.max(0, cActive.dedTotal), color: "#f43f5e" }
+      ];
+      const total = segs.reduce((s, x) => s + x.val, 0) || 1;
+      return `
+        <div class="card" style="padding:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 style="margin:0">📊 ${activeLabel}</h2>
+            <span style="font-size:.76rem;font-weight:700;color:var(--pri);background:var(--pri-soft);padding:3px 10px;border-radius:999px">${fmt(cActive.net)}</span>
+          </div>
+          <div class="donut-wrap" style="gap:18px">
+            ${donutSvg(segs, "Net Pay", fmtNum(cActive.net))}
+            <div class="donut-legend" style="gap:9px">
+              ${segs.map(s => {
+                const pct = Math.round((s.val / total) * 100);
+                return `<div>
+                  <div class="dl-item"><span class="dl-left"><i class="dl-dot" style="background:${s.color};border-radius:50%"></i>${s.lbl}</span><b>${fmt(s.val)}</b></div>
+                  <div style="height:4px;background:var(--card-2);border-radius:99px;margin-top:3px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${s.color};border-radius:99px"></div></div>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="card"><h2>${t.hist}</h2>` + keys.map(k => {
+          const c = calc(k), [y, m] = k.split("-");
+          const isSel = k === activeKey;
+          return `<div class="row hist-item" style="${isSel ? "background:var(--pri-soft);margin:0 -6px;padding:8px 6px;border-radius:10px;" : ""}" onclick="histSelectedMonth='${k}';render()"><span><b>${t.months[(+m || 1) - 1]} ${y}</b> · OT ${fmtNum(c.ot + c.whOtHrs)}h</span><b style="${isSel ? "color:var(--pri)" : ""}">${fmt(c.net)}</b></div>`;
+        }).join("") + `</div>`;
     }
 
     function set() {
@@ -916,34 +1425,121 @@
 
       <div class="card">
         <h2>${t.salSet}</h2>
-        <label>${t.hrRate} (${C().code})</label>
-        <input type="number" step="any" inputmode="decimal" placeholder="${esc(t.hrPh)}" value="${valOrEmpty(P.hr)}" onchange="updateProfile('hr',this.value,'number')">
+        <div class="label-row">
+          <label>${t.hrRate} (${C().code})</label>
+          <button type="button" class="note-link-btn" onclick="detailModal='hourlyNote';renderModal()">${esc(t.noteBtn)}</button>
+        </div>
+        <div class="ot-rate-row">
+          <input type="number" step="any" inputmode="decimal"
+            placeholder="${esc(t.hrPh)}"
+            value="${(() => {
+              const { baseHw } = rates();
+              const mode = P.otRateMode || 'custom';
+              if (mode === 'custom') return valOrEmpty(P.hr);
+              const mult = +mode || 1;
+              return baseHw > 0 ? (Math.round(baseHw * mult * 100) / 100) : '';
+            })()}"
+            ${(P.otRateMode && P.otRateMode !== 'custom') ? 'readonly style="opacity:.85"' : ''}
+            onchange="updateProfile('hr',this.value,'number')">
+          <select aria-label="${esc(t.otRateLabel)}" onchange="onOtRateModeChange(this.value)">
+            <option value="1" ${(P.otRateMode === '1') ? 'selected' : ''}>1x</option>
+            <option value="1.5" ${(P.otRateMode === '1.5') ? 'selected' : ''}>1.5x</option>
+            <option value="2" ${(P.otRateMode === '2') ? 'selected' : ''}>2x</option>
+            <option value="3" ${(P.otRateMode === '3') ? 'selected' : ''}>3x</option>
+            <option value="custom" ${(!P.otRateMode || P.otRateMode === 'custom') ? 'selected' : ''}>${esc(t.customOpt)}</option>
+          </select>
+        </div>
         <div class="g2">
           <div>${inp("hrs", t.hrs, "number", "8")}</div>
           <div>${inp("div", t.div, "number", "30")}</div>
         </div>
         <label class="check-lbl"><input type="checkbox" ${P.absDed ? "checked" : ""} onchange="updateProfile('absDed',this.checked,'bool')"> ${t.absDed}</label>
-        <label class="check-lbl"><input type="checkbox" ${P.flat ? "checked" : ""} onchange="updateProfile('flat',this.checked,'bool')"> ${t.flat}</label>
+        <label class="check-lbl">
+          <input type="checkbox" ${P.flat ? "checked" : ""} onchange="updateProfile('flat',this.checked,'bool')">
+          <span>${t.flat}</span>
+          <span class="hint-dim">${t.flatHint}</span>
+        </label>
         <button class="guide-bar" onclick="profGuideOpen=true;renderModal()">${t.guideBtn}</button>
       </div>`;
     }
 
+    function onOtRateModeChange(mode) {
+      P.otRateMode = mode;
+      if (mode !== "custom") {
+        const div = +P.div > 0 ? +P.div : 30, hrs = +P.hrs > 0 ? +P.hrs : 8;
+        const dw = P.payMode === "daily" ? (+P.daily || 0) : (+P.salary || 0) / div;
+        const baseHw = dw / hrs;
+        P.hr = baseHw > 0 ? Math.round(baseHw * (+mode) * 100) / 100 : 0;
+      }
+      persist(); render(); toast(L().saved);
+    }
+
     function updateProfile(k, v, ty) {
       P[k] = ty === "bool" ? !!v : (ty === "number" ? (+v || 0) : String(v).trim());
+      if ((k === "salary" || k === "daily" || k === "hrs" || k === "div" || k === "payMode") && P.otRateMode && P.otRateMode !== "custom") {
+        const div = +P.div > 0 ? +P.div : 30, hrs = +P.hrs > 0 ? +P.hrs : 8;
+        const dw = P.payMode === "daily" ? (+P.daily || 0) : (+P.salary || 0) / div;
+        const baseHw = dw / hrs;
+        P.hr = baseHw > 0 ? Math.round(baseHw * (+P.otRateMode) * 100) / 100 : 0;
+      }
       popOpen = null;
       persist(); render(); toast(L().saved);
     }
 
     function openDrawer(state) {
       drawerOpen = state;
-      if (!state) { settingPageOpen = false; fontPageOpen = false; guidePageOpen = false; popOpen = null; }
+      if (!state) { settingPageOpen = false; fontPageOpen = false; guidePageOpen = false; aboutPageOpen = false; exPageOpen = false; popOpen = null; }
       renderDrawer();
     }
 
     function renderDrawer() {
       const root = $("#drawerRoot");
-      if (!drawerOpen && !settingPageOpen && !fontPageOpen && !guidePageOpen) { root.innerHTML = ""; return; }
+      if (!drawerOpen && !settingPageOpen && !fontPageOpen && !guidePageOpen && !aboutPageOpen && !exPageOpen) { root.innerHTML = ""; return; }
       const t = L();
+
+
+      if (exPageOpen) {
+        const rate = +P.localPer100kMmk || 0;
+        const converted = rate > 0 ? ((+exVal || 0) / 100000) * rate : 0;
+        const mmkFromThb = rate > 0 ? ((+thbInput || 0) / rate) * 100000 : 0;
+        root.innerHTML = `<div class="subpage">
+          <div class="subpage-head">
+            <button class="icon-btn" onclick="exPageOpen=false;drawerOpen=true;renderDrawer()">‹</button>
+            <b>💱 ${t.exch}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+          <div class="card">
+            <label>${t.mmkRate} (${C().code})</label>
+            <input type="number" step="any" inputmode="decimal" placeholder="0" value="${valOrEmpty(P.localPer100kMmk)}" onchange="updateProfile('localPer100kMmk',this.value,'number')">
+            <label>MMK → ${C().code}</label>
+            <input type="number" step="any" inputmode="decimal" value="${exVal}" oninput="exVal=+this.value||0;renderDrawer()">
+            <div class="ex-result"><span>${fmtK(exVal)}</span><span>${fmt(converted)}</span></div>
+            <label>${t.thbToMmk}</label>
+            <input type="number" step="any" inputmode="decimal" value="${thbInput}" oninput="thbInput=+this.value||0;renderDrawer()">
+            <div class="ex-result"><span>${(+thbInput || 0).toLocaleString("en")} THB</span><span>${fmtK(mmkFromThb)}</span></div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (aboutPageOpen) {
+        root.innerHTML = `<div class="subpage">
+          <div class="subpage-head">
+            <button class="icon-btn" onclick="aboutPageOpen=false;drawerOpen=true;renderDrawer()">‹</button>
+            <b>ℹ️ ${t.aboutApp}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+          <div class="card">
+            <h2>OT &amp; Salary</h2>
+            <p style="margin:0;color:var(--mut);font-size:.9rem">လစာ၊ အလုပ်ရက် OT၊ ပိတ်ရက် OT (2x/3x)၊ အများပြည်သူပိတ်ရက် OT၊ ခွင့်/ပျက်ကွက် နဲ့ ပြင်ပငွေလဲနှုန်း တွက်ချက်သည့် WebView App ဖြစ်ပါသည်။</p>
+          </div>
+          <div class="card">
+            <h2>ဒေတာသိမ်းဆည်းမှု</h2>
+            <p style="margin:0;color:var(--mut);font-size:.9rem">အချက်အလက်အားလုံးကို ဖုန်းထဲက localStorage တွင် သိမ်းဆည်းထားပြီး CSV / JSON Backup / PDF ဖြင့် ပြန်ထုတ်/ပြန်ထည့်နိုင်ပါသည်။</p>
+          </div>
+        </div>`;
+        return;
+      }
 
       if (guidePageOpen) {
         root.innerHTML = `<div class="subpage">
@@ -953,26 +1549,45 @@
             <button class="icon-btn" onclick="openDrawer(false)">✕</button>
           </div>
           <div class="card">
+            <h2>💡 ${esc(t.tipsTitle)}</h2>
+            <div class="note-stack">
+              <div class="note-card auto"><div class="note-card-tag">🏠 ${esc(t.home)}</div><div>${esc(t.tipHome)}</div></div>
+              <div class="note-card"><div class="note-card-tag">📅 ${esc(t.cal)}</div><div>${esc(t.tipCal)}</div></div>
+              <div class="note-card policy"><div class="note-card-tag">📊 ${esc(t.hist)}</div><div>${esc(t.tipHist)}</div></div>
+              <div class="note-card"><div class="note-card-tag">💼 ${esc(t.set)}</div><div>${esc(t.tipSet)}</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>✨ အကြံပြုချက်</h2>
+            <div class="note-stack">
+              <div class="note-card auto"><div class="note-card-tag">⚡ AUTO 1.5×</div><div>${esc(t.noteP1)}</div></div>
+              <div class="note-card"><div class="note-card-tag">🎯 ACCURACY</div><div>${esc(t.noteP2)}</div></div>
+              <div class="note-card warn"><div class="note-card-tag">⚠️ WARNING</div><div>${esc(t.noteWarn)}</div></div>
+              <div class="note-card policy"><div class="note-card-tag">🛠️ MANUAL &amp; POLICY</div><div>${esc(t.notePolicy)}</div></div>
+            </div>
+          </div>
+          <div class="card">
             <h2>💼 လစာစား ဝန်ထမ်းအတွက် Recommended</h2>
             <div class="row"><span>ပင်မ Tab</span><b>လစာစား + အခြေခံလစာ ဖြည့်ပါ</b></div>
             <div class="row"><span>ထောက်ပံ့ကြေး</span><b>ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ</b></div>
-            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>OT 2x/3x (ပိတ်ရက် 8h default)၊ ခွင့် နဲ့ ပျက်ကွက် ဖြည့်ပါ</b></div>
-            <div class="row"><span>မှတ်တမ်း Tab</span><b>လချုပ် စစ်ဆေးပြီး Copy/CSV ထုတ်ပါ</b></div>
+            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>OT 2x/3x၊ ခွင့် နဲ့ ပျက်ကွက် ဖြည့်ပါ</b></div>
+            <div class="row"><span>မှတ်တမ်း Tab</span><b>လချုပ် စစ်ဆေးပြီး Copy/CSV/PDF ထုတ်ပါ</b></div>
             <div class="row"><span>ပရိုဖိုင် Tab</span><b>ခွဲရက် (30)၊ နေ့စဉ်နာရီ (8)၊ ပျက်ကွက်ဖြတ်မည် ဖွင့်ပါ</b></div>
           </div>
           <div class="card">
             <h2>⏱️ နေ့စား ဝန်ထမ်းအတွက် Recommended</h2>
             <div class="row"><span>ပင်မ Tab</span><b>နေ့စား + နေ့စားနှုန်း ဖြည့်ပါ</b></div>
             <div class="row"><span>ထောက်ပံ့ကြေး</span><b>ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ</b></div>
-            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>အလုပ်ဆင်းရက် (အစိမ်း) + OT နှုန်း ဖြည့်ပါ</b></div>
+            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>အလုပ်ဆင်းရက် + OT နှုန်း ဖြည့်ပါ</b></div>
             <div class="row"><span>မှတ်တမ်း Tab</span><b>ဆင်းရက်အလိုက် ဝင်ငွေမှတ်တမ်း ကြည့်ပါ</b></div>
-            <div class="row"><span>ပရိုဖိုင် Tab</span><b>နာရီစား (ရှိလျှင်) ဖြည့်ပြီး ပျက်ကွက်ဖြတ်မည် ပိတ်ပါ</b></div>
+            <div class="row"><span>ပရိုဖိုင် Tab</span><b>နာရီစား (ရှိလျှင်) ဖြည့်ပါ</b></div>
           </div>
         </div>`;
         return;
       }
 
       if (fontPageOpen) {
+        const sortedFonts = Object.entries(FONTS).sort((a, b) => a[1].lbl.localeCompare(b[1].lbl));
         root.innerHTML = `<div class="subpage">
           <div class="subpage-head">
             <button class="icon-btn" onclick="fontPageOpen=false;settingPageOpen=true;renderDrawer()">‹</button>
@@ -986,9 +1601,9 @@
             </div>
           </div>
           <div class="card">
-            <b>${t.fontStyleLbl}</b>
+            <b>${t.fontStyleLbl} (A → Z)</b>
             <div class="style-list">
-              ${Object.entries(FONTS).map(([k, f]) => `<button class="style-opt ${P.fontStyle === k ? "on" : ""}" style="font-family:${f.ff}" onclick="updateProfile('fontStyle','${k}','text')"><div><b>${f.lbl}</b><div style="font-size:.82rem;opacity:.8">${f.sample}</div></div><span>${P.fontStyle === k ? "✓" : ""}</span></button>`).join("")}
+              ${sortedFonts.map(([k, f]) => `<button class="style-opt ${P.fontStyle === k ? "on" : ""}" style="font-family:${f.ff}" onclick="updateProfile('fontStyle','${k}','text')"><div><b>${f.lbl}</b><div style="font-size:.82rem;opacity:.8">${f.sample}</div></div><span>${P.fontStyle === k ? "✓" : ""}</span></button>`).join("")}
             </div>
           </div>
         </div>`;
@@ -1003,8 +1618,13 @@
             <button class="icon-btn" onclick="openDrawer(false)">✕</button>
           </div>
           <div class="card">
+            <b>🎨 ${t.themeColorLbl}</b>
+            <div class="swatch-grid">
+              ${Object.entries(ACCENTS).map(([k, a]) => `<button class="swatch-btn ${P.accent === k ? "on" : ""}" onclick="updateProfile('accent','${k}','text')"><span class="swatch-dot" style="background:${a.grad}"></span><span>${a.lbl}</span></button>`).join("")}
+            </div>
+          </div>
+          <div class="card">
             <button class="m-link" onclick="settingPageOpen=false;fontPageOpen=true;renderDrawer()"><span>Aa ${t.fontSetting}</span><span>›</span></button>
-            <button class="m-link" style="margin-top:8px" onclick="settingPageOpen=false;drawerOpen=false;exModalOpen=true;renderDrawer();renderModal()"><span>💱 ${t.exch}</span><span>›</span></button>
           </div>
         </div>`;
         return;
@@ -1032,6 +1652,11 @@
               </div>
             </div>
 
+            <!-- Moved Exchange Rate directly above Setting in Menu Drawer -->
+            <div class="m-card">
+              <button class="m-link" onclick="drawerOpen=false;exPageOpen=true;renderDrawer()"><span>💱 ${t.exch}</span><span>›</span></button>
+            </div>
+
             <div class="m-card">
               <button class="m-link" onclick="drawerOpen=false;settingPageOpen=true;renderDrawer()"><span>⚙️ ${t.setting}</span><span>›</span></button>
             </div>
@@ -1043,7 +1668,7 @@
 
           <div class="drawer-footer">
             <button class="m-link" onclick="drawerOpen=false;guidePageOpen=true;renderDrawer()"><span>📘 ${t.howToUsePage}</span><span>›</span></button>
-            <button class="m-link" onclick="drawerOpen=false;aboutOpen=true;renderDrawer();renderModal()"><span>ℹ️ ${t.aboutApp}</span><span>›</span></button>
+            <button class="m-link" onclick="drawerOpen=false;aboutPageOpen=true;renderDrawer()"><span>ℹ️ ${t.aboutApp}</span><span>›</span></button>
           </div>
           <div id="popSlot"></div>
         </div>`;
@@ -1070,36 +1695,151 @@
     }
 
     function clearAllData() {
-      if (!confirm(L().clearConfirm)) return;
-      M = {}; P = { ...DEF_P, lang: P.lang, country: P.country, fontStyle: P.fontStyle, fontSize: P.fontSize };
-      sel = null; guideOpen = false; profGuideOpen = false; aboutOpen = false;
-      drawerOpen = false; settingPageOpen = false; fontPageOpen = false; guidePageOpen = false;
+      detailModal = "clearConfirm";
+      renderModal();
+    }
+
+    function executeClearAll() {
+      M = {}; P = { ...DEF_P, lang: P.lang, country: P.country, fontStyle: P.fontStyle, fontSize: P.fontSize, accent: P.accent };
+      sel = null; guideOpen = false; profGuideOpen = false; offdayMenuOpen = false; detailModal = null;
+      drawerOpen = false; settingPageOpen = false; fontPageOpen = false; guidePageOpen = false; aboutPageOpen = false;
       persist(); render(); toast(L().cleared);
     }
 
-    function downloadFile(filename, content, mime) { const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function exportCsv() {
-      const c = calc(ym), rows = [["Date", "Status", "OT_Hours", "Extra_3x_Hours", "Rate_1", "Rate_2", "Est_Pay"]];
+      const t = L(), c = calc(ym), rows = [];
+      const prof = [
+        [t.name, P.name], [t.eid, P.eid], [t.company, P.company],
+        [t.role, P.role], [t.dept, P.dept], [t.loc, P.location],
+        [t.start, P.startDate], [t.payDay, P.payDay]
+      ].filter(([, v]) => String(v ?? "").trim() !== "");
+      if (prof.length) { rows.push([t.workInfo]); prof.forEach(([k, v]) => rows.push([k, v])); rows.push([]); }
+      rows.push(["Date", "Status", "OT_Hours", "Extra_3x_Hours", "Rate_1", "Rate_2", "Est_Pay"]);
       Object.entries(c.m.days || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([d, v]) => {
-        const isNoOt = v.s === "a" || v.s === "l", h = isNoOt ? 0 : (+v.h || 0), h3 = (!isNoOt && v.s === "wh") ? (+v.h3 || 0) : 0;
+        const isNoOt = v.s === "a" || v.s === "l", isOffOrPh = v.s === "wh" || v.s === "ph";
+        const h = isNoOt ? 0 : (+v.h || 0), h3 = (!isNoOt && isOffOrPh) ? (+v.h3 || 0) : 0;
         const r1 = P.flat ? 1 : (+v.r || DR[v.s] || 1.5), r2 = P.flat ? 1 : (+v.r3 || 3);
-        const pay = (h * c.hw * r1) + (h3 * c.hw * r2);
-        rows.push([ym + "-" + String(d).padStart(2, "0"), L().st[v.s] || v.s, h, h3, r1, r2, pay.toFixed(2)]);
+        const pay = isOffOrPh ? (h * c.baseHw * r1) + (h3 * c.otHw * r2) : (h * c.otHw * r1);
+        rows.push([ym + "-" + String(d).padStart(2, "0"), t.st[v.s] || v.s, h, h3, r1, r2, pay.toFixed(2)]);
       });
-      rows.push([], ["Net", c.net.toFixed(2)]);
+      rows.push([], [t.whOffOnly, c.whOnlyPay.toFixed(2)], [t.whPhOnly, c.phOnlyPay.toFixed(2)], ["DayShiftAllow", (+c.m.dayShift || 0).toFixed(2)], ["NightShiftAllow", (+c.m.nightShift || 0).toFixed(2)], ["Allowances", c.allowTotal.toFixed(2)], ["Deductions", c.dedTotal.toFixed(2)], ["Net", c.net.toFixed(2)]);
       downloadFile(`ot-${ym}.csv`, "\ufeff" + rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv;charset=utf-8");
     }
-    function exportJson() { downloadFile(`ot-backup-${ym}.json`, JSON.stringify({ P, M }, null, 2), "application/json;charset=utf-8"); }
+
+    function exportJson() {
+      downloadFile(`ot-backup-${ym}.json`, JSON.stringify({ profile: P, months: M, P, M }, null, 2), "application/json;charset=utf-8");
+    }
+
+    function exportPdf() {
+      const t = L(), c = calc(ym), [y, m] = ym.split("-");
+      const prof = profileLines();
+      const win = window.open("", "_blank");
+      if (!win) { toast("Popup blocked - browser print ကိုဖွင့်ပါ"); window.print(); return; }
+      const html = `<!DOCTYPE html><html lang="my"><head><meta charset="utf-8"><title>OT & Salary - ${ym}</title>
+        <style>
+          body{font-family:"Noto Sans Myanmar",system-ui,sans-serif;padding:24px;color:#0f172a;max-width:680px;margin:auto}
+          h1{font-size:20px;margin:0 0 6px;color:#0284c7}
+          h2{font-size:14px;margin:16px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+          table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+          th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left}
+          th{background:#f1f5f9}
+          .num{text-align:right}
+          .net{font-size:16px;font-weight:700;color:#0284c7;background:#f0f9ff}
+        </style></head><body>
+        <h1>OT &amp; Salary — ${t.months[(+m || 1) - 1]} ${y}</h1>
+        ${prof.length ? `<h2>${t.workInfo}</h2><div>${prof.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : ""}
+        <h2>${esc(t.netEst)}</h2>
+        <table>
+          <tr><td>${P.payMode === "daily" ? t.baseDay : t.baseSal}</td><td class="num">${fmt(c.basePay)}</td></tr>
+          <tr><td>${t.ot} (${fmtNum(c.ot)}h)</td><td class="num">+${fmt(c.otp)}</td></tr>
+          <tr><td>${t.whOffOnly} (${fmtNum(c.whOnlyHrs)}h)</td><td class="num">+${fmt(c.whOnlyPay)}</td></tr>
+          <tr><td>${t.whPhOnly} (${fmtNum(c.phOnlyHrs)}h)</td><td class="num">+${fmt(c.phOnlyPay)}</td></tr>
+          <tr><td>${t.allowances}</td><td class="num">+${fmt(c.allowTotal)}</td></tr>
+          <tr><td>${t.dedTotal}</td><td class="num">-${fmt(c.dedTotal)}</td></tr>
+          <tr class="net"><td>${t.netEst}</td><td class="num">${fmt(c.net)}${c.mmk > 0 ? ` (≈ ${fmtK(c.mmk)})` : ""}</td></tr>
+        </table>
+        </body></html>`;
+      win.document.open(); win.document.write(html); win.document.close();
+      win.focus(); setTimeout(() => { win.print(); }, 350);
+    }
+
     function importJson(ev) {
       const file = ev.target.files?.[0]; if (!file) return;
       const r = new FileReader(); r.onload = () => {
-        try { const parsed = JSON.parse(r.result); if (parsed.P) P = { ...DEF_P, ...parsed.P }; if (parsed.M && typeof parsed.M === "object") M = parsed.M; persist(); render(); toast(L().saved); } catch (e) { toast("Invalid JSON"); }
+        try {
+          const parsed = JSON.parse(r.result);
+          if (parsed.P) P = { ...DEF_P, ...parsed.P };
+          if (parsed.M && typeof parsed.M === "object") M = parsed.M;
+          persist(); render(); toast(L().saved);
+        } catch (e) { toast("Invalid JSON"); }
         ev.target.value = "";
       }; r.readAsText(file);
     }
 
+    /* Pull-to-refresh (Facebook style) -> Save & Reload UI */
+    (function setupPullToRefresh() {
+      let startY = 0, pulling = false, dist = 0;
+      const ind = $("#ptrInd"), txt = $("#ptrTxt");
+      window.addEventListener("touchstart", e => {
+        if (window.scrollY <= 0 && !drawerOpen && !settingPageOpen && !fontPageOpen && !guidePageOpen && !aboutPageOpen) {
+          startY = e.touches[0].clientY; pulling = true; dist = 0;
+        }
+      }, { passive: true });
+      window.addEventListener("touchmove", e => {
+        if (!pulling) return;
+        dist = e.touches[0].clientY - startY;
+        if (dist > 15 && window.scrollY <= 0) {
+          const y = Math.min(72, dist * 0.55);
+          ind.classList.add("show");
+          ind.style.transform = `translate(-50%, ${y - 52}px)`;
+          txt.textContent = dist > 75 ? "လွှတ်လိုက်ပါ (Save & Reload)" : "ဆွဲချပြီး Save / Reload လုပ်ပါ";
+        }
+      }, { passive: true });
+      window.addEventListener("touchend", () => {
+        if (!pulling) return;
+        pulling = false;
+        if (dist > 75 && window.scrollY <= 0) {
+          ind.classList.add("loading");
+          txt.textContent = "Save & Reload လုပ်နေသည်...";
+          persist();
+          setTimeout(() => {
+            render();
+            ind.classList.remove("loading", "show");
+            ind.style.transform = "translate(-50%, -80px)";
+            toast(L().saved);
+          }, 450);
+        } else {
+          ind.classList.remove("show");
+          ind.style.transform = "translate(-50%, -80px)";
+        }
+      }, { passive: true });
+    })();
+
     loadLocal();
     render();
   </script>
+    <script>
+    window.addEventListener("load", async () => {
+      const AdMob = window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.AdMob : null;
+      if (!AdMob) return;
+      try {
+        await AdMob.initialize({ initializeForTesting: true });
+        await AdMob.showBanner({
+          adId: "ca-app-pub-3940256099942544/6300978111",
+          adSize: "ADAPTIVE_BANNER",
+          position: "BOTTOM_CENTER",
+          margin: 74,
+          isTesting: true
+        });
+      } catch (e) {}
+    });
+  </script>
+</body>
 </body>
 </html>
