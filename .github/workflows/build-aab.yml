@@ -44,7 +44,7 @@ jobs:
             sed -i "s|</application>|    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"${ADMOB_APP_ID}\"/>\n    </application>|g" "$MANIFEST"
           fi
 
-      -       - name: Decode Keystore
+      - name: Decode Keystore
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > "$GITHUB_WORKSPACE/release-key.jks"
           ls -lh "$GITHUB_WORKSPACE/release-key.jks"
@@ -62,10 +62,8 @@ jobs:
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
-
       - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ot-salary-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
-          
