@@ -297,6 +297,94 @@
     .hint-dim { font-size: 0.75rem; color: var(--mut); opacity: 0.82; font-weight: 400; }
     .hist-item { cursor: pointer; }
 
+
+    /* Hub-and-Spoke Infographic Chart (inspired by reference image) */
+    .hub-chart { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; }
+    .hub-center {
+      width: 146px; height: 146px; border-radius: 999px;
+      background: var(--card); border: 6px solid var(--pri);
+      box-shadow: 0 0 0 4px var(--pri-soft), 0 10px 24px rgba(15, 23, 42, .14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 10px;
+    }
+    .hub-center small { font-size: 0.7rem; color: var(--mut); font-weight: 700; }
+    .hub-center b { font-size: 1.05rem; color: var(--pri); font-weight: 800; line-height: 1.2; margin-top: 2px; }
+    .hub-center i { font-style: normal; font-size: 0.68rem; color: var(--mut); margin-top: 3px; }
+    .hub-stem {
+      width: 2px; height: 14px;
+      background: linear-gradient(to bottom, var(--pri), var(--bd));
+      margin: -6px auto -4px;
+      position: relative;
+    }
+    .hub-grid {
+      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      position: relative; padding-top: 10px;
+    }
+    .hub-grid::before {
+      content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 2px;
+      background: var(--bd); border-radius: 999px;
+    }
+    .hub-node {
+      position: relative; background: var(--card-2); border: 1.5px solid var(--bd);
+      border-left: 4px solid var(--node-c, var(--pri)); border-radius: 14px;
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, .05);
+    }
+    .hub-node::before {
+      content: ""; position: absolute; top: -10px; left: 50%;
+      width: 2px; height: 10px; background: var(--node-c, var(--pri));
+      transform: translateX(-50%); opacity: 0.75;
+    }
+    .hub-node::after {
+      content: ""; position: absolute; top: -13px; left: 50%;
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--node-c, var(--pri)); transform: translateX(-50%);
+      box-shadow: 0 0 0 2px var(--card);
+    }
+    .hub-node-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hub-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.73rem; font-weight: 700; color: var(--tx);
+    }
+    .hub-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--node-c, var(--pri)); flex-shrink: 0; }
+    .hub-pct { font-size: 0.7rem; font-weight: 800; color: var(--node-c, var(--pri)); }
+    .hub-val { font-size: 0.86rem; font-weight: 800; color: var(--tx); }
+    .hub-bar { height: 4px; border-radius: 999px; background: var(--bd); overflow: hidden; margin-top: 2px; }
+    .hub-bar > span { display: block; height: 100%; background: var(--node-c, var(--pri)); border-radius: 999px; }
+
+    /* Collapsible Monthly Net Pay header & accordion */
+    .mbar-head-btn {
+      width: 100%; background: transparent; color: var(--tx); border: 0; padding: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left;
+    }
+    .mbar-toggle-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--pri-soft); color: var(--pri); border: 1px solid var(--pri);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .mbar-chev { display: inline-block; transition: transform .24s cubic-bezier(.22,1,.36,1); }
+    .mbar-collapse {
+      display: grid; grid-template-rows: 0fr; opacity: 0;
+      transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1), opacity .22s ease, margin-top .25s ease;
+      margin-top: 0;
+    }
+    .mbar-collapse.open { grid-template-rows: 1fr; opacity: 1; margin-top: 8px; }
+    .mbar-collapse-inner { overflow: hidden; }
+    /* Monthly Net Pay Bar Graph + OT Line in History */
+    .mbar-wrap { margin-top: 6px; }
+    .mbar-svg { width: 100%; height: 184px; display: block; overflow: visible; }
+    .mbar-col { cursor: pointer; }
+    .mbar-rect { transition: opacity .15s ease, filter .15s ease; }
+    .mbar-col:hover .mbar-rect { opacity: .9; }
+    .mbar-col.is-sel .mbar-rect { filter: drop-shadow(0 4px 10px rgba(2, 132, 199, .32)); }
+    .mbar-lbl { font-size: 10px; font-weight: 700; fill: var(--mut); }
+    .mbar-col.is-sel .mbar-lbl { fill: var(--pri); }
+    .mbar-val { font-size: 9.5px; font-weight: 700; fill: var(--tx); }
+    .mbar-ot-line { fill: none; stroke: #f59e0b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .mbar-ot-dot { fill: #f59e0b; stroke: var(--card); stroke-width: 1.5; }
+    .mbar-ot-lbl { font-size: 9px; font-weight: 700; fill: #d97706; }
     /* Donut chart card in History */
     .donut-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
     .donut-svg { width: 148px; height: 148px; flex-shrink: 0; }
@@ -600,7 +688,7 @@
         customOpt: "စိတ်ကြိုက်",
         noteBtn: "မှတ်ချက် : နှိပ်ပါ",
         noteTitle: "အိုတီနှုန်း မှတ်ချက်",
-        noteP1: "ပင်မစာမျက်နှာမှ 「လစာစား」ရဲ့ 「အခြေခံလစာ」 သို့မဟုတ် 「နေ့စား」ရဲ့ 「နေ့စားနှုန်း」 ဖြည့်သွင်းခဲ့ပါက 1.5× OT ကြေး ကို အလိုအလျှောက် တွက်ပေးပါတယ်",
+        noteP1: "ပင်မစာမျက်နှာမှ 「လစာစား」ရဲ့ 「အခြေခံလစာ」 သို့မဟုတ် 「နေ့စား」ရဲ့ 「နေ့စားနှုန်း」 ဖြည့်သွင်းခဲ့ပါက 1.5× OT ကြေး ကို အလိုအလျောက် တွက်ပေးပါတယ်",
         noteP2: "ပရိုဖိုင်မှ 「OT နာရီစား」ထည့်မည်ဆိုလျှင် ဒေတာ တိကျဖို့ လိုအပ်ပါတယ်။",
         noteWarn: "တခြား မလိုအပ်တဲ့ setting တွေ ဖွင့်ထားခြင်း အမှန်ခြစ်ထားခြင်းဟာ တွက်ချက်မှု မှားယွင်းစေနိုင်တယ်ဆိုတာ သတိပြုပါ။",
         notePolicy: "တချို့ အလုပ်တွေမှာ သက်ဆိုင်ရာ အစိုးရပေါ်လစီအတိုင်းမဟုတ်ဘဲ အိုတီကြေးကို လျှော့ပေးခြင်း အစိုးရရုံးပိတ်ရက် သို့မဟုတ် အများပြည်သူပိတ်ရက်များကို 2 ဆ သို့မဟုတ် ၃ ဆ မပေးသည့်အတွက် တွက်ချက်ရာတွင် အိုတီနာရီ နှင့် နှုန်း ကို ကိုယ်တိုင် ရွေးချယ်တွက်နိုင်အောင်လည်း ထည့်သွင်းပေးထားပါတယ်",
@@ -645,6 +733,23 @@
         st: { w: "အလုပ်ရက်", wh: "ပိတ်ရက်", ph: "အများပြည်သူပိတ်ရက်", a: "ပျက်ကွက်", l: "ခွင့်" },
         tag: { w: "အလုပ်", wh: "ပိတ်", ph: "PH", a: "ပျက်", l: "ခွင့်" },
         saved: "သိမ်းပြီး", deleted: "ဖျက်ပြီး", cleared: "ဒေတာ ရှင်းပြီး", copied: "Copy ကူးပြီး",
+        aboutDesc: "လစာ၊ အလုပ်ရက် OT၊ ပိတ်ရက် OT (2x/3x)၊ အများပြည်သူပိတ်ရက် OT၊ ခွင့်/ပျက်ကွက် နဲ့ ပြင်ပငွေလဲနှုန်း တွက်ချက်သည့် WebView App ဖြစ်ပါသည်။",
+        storageTitle: "ဒေတာသိမ်းဆည်းမှု",
+        storageDesc: "အချက်အလက်အားလုံးကို ဖုန်းထဲက localStorage တွင် သိမ်းဆည်းထားပြီး CSV / JSON Backup / PDF ဖြင့် ပြန်ထုတ်/ပြန်ထည့်နိုင်ပါသည်။",
+        recMonthlyTitle: "💼 လစာစား ဝန်ထမ်းအတွက် Recommended",
+        recDailyTitle: "⏱️ နေ့စား ဝန်ထမ်းအတွက် Recommended",
+        recHomeM: "လစာစား + အခြေခံလစာ ဖြည့်ပါ",
+        recAllow: "ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ",
+        recCalM: "OT 2x/3x၊ ခွင့် နဲ့ ပျက်ကွက် ဖြည့်ပါ",
+        recHistM: "လချုပ် စစ်ဆေးပြီး Copy/CSV/PDF ထုတ်ပါ",
+        recSetM: "ခွဲရက် (30)၊ နေ့စဉ်နာရီ (8)၊ ပျက်ကွက်ဖြတ်မည် ဖွင့်ပါ",
+        recProfLabel: "📌 ပရိုဖိုင် လမ်းညွှန်ချက်",
+        recHomeD: "နေ့စား + နေ့စားနှုန်း ဖြည့်ပါ",
+        recCalD: "အလုပ်ဆင်းရက် + OT နှုန်း ဖြည့်ပါ",
+        recHistD: "ဆင်းရက်အလိုက် ဝင်ငွေမှတ်တမ်း ကြည့်ပါ",
+        recSetD: "နာရီစား (ရှိလျှင်) ဖြည့်ပါ",
+        popupBlocked: "Popup blocked - browser print ကိုဖွင့်ပါ",
+        invalidJson: "Invalid JSON",
         profGuideTitle: "လစာ / အိုတီ ဆက်တင် အသုံးပြုပုံ",
         profItems: [
           ["OT နာရီစား (1x / 1.5x / 2x / 3x / စိတ်ကြိုက်)", "အလုပ်ရက် OT နှင့် ပိတ်ရက် ထပ်တိုးအချိန်ပိုအတွက် 1 နာရီစာ နှုန်းဖြစ်သည်။ ဘေးက Dropdown မှ နှုန်းရွေးနိုင်သလို စိတ်ကြိုက်လည်း ရိုက်ထည့်နိုင်သည်။"],
@@ -681,6 +786,7 @@
         noteP2: "If you enter OT Hourly (1h) in Profile, make sure the value is accurate.",
         noteWarn: "Enabling or checking unnecessary settings can cause calculation errors.",
         notePolicy: "Because some workplaces pay reduced OT or do not pay 2×/3× on holidays or public holidays, manual selection of OT hours and rate multipliers is also supported.",
+        tipsSubPageTitle: "Tips (Easy-to-Use Guide by Tab)",
         tipsTitle: "Tips (Easy-to-Use Guide by Tab)",
         tipHome: "Home: Pick Monthly/Daily, enter allowances & deductions, and tap View on stat cards for breakdowns.",
         tipCal: "Calendar: Tap any date to set status and OT hours; use Add Off-day to mark recurring off-days for the month.",
@@ -709,17 +815,34 @@
         themeColorLbl: "Theme Color",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size", fontStyleLbl: "Font Style",
-        exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
+        exch: "External Exchange Rate (Broker)",
         contactPage: "Contact Us", contactDesc: "For suggestions, help, or bug reports, reach out directly on Telegram.",
-        aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
+        aboutApp: "About OT & Salary", howToUsePage: "How to Use OT & Salary",
         clearAll: "Clear Data / Reset",
-        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား",
+        clearConfirm: "Are you sure you want to delete all saved data?",
         payToday: "Payday today", payIn: d => `Payday in ${d}d`,
         months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
         daysH: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
         st: { w: "Workday", wh: "Off-day", ph: "Public Holiday", a: "Absent", l: "Leave" },
         tag: { w: "Work", wh: "Off", ph: "Hol", a: "Abs", l: "Lve" },
         saved: "Saved", deleted: "Deleted", cleared: "Data cleared", copied: "Copied",
+        aboutDesc: "A WebView app for calculating salary, workday OT, off-day OT (2x/3x), public holiday OT, leave/absences, and external exchange rates.",
+        storageTitle: "Data Storage",
+        storageDesc: "All data is stored locally in localStorage and can be exported/imported via CSV, JSON Backup, or PDF.",
+        recMonthlyTitle: "💼 Recommended for Monthly Staff",
+        recDailyTitle: "⏱️ Recommended for Daily Staff",
+        recHomeM: "Select Monthly + enter Base Salary",
+        recAllow: "Check Bus/Food × Workdays if you have allowances",
+        recCalM: "Enter OT 2x/3x, Leave, and Absences",
+        recHistM: "Review monthly summary & export Copy/CSV/PDF",
+        recSetM: "Set Divisor (30), Hours/Day (8), enable Deduct Absences",
+        recProfLabel: "📌 Profile Guidance",
+        recHomeD: "Select Daily + enter Daily Rate",
+        recCalD: "Enter Workdays + OT Rate",
+        recHistD: "View income history by workdays",
+        recSetD: "Enter Hourly Rate (if applicable)",
+        popupBlocked: "Popup blocked - please allow browser print",
+        invalidJson: "Invalid JSON",
         profGuideTitle: "Salary / OT Settings Guide",
         profItems: [
           ["Hourly Rate", "Applies strictly to workday OT and extra OT hours on off-days/public holidays."],
@@ -756,6 +879,7 @@
         noteP2: "หากกรอก OT รายชั่วโมง (1h) ในโปรไฟล์ ควรตรวจสอบให้ถูกต้อง",
         noteWarn: "การเปิดหรือติ๊กตัวเลือกที่ไม่จำเป็นอาจทำให้การคำนวณคลาดเคลื่อนได้",
         notePolicy: "เนื่องจากบางแห่งจ่าย OT ลดลงหรือไม่จ่าย 2×/3× ในวันหยุด/นักขัตฤกษ์ จึงรองรับการเลือกชั่วโมงและตัวคูณ OT ด้วยตนเอง",
+        tipsSubPageTitle: "คำแนะนำ (ใช้งานง่ายแยกตามแท็บ)",
         tipsTitle: "คำแนะนำ (ใช้งานง่ายแยกตามแท็บ)",
         tipHome: "หน้าแรก: เลือกโหมด กรอกเบี้ยเลี้ยง/รายการหัก และกดดูรายการเพื่อดูรายละเอียด",
         tipCal: "ปฏิทิน: แตะวันที่เพื่อตั้งสถานะและชั่วโมง OT และใช้เพิ่มวันหยุดเพื่อกำหนดวันหยุดทั้งเดือน",
@@ -784,17 +908,34 @@
         themeColorLbl: "Theme Color",
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "ขนาดตัวอักษร", fontStyleLbl: "รูปแบบฟอนต์",
-        exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
+        exch: "อัตราแลกเปลี่ยนภายนอก (นายหน้า)",
         contactPage: "ติดต่อเรา", contactDesc: "หากมีข้อเสนอแนะ ต้องการความช่วยเหลือ หรือพบปัญหา สามารถติดต่อได้ทาง Telegram",
-        aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
-        clearAll: "Clear Data / Reset",
-        clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား",
+        aboutApp: "เกี่ยวกับ OT & Salary", howToUsePage: "วิธีใช้ OT & Salary",
+        clearAll: "ล้างข้อมูล / รีเซ็ต",
+        clearConfirm: "แน่ใจหรือไม่ว่าต้องการลบข้อมูลที่บันทึกไว้ทั้งหมด",
         payToday: "วันจ่ายเงินวันนี้", payIn: d => `อีก ${d} วันจ่ายเงิน`,
         months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
         daysH: ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"],
         st: { w: "วันทำงาน", wh: "วันหยุด", ph: "วันหยุดนักขัตฯ", a: "ขาดงาน", l: "ลา" },
         tag: { w: "ทำ", wh: "หยุด", ph: "นักขัตฯ", a: "ขาด", l: "ลา" },
         saved: "บันทึกแล้ว", deleted: "ลบแล้ว", cleared: "ล้างข้อมูลแล้ว", copied: "คัดลอกแล้ว",
+        aboutDesc: "แอป WebView สำหรับคำนวณเงินเดือน OT วันทำงาน OT วันหยุด (2x/3x) OT นักขัตฤกษ์ การลา/ขาดงาน และอัตราแลกเปลี่ยนภายนอก",
+        storageTitle: "การจัดเก็บข้อมูล",
+        storageDesc: "ข้อมูลทั้งหมดถูกเก็บใน localStorage และสามารถส่งออก/นำเข้าผ่าน CSV, JSON Backup หรือ PDF ได้",
+        recMonthlyTitle: "💼 แนะนำสำหรับพนักงานรายเดือน",
+        recDailyTitle: "⏱️ แนะนำสำหรับพนักงานรายวัน",
+        recHomeM: "เลือกรายเดือน + กรอกเงินเดือน",
+        recAllow: "ติ๊กค่ารถ/ค่าข้าว × วันทำงาน หากมีเบี้ยเลี้ยง",
+        recCalM: "กรอก OT 2x/3x การลา และขาดงาน",
+        recHistM: "ตรวจสรุปรายเดือน และส่งออก Copy/CSV/PDF",
+        recSetM: "ตั้งตัวหาร (30) ชม./วัน (8) และเปิดหักวันขาดงาน",
+        recProfLabel: "📌 คำแนะนำโปรไฟล์",
+        recHomeD: "เลือกรายวัน + กรอกค่าแรงรายวัน",
+        recCalD: "กรอกวันทำงาน + อัตรา OT",
+        recHistD: "ดูประวัติรายได้ตามวันทำงาน",
+        recSetD: "กรอกอัตราต่อชั่วโมง (หากมี)",
+        popupBlocked: "ป๊อปอัปถูกบล็อก - กรุณาเปิดการพิมพ์ของเบราว์เซอร์",
+        invalidJson: "ไฟล์ JSON ไม่ถูกต้อง",
         profGuideTitle: "วิธีใช้ตั้งค่าเงินเดือน / OT",
         profItems: [
           ["อัตราต่อชั่วโมง", "ใช้คิดกับ OT วันทำงาน และ OT เพิ่มในวันหยุด/นักขัตฯ เท่านั้น"],
@@ -820,7 +961,7 @@
     let ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
     let tab = "home", sel = null, guideOpen = false, profGuideOpen = false, offdayMenuOpen = false, shiftRangeOpen = false, shiftBoxOpen = false;
     let detailModal = null; // 'allow' | 'ded' | 'ot' | 'whot' | 'clearConfirm' | 'hourlyNote' | null
-    let histSelectedMonth = null;
+    let histSelectedMonth = null, histBarOpen = false;
     let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, guidePageOpen = false, tipsGuidePageOpen = false, contactPageOpen = false, aboutPageOpen = false, exPageOpen = false, popOpen = null;
     let exVal = 100000, thbInput = 1000;
     let P = { ...DEF_P }, M = {}, mem = {};
@@ -946,7 +1087,7 @@
       }
       for (const g of Object.values(whExtGroups)) {
         if (g.s === "ph") { phOnlyPay += g.pay; phOnlyHrs += g.h; }
-        else { whOnlyPay += g.pay; phOnlyHrs += g.h; }
+        else { whOnlyPay += g.pay; whOnlyHrs += g.h; }
       }
       const whOtPay = wh2p + wh3p, whOtHrs = wh2h + wh3h;
       const basePay = P.payMode === "daily" ? (wd * dw) : (+P.salary || 0);
@@ -983,6 +1124,7 @@
 
     function render() {
       applyAppearance();
+      document.documentElement.lang = P.lang;
       const t = L();
       $("#nav").innerHTML = [
         ["home", "🏠", t.home], ["cal", "📅", t.cal], ["hist", "📊", t.hist], ["set", "💼", t.set]
@@ -1549,6 +1691,103 @@
       </svg>`;
     }
 
+    function hubInfographic(segs, centerLabel, centerValue, centerSub) {
+      const total = segs.reduce((s, x) => s + Math.max(0, x.val), 0) || 1;
+      const nodes = segs.map(s => {
+        const v = Math.max(0, s.val);
+        const pct = Math.round((v / total) * 100);
+        return `<div class="hub-node" style="--node-c:${s.color}">
+          <div class="hub-node-top">
+            <span class="hub-badge"><i class="hub-dot"></i>${esc(s.lbl)}</span>
+            <span class="hub-pct">${pct}%</span>
+          </div>
+          <div class="hub-val">${fmt(v)}</div>
+          <div class="hub-bar"><span style="width:${pct}%"></span></div>
+        </div>`;
+      }).join("");
+      return `<div class="hub-chart">
+        <div class="hub-center">
+          <small>${esc(centerLabel)}</small>
+          <b>${esc(centerValue)}</b>
+          <i>${esc(centerSub)}</i>
+        </div>
+        <div class="hub-stem" aria-hidden="true"></div>
+        <div class="hub-grid">${nodes}</div>
+      </div>`;
+    }
+
+    function monthlyBarGraph(keys, activeKey, t) {
+      const ordered = [...keys].sort().slice(-6);
+      if (!ordered.length) return "";
+      const items = ordered.map(k => {
+        const c = calc(k);
+        const [y, m] = k.split("-");
+        const shortM = (t.months[(+m || 1) - 1] || m).slice(0, 3);
+        const otHrs = +(c.ot || 0) + +(c.whOtHrs || 0);
+        return { k, label: `${shortM} ${String(y).slice(-2)}`, net: Math.max(0, c.net), otHrs };
+      });
+      const maxVal = Math.max(...items.map(x => x.net), 1);
+      const maxOt = Math.max(...items.map(x => x.otHrs), 1);
+      const colW = 46, gap = 12, padTop = 32, chartH = 112, baseY = padTop + chartH;
+      const totalW = Math.max(300, items.length * (colW + gap) + gap);
+
+      const cols = items.map((it, i) => {
+        const x = gap + i * (colW + gap);
+        const h = Math.max(4, Math.round((it.net / maxVal) * (chartH - 12)));
+        const y = baseY - h;
+        const isSel = it.k === activeKey;
+        const fill = isSel ? "var(--pri)" : "var(--pri-soft)";
+        const stroke = isSel ? "var(--pri)" : "var(--bd)";
+        const valText = it.net >= 1000 ? (Math.round(it.net / 100) / 10) + "k" : String(Math.round(it.net));
+        return `<g class="mbar-col ${isSel ? "is-sel" : ""}" onclick="histSelectedMonth='${it.k}';render()">
+          <text class="mbar-val" x="${x + colW / 2}" y="${y - 5}" text-anchor="middle">${esc(valText)}</text>
+          <rect class="mbar-rect" x="${x}" y="${y}" width="${colW}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+          <text class="mbar-lbl" x="${x + colW / 2}" y="${baseY + 16}" text-anchor="middle">${esc(it.label)}</text>
+        </g>`;
+      }).join("");
+
+      const otPts = items.map((it, i) => {
+        const cx = gap + i * (colW + gap) + colW / 2;
+        const cy = baseY - Math.max(6, Math.round((it.otHrs / maxOt) * (chartH - 22)));
+        return { cx, cy, otHrs: it.otHrs };
+      });
+      const otPath = otPts.length > 1
+        ? `<polyline class="mbar-ot-line" points="${otPts.map(p => `${p.cx},${p.cy}`).join(" ")}" />`
+        : "";
+      const otDots = otPts.map(p => `
+        <circle class="mbar-ot-dot" cx="${p.cx}" cy="${p.cy}" r="4" />
+        <text class="mbar-ot-lbl" x="${p.cx}" y="${Math.max(12, p.cy - 7)}" text-anchor="middle">${esc(fmtNum(p.otHrs))}h</text>
+      `).join("");
+
+      const toggleLbl = t.viewBtn || "ကြည့်ရန်";
+      const chevRot = histBarOpen ? "rotate(180deg)" : "rotate(0deg)";
+
+      return `<div class="card" style="padding:12px 14px">
+        <button type="button" class="mbar-head-btn" onclick="histBarOpen=!histBarOpen;render()">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
+            <h2 style="margin:0">📈 Monthly Net Pay</h2>
+            <span style="display:inline-flex;align-items:center;gap:4px;font-size:.72rem;color:var(--mut);font-weight:600"><i style="width:8px;height:8px;border-radius:999px;background:#f59e0b;display:inline-block"></i>OT</span>
+          </div>
+          <span class="mbar-toggle-pill">${esc(toggleLbl)} <span class="mbar-chev" style="transform:${chevRot}">▾</span></span>
+        </button>
+        <div class="mbar-collapse ${histBarOpen ? "open" : ""}">
+          <div class="mbar-collapse-inner">
+            <div style="display:flex;justify-content:flex-end;gap:10px;font-size:.7rem;color:var(--mut);font-weight:600;margin-bottom:4px">
+              <span>Tap bar to select</span>
+            </div>
+            <div class="mbar-wrap" style="overflow-x:auto">
+              <svg class="mbar-svg" viewBox="0 0 ${totalW} 182" style="min-width:${totalW}px">
+                <line x1="0" y1="${baseY}" x2="${totalW}" y2="${baseY}" stroke="var(--bd)" stroke-width="1.2" />
+                ${cols}
+                ${otPath}
+                ${otDots}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
     function hist() {
       const t = L(), keys = Object.keys(M).sort().reverse();
       if (!keys.length) return `<div class="card"><h2>${t.hist}</h2><div class="row"><span>-</span></div></div>`;
@@ -1557,32 +1796,20 @@
       const [ay, am] = activeKey.split("-");
       const activeLabel = `${t.months[(+am || 1) - 1]} ${ay}`;
       const segs = [
-        { lbl: P.payMode === "daily" ? t.baseDay : t.baseSal, val: Math.max(0, cActive.basePay), color: "#0ea5e9" },
-        { lbl: t.ot, val: Math.max(0, cActive.otp), color: "#6366f1" },
-        { lbl: t.whOffOnly, val: Math.max(0, cActive.whOnlyPay), color: "#f97316" },
-        { lbl: t.whPhOnly, val: Math.max(0, cActive.phOnlyPay), color: "#a855f7" },
-        { lbl: t.allowances, val: Math.max(0, cActive.allowTotal), color: "#10b981" },
-        { lbl: t.dedTotal, val: Math.max(0, cActive.dedTotal), color: "#f43f5e" }
+        { lbl: P.payMode === "daily" ? t.baseDay : t.baseSal, val: Math.max(0, cActive.basePay), color: "#0284c7" },
+        { lbl: t.ot, val: Math.max(0, cActive.otp), color: "#4f46e5" },
+        { lbl: t.whOffOnly, val: Math.max(0, cActive.whOnlyPay), color: "#ea580c" },
+        { lbl: t.whPhOnly, val: Math.max(0, cActive.phOnlyPay), color: "#9333ea" },
+        { lbl: t.allowances, val: Math.max(0, cActive.allowTotal), color: "#0d9488" },
+        { lbl: t.dedTotal, val: Math.max(0, cActive.dedTotal), color: "#e11d48" }
       ];
-      const total = segs.reduce((s, x) => s + x.val, 0) || 1;
-      return `
+      return monthlyBarGraph(keys, activeKey, t) + `
         <div class="card" style="padding:16px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
             <h2 style="margin:0">📊 ${activeLabel}</h2>
             <span style="font-size:.76rem;font-weight:700;color:var(--pri);background:var(--pri-soft);padding:3px 10px;border-radius:999px">${fmt(cActive.net)}</span>
           </div>
-          <div class="donut-wrap" style="gap:18px">
-            ${donutSvg(segs, "Net Pay", fmtNum(cActive.net))}
-            <div class="donut-legend" style="gap:9px">
-              ${segs.map(s => {
-                const pct = Math.round((s.val / total) * 100);
-                return `<div>
-                  <div class="dl-item"><span class="dl-left"><i class="dl-dot" style="background:${s.color};border-radius:50%"></i>${s.lbl}</span><b>${fmt(s.val)}</b></div>
-                  <div style="height:4px;background:var(--card-2);border-radius:99px;margin-top:3px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${s.color};border-radius:99px"></div></div>
-                </div>`;
-              }).join("")}
-            </div>
-          </div>
+          ${hubInfographic(segs, t.netEst, fmtNum(cActive.net), `OT ${fmtNum(cActive.ot + cActive.whOtHrs)}h`)}
         </div>
         <div class="card"><h2>${t.hist}</h2>` + keys.map(k => {
           const c = calc(k), [y, m] = k.split("-");
@@ -1787,11 +2014,11 @@
           </div>
           <div class="card">
             <h2>OT &amp; Salary</h2>
-            <p style="margin:0;color:var(--mut);font-size:.9rem">လစာ၊ အလုပ်ရက် OT၊ ပိတ်ရက် OT (2x/3x)၊ အများပြည်သူပိတ်ရက် OT၊ ခွင့်/ပျက်ကွက် နဲ့ ပြင်ပငွေလဲနှုန်း တွက်ချက်သည့် WebView App ဖြစ်ပါသည်။</p>
+            <p style="margin:0;color:var(--mut);font-size:.9rem">${esc(t.aboutDesc)}</p>
           </div>
           <div class="card">
-            <h2>ဒေတာသိမ်းဆည်းမှု</h2>
-            <p style="margin:0;color:var(--mut);font-size:.9rem">အချက်အလက်အားလုံးကို ဖုန်းထဲက localStorage တွင် သိမ်းဆည်းထားပြီး CSV / JSON Backup / PDF ဖြင့် ပြန်ထုတ်/ပြန်ထည့်နိုင်ပါသည်။</p>
+            <h2>${esc(t.storageTitle)}</h2>
+            <p style="margin:0;color:var(--mut);font-size:.9rem">${esc(t.storageDesc)}</p>
           </div>
         </div>`;
         return;
@@ -1808,21 +2035,21 @@
             <button class="m-link" onclick="guidePageOpen=false;tipsGuidePageOpen=true;renderDrawer()"><span>💡 ${esc(t.tipsSubPageTitle)}</span><span>›</span></button>
           </div>
           <div class="card">
-            <h2>💼 လစာစား ဝန်ထမ်းအတွက် Recommended</h2>
-            <div class="row"><span>ပင်မ Tab</span><b>လစာစား + အခြေခံလစာ ဖြည့်ပါ</b></div>
-            <div class="row"><span>ထောက်ပံ့ကြေး</span><b>ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ</b></div>
-            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>OT 2x/3x၊ ခွင့် နဲ့ ပျက်ကွက် ဖြည့်ပါ</b></div>
-            <div class="row"><span>မှတ်တမ်း Tab</span><b>လချုပ် စစ်ဆေးပြီး Copy/CSV/PDF ထုတ်ပါ</b></div>
-            <div class="row"><span>ပရိုဖိုင် Tab</span><b>ခွဲရက် (30)၊ နေ့စဉ်နာရီ (8)၊ ပျက်ကွက်ဖြတ်မည် ဖွင့်ပါ</b></div>
-            <div class="note-card" style="margin-top:8px"><div class="note-card-tag">📌 ပရိုဖိုင် လမ်းညွှန်ချက်</div><div>${esc(t.tipSet)}</div></div>
+            <h2>${esc(t.recMonthlyTitle)}</h2>
+            <div class="row"><span>${esc(t.home)}</span><b>${esc(t.recHomeM)}</b></div>
+            <div class="row"><span>${esc(t.allowTitle)}</span><b>${esc(t.recAllow)}</b></div>
+            <div class="row"><span>${esc(t.cal)}</span><b>${esc(t.recCalM)}</b></div>
+            <div class="row"><span>${esc(t.hist)}</span><b>${esc(t.recHistM)}</b></div>
+            <div class="row"><span>${esc(t.set)}</span><b>${esc(t.recSetM)}</b></div>
+            <div class="note-card" style="margin-top:8px"><div class="note-card-tag">${esc(t.recProfLabel)}</div><div>${esc(t.tipSet)}</div></div>
           </div>
           <div class="card">
-            <h2>⏱️ နေ့စား ဝန်ထမ်းအတွက် Recommended</h2>
-            <div class="row"><span>ပင်မ Tab</span><b>နေ့စား + နေ့စားနှုန်း ဖြည့်ပါ</b></div>
-            <div class="row"><span>ထောက်ပံ့ကြေး</span><b>ထောက်ပံ့ကြေးရှိရင် ကားခ/ထမင်းဖိုး × အလုပ်ဆင်းရက် ကို အမှန်ခြစ်ပါ</b></div>
-            <div class="row"><span>ပြက္ခဒိန် Tab</span><b>အလုပ်ဆင်းရက် + OT နှုန်း ဖြည့်ပါ</b></div>
-            <div class="row"><span>မှတ်တမ်း Tab</span><b>ဆင်းရက်အလိုက် ဝင်ငွေမှတ်တမ်း ကြည့်ပါ</b></div>
-            <div class="row"><span>ပရိုဖိုင် Tab</span><b>နာရီစား (ရှိလျှင်) ဖြည့်ပါ</b></div>
+            <h2>${esc(t.recDailyTitle)}</h2>
+            <div class="row"><span>${esc(t.home)}</span><b>${esc(t.recHomeD)}</b></div>
+            <div class="row"><span>${esc(t.allowTitle)}</span><b>${esc(t.recAllow)}</b></div>
+            <div class="row"><span>${esc(t.cal)}</span><b>${esc(t.recCalD)}</b></div>
+            <div class="row"><span>${esc(t.hist)}</span><b>${esc(t.recHistD)}</b></div>
+            <div class="row"><span>${esc(t.set)}</span><b>${esc(t.recSetD)}</b></div>
           </div>
         </div>`;
         return;
@@ -1985,7 +2212,7 @@
       const t = L(), c = calc(ym), [y, m] = ym.split("-");
       const prof = profileLines();
       const win = window.open("", "_blank");
-      if (!win) { toast("Popup blocked - browser print ကိုဖွင့်ပါ"); window.print(); return; }
+      if (!win) { toast(t.popupBlocked); window.print(); return; }
       const html = `<!DOCTYPE html><html lang="my"><head><meta charset="utf-8"><title>OT & Salary - ${ym}</title>
         <style>
           body{font-family:"Noto Sans Myanmar",system-ui,sans-serif;padding:24px;color:#0f172a;max-width:680px;margin:auto}
@@ -2024,7 +2251,7 @@
           if (parsed.P) P = { ...DEF_P, ...parsed.P };
           if (parsed.M && typeof parsed.M === "object") M = parsed.M;
           persist(); render(); toast(L().saved);
-        } catch (e) { toast("Invalid JSON"); }
+        } catch (e) { toast(L().invalidJson); }
         ev.target.value = "";
       }; r.readAsText(file);
     }
