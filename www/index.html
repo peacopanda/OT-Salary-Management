@@ -724,6 +724,15 @@
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size (စာလုံးအရွယ်အစား)", fontStyleLbl: "Font Style (စာလုံးပုံစံ)",
         exch: "ပြင်ပငွေလဲနှုန်း(ပွဲစားပေါက်ဈေး)",
+        payCycle: "Pay Cycle (လစာဖြတ်ရက်)",
+        cycleCalShort: "၁–လကုန်",
+        cycleCalOpt: "Calendar Month (၁ – လကုန်)",
+        cycleCutoffOpt: "Custom Cutoff (ဖြတ်ရက်အလိုက်)",
+        cutoffStartLbl: "စတင်ရက် (Start Day)",
+        cutoffEndLbl: "ပြီးဆုံးရက် (End Day)",
+        cutoffIncLbl: "ပြီးဆုံးရက် (ဥပမာ 15 ရက်) ကို လက်ရှိ cycle ထဲ ထည့်တွက်မည်",
+        cutoffNote: "ဥပမာ: စတင်ရက် 15 / ပြီးဆုံးရက် 15 ထားပါက ဒီဇင်ဘာလအတွက် နိုဝင်ဘာ 15 မှ ဒီဇင်ဘာ 15 အထိ တွက်ချက်ပေးပါမည်။",
+        cyclePreviewLbl: "လက်ရှိ တွက်ချက်မည့် ကာလ",
         contactPage: "ဆက်သွယ်ရန်", contactDesc: "အကြံပြုလိုသည်များ၊ အကူအညီလိုအပ်သည်များနှင့် အမှားအယွင်း တွေ့ရှိပါက Telegram မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။", aboutApp: "OT & Salary အကြောင်း", howToUsePage: "OT & Salary အသုံးပြုပုံ",
         clearAll: "Clear Data / Reset",
         clearConfirm: "သိမ်းထားသမျှ ဒေတာအားလုံး ဖျက်မှာ သေချာပါသလား",
@@ -816,6 +825,15 @@
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "Font Size", fontStyleLbl: "Font Style",
         exch: "External Exchange Rate (Broker)",
+        payCycle: "Pay Cycle (Cutoff)",
+        cycleCalShort: "1st–End",
+        cycleCalOpt: "Calendar Month (1st – End of Month)",
+        cycleCutoffOpt: "Custom Cutoff Period",
+        cutoffStartLbl: "Start Day (Prev. Month)",
+        cutoffEndLbl: "End Day (Current Month)",
+        cutoffIncLbl: "Include End Day in current cycle",
+        cutoffNote: "Example: Start 15 / End 15 calculates Dec from Nov 15 to Dec 15.",
+        cyclePreviewLbl: "Current Cycle Range",
         contactPage: "Contact Us", contactDesc: "For suggestions, help, or bug reports, reach out directly on Telegram.",
         aboutApp: "About OT & Salary", howToUsePage: "How to Use OT & Salary",
         clearAll: "Clear Data / Reset",
@@ -909,6 +927,15 @@
         fontSetting: "Font setting", fontPageTitle: "Font Setting",
         fontSizeLbl: "ขนาดตัวอักษร", fontStyleLbl: "รูปแบบฟอนต์",
         exch: "อัตราแลกเปลี่ยนภายนอก (นายหน้า)",
+        payCycle: "รอบการจ่ายเงิน (Cutoff)",
+        cycleCalShort: "1–สิ้นเดือน",
+        cycleCalOpt: "รอบเดือนปกติ (1 – สิ้นเดือน)",
+        cycleCutoffOpt: "กำหนดวันตัดรอบเอง",
+        cutoffStartLbl: "วันเริ่มต้น (เดือนก่อน)",
+        cutoffEndLbl: "วันสิ้นสุด (เดือนนี้)",
+        cutoffIncLbl: "รวมวันสิ้นสุดไว้ในรอบนี้",
+        cutoffNote: "ตัวอย่าง: เริ่ม 15 / สิ้นสุด 15 จะคำนวณรอบ ธ.ค. จาก 15 พ.ย. ถึง 15 ธ.ค.",
+        cyclePreviewLbl: "ช่วงวันที่คำนวณปัจจุบัน",
         contactPage: "ติดต่อเรา", contactDesc: "หากมีข้อเสนอแนะ ต้องการความช่วยเหลือ หรือพบปัญหา สามารถติดต่อได้ทาง Telegram",
         aboutApp: "เกี่ยวกับ OT & Salary", howToUsePage: "วิธีใช้ OT & Salary",
         clearAll: "ล้างข้อมูล / รีเซ็ต",
@@ -953,7 +980,8 @@
       lang: "my", country: "TH", fontStyle: "noto", fontSize: 15.5, accent: "sky",
       payMode: "monthly", salary: 0, daily: 0, hr: 0, otRateMode: "custom", hrs: 8, div: 30,
       name: "", eid: "", company: "", role: "", dept: "", location: "", startDate: "", payDay: 30,
-      absDed: true, flat: false, perWorkdayAllow: true, localPer100kMmk: 0
+      absDed: true, flat: false, perWorkdayAllow: true, localPer100kMmk: 0,
+      cycleMode: "calendar", cutoffStartDay: 15, cutoffEndDay: 15, cutoffInclusiveEnd: true
     };
     const DEF_M = () => ({ days: {}, bus: 0, room: 0, food: 0, att: 0, bonus: 0, dayShift: 0, midShift: 0, nightShift: 0, adv: 0, de: 0, ssoOn: false });
 
@@ -962,7 +990,7 @@
     let tab = "home", sel = null, guideOpen = false, profGuideOpen = false, offdayMenuOpen = false, shiftRangeOpen = false, shiftBoxOpen = false;
     let detailModal = null; // 'allow' | 'ded' | 'ot' | 'whot' | 'clearConfirm' | 'hourlyNote' | null
     let histSelectedMonth = null, histBarOpen = false;
-    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, guidePageOpen = false, tipsGuidePageOpen = false, contactPageOpen = false, aboutPageOpen = false, exPageOpen = false, popOpen = null;
+    let drawerOpen = false, settingPageOpen = false, fontPageOpen = false, guidePageOpen = false, tipsGuidePageOpen = false, contactPageOpen = false, aboutPageOpen = false, exPageOpen = false, cyclePageOpen = false, popOpen = null;
     let exVal = 100000, thbInput = 1000;
     let P = { ...DEF_P }, M = {}, mem = {};
 
@@ -1028,6 +1056,59 @@
       return { dw, hw: otHw, baseHw, otHw };
     }
 
+    function clampDay(y, m0, day) {
+      const last = new Date(y, m0 + 1, 0).getDate();
+      return Math.min(Math.max(1, +day || 1), last);
+    }
+
+    function toIso(y, m0, d) {
+      return `${y}-${String(m0 + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function getPeriodRange(periodKey) {
+      const [y, m] = periodKey.split("-").map(Number);
+      const m0 = m - 1;
+      if (P.cycleMode !== "cutoff") {
+        const last = new Date(y, m, 0).getDate();
+        return {
+          start: new Date(y, m0, 1),
+          end: new Date(y, m0, last),
+          label: `${L().months[m0]} ${y}`
+        };
+      }
+      const startDay = +P.cutoffStartDay || 15;
+      let endDay = +P.cutoffEndDay || startDay;
+      if (P.cutoffInclusiveEnd === false && endDay > 1) endDay -= 1;
+      const prevY = m0 === 0 ? y - 1 : y;
+      const prevM0 = m0 === 0 ? 11 : m0 - 1;
+      const start = new Date(prevY, prevM0, clampDay(prevY, prevM0, startDay));
+      const end = new Date(y, m0, clampDay(y, m0, endDay));
+      const fmtShort = dt => `${dt.getDate()} ${L().months[dt.getMonth()]}`;
+      return {
+        start,
+        end,
+        label: `${fmtShort(start)} – ${fmtShort(end)} (${y})`
+      };
+    }
+
+    function collectPeriodDays(periodKey) {
+      const { start, end } = getPeriodRange(periodKey);
+      const out = [];
+      const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      while (cur <= end) {
+        const py = cur.getFullYear();
+        const pm = String(cur.getMonth() + 1).padStart(2, "0");
+        const pd = cur.getDate();
+        const pYm = `${py}-${pm}`;
+        const entry = M[pYm]?.days?.[pd];
+        if (entry) {
+          out.push({ iso: toIso(py, cur.getMonth(), pd), ym: pYm, day: pd, v: entry });
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return out;
+    }
+
     function calc(k) {
       const m = mo(k), { dw, baseHw, otHw } = rates();
       let wd = 0, hd = 0, ab = 0, lv = 0, ot = 0, otp = 0;
@@ -1037,7 +1118,10 @@
       const whGroups = {};    // off-day / public holiday base shift grouped
       const whExtGroups = {}; // off-day / public holiday extra OT grouped
 
-      for (const [, v] of Object.entries(m.days || {})) {
+      const dayEntries = (P.cycleMode === "cutoff")
+        ? collectPeriodDays(k)
+        : Object.entries(m.days || {}).map(([d, v]) => ({ day: +d, v }));
+      for (const { v } of dayEntries) {
         if (v.sh === "day") dayShiftDays++;
         else if (v.sh === "mid") midShiftDays++;
         else if (v.sh === "night") nightShiftDays++;
@@ -1147,7 +1231,11 @@
 
     function monbar() {
       const [y, m] = ym.split("-").map(Number);
-      return `<div class="mon"><button class="sec" onclick="mv(-1)">‹</button><b>${L().months[m - 1]} ${y}</b><button class="sec" onclick="mv(1)">›</button></div>`;
+      const range = getPeriodRange(ym);
+      const sub = P.cycleMode === "cutoff"
+        ? `<div style="font-size:.74rem;color:var(--pri);font-weight:700;text-align:center;margin:-4px 0 6px">${esc(range.label)}</div>`
+        : "";
+      return `<div class="mon"><button class="sec" onclick="mv(-1)">‹</button><b>${L().months[m - 1]} ${y}</b><button class="sec" onclick="mv(1)">›</button></div>${sub}`;
     }
 
     function mv(n) {
@@ -1287,7 +1375,7 @@
       const t = L(), c = calc(ym), [y, m] = ym.split("-");
       const prof = profileLines();
       const txt = [
-        `[${t.months[(+m || 1) - 1]} ${y}] OT & Salary`,
+        `[${P.cycleMode === "cutoff" ? getPeriodRange(ym).label : (t.months[(+m || 1) - 1] + " " + y)}] OT & Salary`,
         ...(prof.length ? ["--- " + t.workInfo + " ---", ...prof, "---"] : []),
         `${P.payMode === "daily" ? t.baseDay : t.baseSal}: ${fmt(c.basePay)}`,
         `${t.ot} (${fmtNum(c.ot)}h): +${fmt(c.otp)}`,
@@ -1922,15 +2010,60 @@
 
     function openDrawer(state) {
       drawerOpen = state;
-      if (!state) { settingPageOpen = false; fontPageOpen = false; guidePageOpen = false; tipsGuidePageOpen = false; contactPageOpen = false; aboutPageOpen = false; exPageOpen = false; popOpen = null; }
+      if (!state) { settingPageOpen = false; fontPageOpen = false; guidePageOpen = false; tipsGuidePageOpen = false; contactPageOpen = false; aboutPageOpen = false; exPageOpen = false; cyclePageOpen = false; popOpen = null; }
       renderDrawer();
     }
 
     function renderDrawer() {
       const root = $("#drawerRoot");
-      if (!drawerOpen && !settingPageOpen && !fontPageOpen && !guidePageOpen && !tipsGuidePageOpen && !contactPageOpen && !aboutPageOpen && !exPageOpen) { root.innerHTML = ""; return; }
+      if (!drawerOpen && !settingPageOpen && !fontPageOpen && !guidePageOpen && !tipsGuidePageOpen && !contactPageOpen && !aboutPageOpen && !exPageOpen && !cyclePageOpen) { root.innerHTML = ""; return; }
       const t = L();
 
+
+      if (cyclePageOpen) {
+        const range = getPeriodRange(ym);
+        root.innerHTML = `<div class="subpage">
+          <div class="subpage-head">
+            <button class="icon-btn" onclick="cyclePageOpen=false;drawerOpen=true;renderDrawer()">‹</button>
+            <b>🗓 ${esc(t.payCycle)}</b>
+            <button class="icon-btn" onclick="openDrawer(false)">✕</button>
+          </div>
+          <div class="card">
+            <label>${esc(t.payCycle)}</label>
+            <select onchange="updateProfile('cycleMode',this.value,'text')">
+              <option value="calendar" ${P.cycleMode !== "cutoff" ? "selected" : ""}>${esc(t.cycleCalOpt)}</option>
+              <option value="cutoff" ${P.cycleMode === "cutoff" ? "selected" : ""}>${esc(t.cycleCutoffOpt)}</option>
+            </select>
+            ${P.cycleMode === "cutoff" ? `
+              <div class="g2" style="margin-top:8px">
+                <div>
+                  <label>${esc(t.cutoffStartLbl)}</label>
+                  <input type="number" min="1" max="31" inputmode="numeric" value="${valOrEmpty(P.cutoffStartDay)}" onchange="updateProfile('cutoffStartDay',this.value,'number')">
+                </div>
+                <div>
+                  <label>${esc(t.cutoffEndLbl)}</label>
+                  <input type="number" min="1" max="31" inputmode="numeric" value="${valOrEmpty(P.cutoffEndDay)}" onchange="updateProfile('cutoffEndDay',this.value,'number')">
+                </div>
+              </div>
+              <label class="check-lbl">
+                <input type="checkbox" ${P.cutoffInclusiveEnd !== false ? "checked" : ""} onchange="updateProfile('cutoffInclusiveEnd',this.checked,'bool')">
+                <span>${esc(t.cutoffIncLbl)}</span>
+              </label>
+              <div class="note-card auto" style="margin-top:10px">
+                <div class="note-card-tag">📅 ${esc(t.cyclePreviewLbl)}</div>
+                <div><b>${esc(range.label)}</b></div>
+                <div style="font-size:.78rem;color:var(--mut);margin-top:4px">${esc(t.cutoffNote)}</div>
+              </div>
+            ` : `
+              <div class="note-card" style="margin-top:10px">
+                <div class="note-card-tag">📅 ${esc(t.cyclePreviewLbl)}</div>
+                <div><b>${esc(range.label)}</b></div>
+              </div>
+            `}
+          </div>
+        </div>`;
+        return;
+      }
 
       if (exPageOpen) {
         const rate = +P.localPer100kMmk || 0;
@@ -2127,6 +2260,10 @@
             </div>
 
             <div class="m-card">
+              <button class="m-link" onclick="drawerOpen=false;cyclePageOpen=true;renderDrawer()"><span>🗓 ${esc(t.payCycle)}</span><span>${P.cycleMode === "cutoff" ? `${+P.cutoffStartDay || 15}–${+P.cutoffEndDay || 15}` : esc(t.cycleCalShort)} ›</span></button>
+            </div>
+
+            <div class="m-card">
               <button class="m-link" onclick="drawerOpen=false;settingPageOpen=true;renderDrawer()"><span>⚙️ ${t.setting}</span><span>›</span></button>
             </div>
 
@@ -2224,7 +2361,7 @@
           .num{text-align:right}
           .net{font-size:16px;font-weight:700;color:#0284c7;background:#f0f9ff}
         </style></head><body>
-        <h1>OT &amp; Salary — ${t.months[(+m || 1) - 1]} ${y}</h1>
+        <h1>OT &amp; Salary — ${P.cycleMode === "cutoff" ? esc(getPeriodRange(ym).label) : (t.months[(+m || 1) - 1] + " " + y)}</h1>
         ${prof.length ? `<h2>${t.workInfo}</h2><div>${prof.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : ""}
         <h2>${esc(t.netEst)}</h2>
         <table>
