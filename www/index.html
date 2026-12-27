@@ -1485,6 +1485,7 @@
         P.hr = baseHw > 0 ? Math.round(baseHw * (+P.otRateMode) * 100) / 100 : 0;
       }
       popOpen = null; persist(); render(); toast(L().saved);
+      if (k === "lang" || k === "country" || k === "cycleMode") window.triggerActionInterstitial?.();
     }
 
     function updateExOutputs() {
@@ -1641,6 +1642,7 @@
     function executeClearAll() {
       M = {}; P = { ...DEF_P, lang: P.lang, country: P.country, fontStyle: P.fontStyle, fontSize: P.fontSize, accent: P.accent };
       sel = null; detailModal = null; drawerOpen = false; persist(); render(); toast(L().cleared);
+      window.triggerActionInterstitial?.();
     }
 
     function downloadFile(filename, content, mime) {
@@ -1701,12 +1703,23 @@
       cooldownMs: 3 * 60 * 1000,
       minActionsBeforeInterstitial: 3
     };
-    let interstitialReady = false, lastInterstitialAt = 0, actionCountForAd = 0;
+    let interstitialReady = false, lastInterstitialAt = 0, actionCountForAd = 0, launchInterstitialShown = false;
     function getAdMobPlugin() { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.AdMob : null; }
     async function prepareNextInterstitial() {
       const AdMob = getAdMobPlugin(); if (!AdMob) return;
       try { await AdMob.prepareInterstitial({ adId: ADMOB_CONFIG.interstitialId, isTesting: ADMOB_CONFIG.isTesting }); interstitialReady = true; }
       catch (e) { interstitialReady = false; }
+    }
+    async function showLaunchInterstitialIfReady() {
+      const AdMob = getAdMobPlugin(); if (!AdMob || launchInterstitialShown || !interstitialReady) return;
+      try {
+        await AdMob.showInterstitial();
+        launchInterstitialShown = true;
+        lastInterstitialAt = Date.now();
+        interstitialReady = false;
+        actionCountForAd = 0;
+        prepareNextInterstitial();
+      } catch (e) { interstitialReady = false; }
     }
     async function maybeShowInterstitial() {
       const AdMob = getAdMobPlugin(); if (!AdMob || !interstitialReady) return;
@@ -1720,6 +1733,7 @@
         await AdMob.initialize({ initializeForTesting: ADMOB_CONFIG.isTesting });
         await AdMob.showBanner({ adId: ADMOB_CONFIG.bannerId, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 92, isTesting: ADMOB_CONFIG.isTesting });
         await prepareNextInterstitial();
+        await showLaunchInterstitialIfReady();
       } catch (e) {}
     });
     window.triggerActionInterstitial = function () {
